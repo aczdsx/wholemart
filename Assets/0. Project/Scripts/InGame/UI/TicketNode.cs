@@ -4,6 +4,7 @@ using Cysharp.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using WholeMart;
 
 public class TicketNode : MonoBehaviour
 {

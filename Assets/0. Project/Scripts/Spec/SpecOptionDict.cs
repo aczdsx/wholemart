@@ -1,118 +1,124 @@
-public static class SpecOptionDict
+using System;
+using System.Linq;
+using UnityEngine;
+
+namespace WholeMart
 {
-    // USAGE EXAMPLE
-    // private static List<int> inventoryCurrencyItem;
-    // public static List<int> GetInventoryCurrencyItem()
-    // {
-    //     inventoryCurrencyItem ??= GetOptionFromSpec_IntArray("INVENTORY_CURRENCY", new int[] { 1, 2, 12 }).ToList();
-    //     return inventoryCurrencyItem;
-    // }
-    //
-    // private static int? openMidasPackage;
-    // public static int OpenMidasPackage => openMidasPackage ??= GetOptionFromSpec_Int("OPEN_MIDAS_PACKAGE", 100);
-    //
-    // private static float?  dropNormalItemDropProb;
-    // public static float DropNormalItemDropProb => dropNormalItemDropProb ??= GetOptionFromSpec_Float("DROP_NORMAL_EQUIP_ITEM_PROB", 0.01f);
-    //
-    // private static string  CsKrLink;
-    // public static string csKrLink => CsKrLink ??= GetOptionFromSpec_String("CS_LINK", "https://playgrounds.oqupie.com/portals/2650");
-    //
-    // private static int[] heroUnlockUnlockGuideLevels;
-    // public static int GetHeroUnlockGuideLevel(int slotIdx)
-    // {
-    //     heroUnlockUnlockGuideLevels ??= GetOptionFromSpec_IntArray("HERO_UNLOCK", new int[] { 10, 20, 30, 40, 50,514,1036 });
-    //     return heroUnlockUnlockGuideLevels[slotIdx];
-    // }
-    //
-    // private static float[] postMonitoringIntervals;
-    // public static float[] PostMonitoringIntervals => postMonitoringIntervals ??= GetOptionFromSpec_FloatArray("POST_MONITORING_INTERVALS", new float[] { 0.5f, 1, 2, 4, 8, 15, 30, 60 });
-    
-    private static int? hintOpenLevel;
-    public static int HintOpenLevel => hintOpenLevel ??= GetOptionFromSpec_Int("HINT_OPEN_LEVEL", 10);
-
-    private static int? levelFailAddTime;
-    public static int LevelFailAddTime => levelFailAddTime ??= GetOptionFromSpec_Int("LEVEL_FAIL_ADD_TIME", 60);
-
-    private static int? adContinueBonusTime;
-    public static int AdContinueBonusTime => adContinueBonusTime ??= GetOptionFromSpec_Int("AD_CONTINUE_BONUS_TIME", 10);
-
-    private static float? inGameFreezeDuration;
-    public static float InGameFreezeDuration => inGameFreezeDuration ??= GetOptionFromSpec_Float("IN_GAME_FREEZE_DURATION", 10f);
-
-    private static int? hintTimeUntilHint;
-    public static float HintTimeUntilHint => hintTimeUntilHint ??= GetOptionFromSpec_Int("HINT_TIME_UNTIL_HINT", 3);
-
-    private static float? hintDuration;
-    public static float HintDuration => hintDuration ??= GetOptionFromSpec_Float("HINT_DURATION", 2f);
-
-    #region GetMethods
-    
-    private static string GetOptionFromSpec_String(string optionName, string defaultData)
+    public static class SpecOptionDict
     {
-        // var data = SpecDataManager.Instance.GetOptionSpec(optionName);
-        // return  data?.value ?? defaultData;
-        return defaultData;
-    }
-
-    private static int GetOptionFromSpec_Int(string optionName, int defaultData)
-    {
-        // var data = SpecDataManager.Instance.GetOptionSpec(optionName);
-        //
-        // if (int.TryParse(data?.value, out var result))
-        //     return result;
-
-        return defaultData;
-    }
-
-    private static int[] GetOptionFromSpec_IntArray(string optionName, int[] defaultData, char separator = '|')
-    {
-        // var data = SpecDataManager.Instance.GetOptionSpec(optionName);
-        //
-        // if (data == null)
-        //     return defaultData;
-        //
-        // try
+        // USAGE EXAMPLE
+        // private static List<int> inventoryCurrencyItem;
+        // public static List<int> GetInventoryCurrencyItem()
         // {
-        //     var arr = data.value.Split(separator, StringSplitOptions.RemoveEmptyEntries)
-        //         .Select(x => int.Parse(x)).ToArray();
-        //     return arr;
+        //     inventoryCurrencyItem ??= GetOptionFromSpec_IntArray("INVENTORY_CURRENCY", new int[] { 1, 2, 12 }).ToList();
+        //     return inventoryCurrencyItem;
         // }
-        // catch (Exception e)
-        // {
-        //     Debug.LogException(e);
-        // }
-        return defaultData;
-    }
-
-    private static float GetOptionFromSpec_Float(string optionName, float defaultData)
-    {
-        // var data = SpecDataManager.Instance.GetOptionSpec(optionName);
         //
-        // if (float.TryParse(data?.value, out var result))
-        //     return result;
-
-        return defaultData;
-    }
-    
-    private static float[] GetOptionFromSpec_FloatArray(string optionName, float[] defaultData, char separator = '|')
-    {
-        // var data = SpecDataManager.Instance.GetOptionSpec(optionName);
+        // private static int? openMidasPackage;
+        // public static int OpenMidasPackage => openMidasPackage ??= GetOptionFromSpec_Int("OPEN_MIDAS_PACKAGE", 100);
         //
-        // if (data == null)
-        //     return defaultData;
+        // private static float?  dropNormalItemDropProb;
+        // public static float DropNormalItemDropProb => dropNormalItemDropProb ??= GetOptionFromSpec_Float("DROP_NORMAL_EQUIP_ITEM_PROB", 0.01f);
         //
-        // try
+        // private static string  CsKrLink;
+        // public static string csKrLink => CsKrLink ??= GetOptionFromSpec_String("CS_LINK", "https://playgrounds.oqupie.com/portals/2650");
+        //
+        // private static int[] heroUnlockUnlockGuideLevels;
+        // public static int GetHeroUnlockGuideLevel(int slotIdx)
         // {
-        //     var arr = data.value.Split(separator, StringSplitOptions.RemoveEmptyEntries)
-        //         .Select(x => float.Parse(x)).ToArray();
-        //     return arr;
+        //     heroUnlockUnlockGuideLevels ??= GetOptionFromSpec_IntArray("HERO_UNLOCK", new int[] { 10, 20, 30, 40, 50,514,1036 });
+        //     return heroUnlockUnlockGuideLevels[slotIdx];
         // }
-        // catch (Exception e)
-        // {
-        //     Debug.LogException(e);
-        // }
-        return defaultData;
-    }
+        //
+        // private static float[] postMonitoringIntervals;
+        // public static float[] PostMonitoringIntervals => postMonitoringIntervals ??= GetOptionFromSpec_FloatArray("POST_MONITORING_INTERVALS", new float[] { 0.5f, 1, 2, 4, 8, 15, 30, 60 });
+        
+        private static int? hintOpenLevel;
+        public static int HintOpenLevel => hintOpenLevel ??= GetOptionFromSpec_Int("HINT_OPEN_LEVEL", 10);
 
-    #endregion
+        private static int? levelFailAddTime;
+        public static int LevelFailAddTime => levelFailAddTime ??= GetOptionFromSpec_Int("LEVEL_FAIL_ADD_TIME", 60);
+
+        private static int? adContinueBonusTime;
+        public static int AdContinueBonusTime => adContinueBonusTime ??= GetOptionFromSpec_Int("AD_CONTINUE_BONUS_TIME", 10);
+
+        private static float? inGameFreezeDuration;
+        public static float InGameFreezeDuration => inGameFreezeDuration ??= GetOptionFromSpec_Float("IN_GAME_FREEZE_DURATION", 10f);
+
+        private static int? hintTimeUntilHint;
+        public static float HintTimeUntilHint => hintTimeUntilHint ??= GetOptionFromSpec_Int("HINT_TIME_UNTIL_HINT", 3);
+
+        private static float? hintDuration;
+        public static float HintDuration => hintDuration ??= GetOptionFromSpec_Float("HINT_DURATION", 2f);
+
+        #region GetMethods
+        
+        private static string GetOptionFromSpec_String(string optionName, string defaultData)
+        {
+            var data = SpecDataManager.Instance.GetOption(optionName);
+            return data?.value ?? defaultData;
+        }
+
+        private static int GetOptionFromSpec_Int(string optionName, int defaultData)
+        {
+            var data = SpecDataManager.Instance.GetOption(optionName);
+            
+            if (int.TryParse(data?.value, out var result))
+                return result;
+
+            return defaultData;
+        }
+
+        private static int[] GetOptionFromSpec_IntArray(string optionName, int[] defaultData, char separator = '|')
+        {
+            var data = SpecDataManager.Instance.GetOption(optionName);
+            
+            if (data == null)
+                return defaultData;
+            
+            try
+            {
+                var arr = data.value.Split(separator, StringSplitOptions.RemoveEmptyEntries)
+                    .Select(int.Parse).ToArray();
+                return arr;
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+            return defaultData;
+        }
+
+        private static float GetOptionFromSpec_Float(string optionName, float defaultData)
+        {
+            var data = SpecDataManager.Instance.GetOption(optionName);
+            
+            if (float.TryParse(data?.value, out var result))
+                return result;
+
+            return defaultData;
+        }
+        
+        private static float[] GetOptionFromSpec_FloatArray(string optionName, float[] defaultData, char separator = '|')
+        {
+            var data = SpecDataManager.Instance.GetOption(optionName);
+            
+            if (data == null)
+                return defaultData;
+            
+            try
+            {
+                var arr = data.value.Split(separator, StringSplitOptions.RemoveEmptyEntries)
+                    .Select(float.Parse).ToArray();
+                return arr;
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+            return defaultData;
+        }
+
+        #endregion
+    }   
 }

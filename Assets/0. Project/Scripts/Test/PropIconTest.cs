@@ -1,5 +1,6 @@
 using RabbitDog;
 using UnityEngine;
+using WholeMart;
 
 public class PropIconTest : MonoBehaviour
 {
