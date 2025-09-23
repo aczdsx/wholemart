@@ -5,6 +5,7 @@ using Com.Cookapps.AppLovin;
 using TMPro;
 using UnityEngine;
 using RabbitDog;
+using WholeMart;
 using WholeMart.Common;
 
 public enum AdNetworkState
@@ -81,27 +82,26 @@ public class AdNetworkManager : SingletonMonoBehaviour<AdNetworkManager>
         if (requestLock)
         {
             // PopupManager.Inst.ShowToast("AD_Toast_Wait_And_Do_After".Localize());
-            // LogManager.AD_FAIL("RewardedAd", at);
+            LogManager.AD_FAIL("RewardedAd", at);
             return;
         }
 
         requestLock = true;
 
-        // if (adNetwork.IsRewardedVideoReady())
-        // {
-        //     PDManager.Data.Info.AddAdWatchCount();
-        //     LogManager.AD_START("RewardedAd", at);
-        //     requestLock = false;
-        //     adNetwork.ShowRewardedVideo();
-        //     LogManager.Instance.AD_START(at);
-        // }
-        // else
-        // {
-        //     PopupManager.Inst.ShowToast("AD_Toast_Wait_And_Do_After".Localize());
-        //     adNetwork.RequestRewardedVideo();
-        //     requestLock = false;
-        //     LogManager.AD_FAIL("RewardedAd", at);
-        // }
+        if (adNetwork.IsRewardedVideoReady())
+        {
+            // PDManager.Data.Info.AddAdWatchCount();
+            LogManager.AD_START("RewardedAd", at);
+            requestLock = false;
+            adNetwork.ShowRewardedVideo();
+        }
+        else
+        {
+            // PopupManager.Inst.ShowToast("AD_Toast_Wait_And_Do_After".Localize());
+            adNetwork.RequestRewardedVideo();
+            requestLock = false;
+            LogManager.AD_FAIL("RewardedAd", at);
+        }
 
         eventAdClose = closeHandler;
     }
@@ -121,34 +121,33 @@ public class AdNetworkManager : SingletonMonoBehaviour<AdNetworkManager>
 #if UNITY_EDITOR
         // PopupManager.Inst.ShowToast("인터스티셜 시청 완료");
         // PDManager.Data.Info.AddAdWatchCount();
-        // LogManager.AD_START("InterstitialAd", at);
+        LogManager.AD_START("InterstitialAd", at);
         OnAdClosed();
         return;
 #endif
 
         if (requestLock)
         {
-            // LogManager.AD_FAIL("InterstitialAd", at);
+            LogManager.AD_FAIL("InterstitialAd", at);
             return;
         }
 
         requestLock = true;
 
-        // if (adNetwork.IsInterstitialVideoReady())
-        // {
-        //     PDManager.Data.Info.AddAdWatchCount();
-        //     LogManager.AD_START("InterstitialAd", at);
-        //
-        //     requestLock = false;
-        //     adNetwork.ShowInterstitialVideo();
-        //     LogManager.Instance.AD_START(at);
-        // }
-        // else
-        // {
-        //     adNetwork.RequestInterstitialVideo();
-        //     requestLock = false;
-        //     LogManager.AD_FAIL("InterstitialAd", at);
-        // }
+        if (adNetwork.IsInterstitialVideoReady())
+        {
+            // PDManager.Data.Info.AddAdWatchCount();
+            LogManager.AD_START("InterstitialAd", at);
+        
+            requestLock = false;
+            adNetwork.ShowInterstitialVideo();
+        }
+        else
+        {
+            adNetwork.RequestInterstitialVideo();
+            requestLock = false;
+            LogManager.AD_FAIL("InterstitialAd", at);
+        }
 
         eventAdClose = null;
     }
@@ -192,27 +191,11 @@ public class AdNetworkManager : SingletonMonoBehaviour<AdNetworkManager>
     public bool IsUnlockInterstitialAd(bool isPrev = false)
     {
         int unlockStage = 0;
-
-#if WHOLE_MART
         // if (GetABGroup() == 1)
         //     return false;
 
-        unlockStage = (int)SpecCall.Option(eOption.AD_UNLOCK_STAGE_B);
-        return Facade.stage >= unlockStage - (isPrev ? 1 : 0);
-#endif
-
-        // if (GetABTestGroup() == ABTestGroup.A)
-        {
-            //홀수 유저(그룹 A)
-            // unlockStage = (int) SpecCall.Option(eOption.AD_UNLOCK_STAGE_A);
-        }
-        // else
-        {
-            //짝수 유저(그룹 B)
-            // unlockStage = (int) SpecCall.Option(eOption.AD_UNLOCK_STAGE_B);
-        }
-
-        // return Facade.stage >= unlockStage;
+        unlockStage = (int)SpecOptionDict.AdUnlockStage;
+        // return Facade.stage >= unlockStage - (isPrev ? 1 : 0);
         return false;
     }
 
@@ -315,7 +298,7 @@ public class AdNetworkManager : SingletonMonoBehaviour<AdNetworkManager>
 
         if (adNetwork != null)
         {
-            // HandleShowResult(adNetwork.UpdateCheckState());
+            HandleShowResult(adNetwork.UpdateCheckState());
         }
     }
 

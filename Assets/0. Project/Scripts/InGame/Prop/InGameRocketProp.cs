@@ -27,7 +27,7 @@ namespace WholeMart.InGame.Prop
             base.Awake();
             if (rocketType == RocketType.Ad)
             {
-                // targetGroupCount = (int)Facade.Spec.GetOption("AD_BOOSTER_VALUE", 5);
+                targetGroupCount = SpecOptionDict.AdBoosterValue;
             }
             rocketLauncher = RocketLauncher.Create(targetGroupCount * 3, rocketType);
         }

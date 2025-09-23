@@ -51,6 +51,21 @@ namespace WholeMart
         private static float? hintDuration;
         public static float HintDuration => hintDuration ??= GetOptionFromSpec_Float("HINT_DURATION", 2f);
 
+        private static int? readyBoosterTimeAddAmount;
+        public static float ReadyBoosterTimeAddAmount => readyBoosterTimeAddAmount ??= GetOptionFromSpec_Int("READY_BOOSTER_TIME_ADD_AMOUNT", 30);
+
+        private static int? adBoosterValue;
+        public static int AdBoosterValue => adBoosterValue ??= GetOptionFromSpec_Int("AD_BOOSTER_VALUE", 5);
+
+        private static float? specialPropTimerDuration;
+        public static float SpecialPropTimerDuration => specialPropTimerDuration ??= GetOptionFromSpec_Float("SPEICAL_PROP_STOPWATCH_DURATION", 5f);
+
+        private static int? readyBoosterRocketTargetCount;
+        public static int ReadyBoosterRocketTargetCount => readyBoosterRocketTargetCount ??= GetOptionFromSpec_Int("READY_BOOSTER_ROCKET_TARGET_COUNT", 3);
+
+        private static int? adUnlockStage;
+        public static int AdUnlockStage => adUnlockStage ??= GetOptionFromSpec_Int("AD_UNLOCK_STAGE", 30);
+
         #region GetMethods
         
         private static string GetOptionFromSpec_String(string optionName, string defaultData)

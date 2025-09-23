@@ -125,8 +125,8 @@ namespace WholeMart.InGame.Effects
                 await awaitableList[i];
             }
 
-            // var timeAdd = (float)Facade.Spec.GetOption("READY_BOOSTER_TIME_ADD_AMOUNT", 30);
-            // context.AddLimitTime(timeAdd);
+            var timeAdd = SpecOptionDict.ReadyBoosterTimeAddAmount;
+            context.AddLimitTime(timeAdd);
         }
     }
 }

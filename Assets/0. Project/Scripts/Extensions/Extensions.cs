@@ -78,10 +78,21 @@ namespace WholeMart.Common
         {
             return difficulty switch
             {
-                // Difficulty.Normal => "Difficulty_NORMAL".Localize(),
-                // Difficulty.Hard => "Difficulty_HARD".Localize(),
-                // Difficulty.VeryHard => "Difficulty_SUPER_HARD".Localize(),
+                Difficulty.Normal => "Difficulty_NORMAL".Localize(),
+                Difficulty.Hard => "Difficulty_HARD".Localize(),
+                Difficulty.VeryHard => "Difficulty_SUPER_HARD".Localize(),
                 _ => difficulty.ToString()
+            };
+        }
+
+        public static PropType ToPropType(this eSpecialProp specialProp)
+        {
+            return specialProp switch
+            {
+                eSpecialProp.Special_Lightning => PropType.Booster_Rocket,
+                eSpecialProp.Special_Clock => PropType.Booster_Time,
+                eSpecialProp.Special_Bomb => PropType.Booster_Rocket,
+                _ => PropType.None
             };
         }
 

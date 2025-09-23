@@ -2,12 +2,15 @@ using System;
 using Cysharp.Text;
 using UnityEngine;
 using R3;
+using RabbitDog.UIManagements;
 using TMPro;
 using WholeMart.Common;
 
 namespace WholeMart.InGame.UI
 {
-    public class InGameUI : MonoBehaviour
+    [RegisterUILayer(UILayerType.Cover, "Prefabs/InGame/InGameUI.prefab")]
+    [RegisterScene("InGame", "Scenes/InGame.unity", typeof(InGameUI))]
+    public class InGameUI : UILayer
     {
         [Serializable]
         public class DifficultyDict : SerializableDictionary<Difficulty, GameObject> {}
@@ -34,8 +37,9 @@ namespace WholeMart.InGame.UI
         public HudItemFreezingBeam HudItemFreezingBeam => hudItemFreezingBeam;
         public GameObject TimeWarningEffect => timeWarningEffect;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
             gameObject.SetActive(false);
         }
 

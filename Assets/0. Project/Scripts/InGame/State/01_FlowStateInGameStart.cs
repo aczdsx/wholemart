@@ -6,6 +6,7 @@ using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Pool;
 using WholeMart.Common;
 using WholeMart.InGame.Effect;
 using WholeMart.InGame.Effects;
@@ -54,18 +55,19 @@ namespace WholeMart.InGame.State
 
             #region Show Streak Reward
             var streakCount = enterInfo.CurrentStreakCount;
-            // if (streakCount > 0)
-            // {
-            //     streakCount = Mathf.Clamp(streakCount, 0, Facade.Spec.TWinningStreak.All.Max(x => x.count));
-            //     var streaks = Facade.Spec.TWinningStreak.GetByWinningStreak(streakCount).ToList();
-            //     foreach (var reward in streaks)
-            //     {
-            //         var propType = reward.prop_type.ToPropType();
-            //         if (propType == PropType.None)
-            //             continue;
-            //         _context.GenerateSpecialProps(propType, (int)reward.prop_count);
-            //     }
-            // }
+            if (streakCount > 0)
+            {
+                streakCount = Mathf.Clamp(streakCount, 0, SpecDataManager.Instance.TWinningStreak.All.Max(x => x.count));
+                using var _ = ListPool<TWinningStreak>.Get(out var streaks);
+                SpecDataManager.Instance.GetByWinningStreak(streakCount, streaks);
+                foreach (var reward in streaks)
+                {
+                    var propType = reward.prop_type.ToPropType();
+                    if (propType == PropType.None)
+                        continue;
+                    _context.GenerateSpecialProps(propType, (int)reward.prop_count);
+                }
+            }
             #endregion
 
             #region Show Ad Boost
@@ -91,11 +93,11 @@ namespace WholeMart.InGame.State
                 bool useRocket = enterInfo.IsUseReadyRocket;
                 bool useSandglass = enterInfo.IsUseReadySandglass;
 
-                // if (useRocket)
-                // {
-                //     var count = (int)Facade.Spec.GetOption(eOption.READY_BOOSTER_ROCKET_TARGET_COUNT, 3);
-                //     targets = _context.GetAbleToTargetProps(count);
-                // }
+                if (useRocket)
+                {
+                    var count = SpecOptionDict.ReadyBoosterRocketTargetCount;
+                    targets = _context.GetAbleToTargetProps(count);
+                }
 
                 var prefab = (useRocket, useSandglass) switch
                 {

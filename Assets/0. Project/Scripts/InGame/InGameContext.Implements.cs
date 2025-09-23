@@ -357,8 +357,6 @@ namespace WholeMart.InGame
                 }
             }
         }
-
-        // Slot 인덱스는 InGameNormalProp.SlotIndex를 직접 사용합니다.
         #endregion
 
         public void RequestSnapshotAfterStable(float initialDelay = 0.2f)
