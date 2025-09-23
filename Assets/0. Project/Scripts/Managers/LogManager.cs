@@ -11,7 +11,7 @@ using Cysharp.Threading.Tasks;
 using RabbitDog;
 using WholeMart;
 
-public partial class LogManager : SingletonMonoBehaviour<LogManager>
+public class LogManager : SingletonMonoBehaviour<LogManager>
 {
     #region 파이어베이스
 
