@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0a684aaaa8af4c93bc486b61fed27d0, type: 3}
+  m_Name: PropMovementConfig
+  m_EditorClassIdentifier: 
+  Duration: 0.4
+  PathCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0.55752903
+      outSlope: 0.55752903
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.06619719
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1.676736
+      outSlope: 1.676736
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.04507041
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  ControlPoint1Min: 0
+  ControlPoint1Max: 0
+  ControlPoint2Min: 0
+  ControlPoint2Max: 0
+  CurveRangeMin: {x: 0, y: 8, z: 1}
+  CurveRangeMax: {x: 0, y: 8, z: 1}
+  TotalRotationAmount: {x: 0, y: 0, z: 0}
+  RotationFinishRatio: 1
+  MoveCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2.904783
+      outSlope: 2.904783
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.04310093
+    - serializedVersion: 3
+      time: 0.947661
+      value: 1.1058147
+      inSlope: 0.18761319
+      outSlope: 0.18761319
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.093394205
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: -3.5500875
+      outSlope: -3.5500875
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.43864673
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  JumpHeight: 0.5
+  SlotMoveDelay: 0.025
+  SlotMoveDuration: 0.15
+  StartScale: 1
+  PeakScale: 1.5
+  EndScale: 0.75
+  ScaleCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
