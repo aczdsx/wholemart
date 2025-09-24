@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace RabbitDog.Utility
 {
-    public class UnityPoolTransformProvider : SingletonMonoBehaviour<UnityPoolTransformProvider>
+    public class GameObjectPoolTransformProvider : SingletonMonoBehaviour<GameObjectPoolTransformProvider>
     {
         private Transform originsTr = null;
         public Transform OriginsTr => originsTr;

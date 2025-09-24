@@ -39,6 +39,11 @@ namespace RabbitDog.UIManagements
         private Canvas floatingNodeCanvas;
         public Transform FloatingNode => floatingNode;
 
+        // Transition node: dedicated canvas to host transition UIs
+        private Transform transitionNode;
+        private Canvas transitionNodeCanvas;
+        public Transform TransitionNode => transitionNode;
+
         public static event Action<UILayerTransition, string, UILayer> OnUITransitionEvent;
         public static event Action<string> OnSceneUnloadedEvent;
         public static event Action<string> OnSceneLoadedEvent;
@@ -82,10 +87,37 @@ namespace RabbitDog.UIManagements
             dimLayer = null;
             isDimLayerOn = false;
 
+            // TransitionNode 생성 (recycle과 동일한 시점)
+            var transitionGo = new GameObject("TransitionNode", typeof(RectTransform));
+            var transitionRect = transitionGo.GetComponent<RectTransform>();
+            transitionRect.SetParent(transform, false);
+            transitionRect.anchorMin = Vector2.zero;
+            transitionRect.anchorMax = Vector2.one;
+            transitionRect.anchoredPosition = Vector2.zero;
+            transitionRect.pivot = new Vector2(0.5f, 0.5f);
+            transitionRect.sizeDelta = Vector2.zero;
+
+            transitionNodeCanvas = transitionGo.AddComponent<Canvas>();
+            transitionNodeCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            transitionNodeCanvas.overrideSorting = true;
+            transitionNodeCanvas.sortingOrder = 1000; // 최상단 렌더
+
+            if (transitionGo.GetComponent<GraphicRaycaster>() == null)
+            {
+                transitionGo.AddComponent<GraphicRaycaster>();
+            }
+
+            var transitionScaler = transitionGo.AddComponent<CanvasScaler>();
+            transitionScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            transitionScaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
+            
+            transitionNode = transitionGo.transform;
+
             this.database = database;
 
             // 첫번째 씬에서 필요
             ResetNodeRefs();
+
             SelectableBlockerManager.Instance.AddBlocker(this);
         }
 

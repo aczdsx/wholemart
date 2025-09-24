@@ -1,5 +1,6 @@
 using System.Collections;
 using RabbitDog.UIManagements;
+using RabbitDog.Utility;
 using TMPro;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -12,18 +13,20 @@ public class EntrySceneController : MonoBehaviour
     #endregion
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    IEnumerator Start()
+    async void Start()
     {
-        yield return null;
+        await Awaitable.NextFrameAsync();
 
         TMP_Settings.fallbackFontAssets.Clear();
         var h = fallbackFont.LoadAssetAsync<TMP_FontAsset>();
-        yield return h;
+        await h.WaitUntilDone();
         if (h.Result != null)
             TMP_Settings.fallbackFontAssets.Add(h.Result);
 
         
         SceneUILayerManager.Instance.Initialize(new SceneUILayerDatabaseImpl(dimLayerSprite));
+        SceneTransition.Create<SceneTransition_FadeInOut>();
+        await SceneTransition.FadeInAsync();
         SceneUILayerManager.Instance.ChangeScene("Splash");
     }
 }
@@ -32,7 +35,7 @@ public class EntrySceneController : MonoBehaviour
 public partial class SceneUILayerDatabaseImpl : SceneUILayerDatabase
 {
     private Sprite dimLayerSprite;
-    public SceneUILayerDatabaseImpl(Sprite dimLayerSprite)
+    public SceneUILayerDatabaseImpl(Sprite dimLayerSprite) : this()
     {
         this.dimLayerSprite = dimLayerSprite;
     }

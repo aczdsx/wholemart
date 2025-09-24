@@ -4,6 +4,10 @@ using RabbitDog.UIManagements;
 [RegisterScene("Splash", "Scenes/Splash.unity", typeof(SplashMainLayer))]
 public class SplashMainLayer : UILayer
 {
-    
+    protected override void OnPreEnter(object param)
+    {
+        base.OnPreEnter(param);
+        SceneTransition.FadeOutAsync();
+    }
 }
 

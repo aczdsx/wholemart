@@ -1,7 +1,4 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using RabbitDog.Utility;
 using UnityEngine;
 
@@ -12,9 +9,6 @@ namespace RabbitDog.UIManagements
         private static string currentSceneName;
         private static string nextSceneName;
         private static object nextSceneData;
-        private static ISceneTransition transition;
-        private static object viewOption;
-        [SerializeField] private SceneLoadingView view;
 
         public delegate Awaitable SceneLoadedAsyncTask(string prevScene, string nextScene, object defaultUIData);
 
@@ -32,30 +26,14 @@ namespace RabbitDog.UIManagements
         /// <param name="nextScene"></param>
         /// <param name="nextSceneData"></param>
         /// <param name="transition"></param>
-        public static async Awaitable GoToNextScene(string nextScene, object viewOption, object nextSceneData = null, ISceneTransition transition = null)
+        public static void GoToNextScene(string nextScene, object nextSceneData = null)
         {
             // transition 연출 진행중 다른 씬으로 넘어가는 것을 방지하기 위해
             SceneUILayerManager.Instance.isSceneChanging = true;
-            if (transition == null)
-            {
-                transition = new SceneTransition_Instant();
-            }
-
             currentSceneName = SceneUILayerManager.Instance.CurrentSceneName;
-
-            SceneLoading.transition = transition;
-            await transition.FadeInAsync();
             nextSceneName = nextScene;
             SceneLoading.nextSceneData = nextSceneData;
-            SceneLoading.viewOption = viewOption;
             SceneUILayerManager.Instance.ChangeScene("SceneLoading");
-        }
-
-        public void Awake()
-        {
-            if (view == null)
-                return;
-            view.SetViewOption(viewOption);
         }
 
         public void Start()
@@ -79,7 +57,6 @@ namespace RabbitDog.UIManagements
 
         private void OneTimeCheckSceneLoaded()
         {
-            transition.FadeOutAsync().Forget();
             ClearData();
         }
 
@@ -88,7 +65,6 @@ namespace RabbitDog.UIManagements
             currentSceneName = null;
             nextSceneName = null;
             nextSceneData = null;
-            transition = null;
         }
     }
 }

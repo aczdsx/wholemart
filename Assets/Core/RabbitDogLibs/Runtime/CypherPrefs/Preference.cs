@@ -52,8 +52,10 @@ namespace RabbitDog.CypherPrefs
 
 #if ENABLE_MEMORYPACK
     [MemoryPackable]
-#endif
     internal partial class PreferenceDict<TKey, TValue>
+#else
+    internal class PreferenceDict<TKey, TValue>
+#endif
     {
         public Dictionary<TKey, TValue> datas = new ();
         public void Clear()
@@ -85,8 +87,7 @@ namespace RabbitDog.CypherPrefs
         {
             CheckBufferSize(ref Buffer, data.Length + 4);
             Span<byte> bytes;
-            int bytesWritten;
-            if (Convert.TryFromBase64String(data, Buffer, out bytesWritten))
+            if (Convert.TryFromBase64String(data, Buffer, out var bytesWritten))
             {
                 bytes = Buffer.AsSpan(0, bytesWritten);   
             }

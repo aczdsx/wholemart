@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -236,6 +236,21 @@ namespace RabbitDog.Utility
             awaiter.OnCompleted(continuationAction);
         }
 
+        public static async void ContinueWith<TState>(this Awaitable awaitable, Action<TState> continuationAction,
+            TState state)
+        {
+            try
+            {
+                await awaitable;
+                continuationAction.Invoke(state);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                throw e;
+            }
+        }
+
         public static async void ContinueWith<T>(this Awaitable<T> awaitable, Action<T> continuationAction)
         {
             try
@@ -246,7 +261,7 @@ namespace RabbitDog.Utility
             catch (Exception e)
             {
                 Debug.LogException(e);
-                continuationAction.Invoke(default);
+                throw e;
             }
         }
 
@@ -261,7 +276,7 @@ namespace RabbitDog.Utility
             catch (Exception e)
             {
                 Debug.LogException(e);
-                continuationAction?.Invoke(default, state);
+                throw e;
             }
         }
     }
