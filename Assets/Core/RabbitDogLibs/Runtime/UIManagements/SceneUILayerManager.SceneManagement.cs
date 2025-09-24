@@ -117,8 +117,8 @@ namespace RabbitDog.UIManagements
 
             // 5. 이전 씬 언로드
             OnSceneUnloadedEvent?.Invoke(CurrentSceneName);
-            if (prevHandle.IsValid())
-                Addressables.UnloadSceneAsync(prevHandle);
+            // if (prevHandle.IsValid())
+            //     Addressables.UnloadSceneAsync(prevHandle);
 
             Resources.UnloadUnusedAssets();
             GC.Collect();

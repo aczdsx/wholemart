@@ -101,11 +101,11 @@ public abstract class SimpleSwapper : CachedMonoBehaviour
 
 public static class SimpleSwapperExtensions
 {
-    public static void Swap(this IEnumerable<SimpleSwapper> swappers, SimpleSwapType swapType)
+    public static void Swap(this IReadOnlyList<SimpleSwapper> swappers, SimpleSwapType swapType)
     {
-        foreach (var swapper in swappers)
+        for (var i = 0; i < swappers.Count; i++)
         {
-            swapper.Swap(swapType);
+            swappers[i].Swap(swapType);
         }
     }
 }

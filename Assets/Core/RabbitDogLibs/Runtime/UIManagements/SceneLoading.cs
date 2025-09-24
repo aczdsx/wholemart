@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace RabbitDog.UIManagements
 {
-    public class SceneLoading : CachedMonoBehaviour
+    public abstract class SceneLoading : UILayer
     {
         private static string currentSceneName;
         private static string nextSceneName;
@@ -36,12 +36,12 @@ namespace RabbitDog.UIManagements
             SceneUILayerManager.Instance.ChangeScene("SceneLoading");
         }
 
-        public void Start()
+        protected internal override void OnPreEnter(object param)
         {
-            StartAsync().Forget();
+            EnterAsync().Forget();
         }
 
-        private async Awaitable StartAsync()
+        private async Awaitable EnterAsync()
         {
             await Awaitable.NextFrameAsync();
             var allTasks = new Awaitable[startChangeSceneAsyncTasks.Count];

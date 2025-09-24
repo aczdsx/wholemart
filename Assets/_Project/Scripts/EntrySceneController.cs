@@ -1,4 +1,5 @@
 using System.Collections;
+using RabbitDog.UIExtensions;
 using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using TMPro;
@@ -28,6 +29,13 @@ public class EntrySceneController : MonoBehaviour
         SceneTransition.Create<SceneTransition_FadeInOut>();
         await SceneTransition.FadeInAsync();
         SceneUILayerManager.Instance.ChangeScene("Splash");
+        RDButton.OnPlayDefaultClickSound += (type) =>
+        {
+            if (type == DefaultClickSoundType.Basic)
+            {
+                SoundManager.PlayClick();
+            }
+        };
     }
 }
 

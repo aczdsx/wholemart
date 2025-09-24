@@ -7,12 +7,7 @@ using RabbitDog;
 namespace WholeMart
 {
     public partial class SpecDataManager : SingletonMonoBehaviour<SpecDataManager>
-    {        
-        public void LoadData()
-        {
-            LoadFromResource();
-        }
-        
+    {
         public SpecOption GetOption(string key)
         {
             return SpecOption.Get(key);

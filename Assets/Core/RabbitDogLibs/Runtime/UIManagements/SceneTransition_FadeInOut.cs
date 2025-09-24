@@ -13,7 +13,7 @@ namespace RabbitDog.UIManagements
         {
             var dimLayer = CachedGo.AddComponent<Image>();
             dimLayer.color = new Color(0f, 0f, 0f, 0f);
-            var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            var tex = new Texture2D(1, 1, TextureFormat.RGBA32, false);
             tex.SetPixel(0, 0, Color.black);
             tex.Apply();
             dimLayer.sprite = Sprite.Create(tex, new Rect(0, 0, 1, 1), Vector2.one * 0.5f);
