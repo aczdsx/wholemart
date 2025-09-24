@@ -1,0 +1,58 @@
+using System;
+using RabbitDog.UIManagements;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+
+namespace RabbitDog.UIExtensions
+{
+    public enum DefaultClickSoundType
+    {
+        None = -1,
+        Basic,
+        Custom_0,
+        Custom_1,
+        Custom_2,
+    }
+
+    [AddComponentMenu("UI/RabbitDog Button")]
+    public class RDButton : Button
+    {
+        [SerializeField] private bool isBlockDrag = false;
+        [SerializeField] private bool useDefaultClickSound = true;
+        [SerializeField] private DefaultClickSoundType defaultClickSoundType;
+        public static event Action<DefaultClickSoundType> OnPlayDefaultClickSound;
+
+        public override void OnPointerClick(PointerEventData eventData)
+        {
+            if (!SelectableBlockerManager.Instance.IsAllowSelectable(name))
+            {
+                return;
+            }
+
+            SelectableBlockerManager.Instance.OnClicked(gameObject.name);
+            if (useDefaultClickSound)
+            {
+                OnPlayDefaultClickSound?.Invoke(defaultClickSoundType);
+            }
+
+            base.OnPointerClick(eventData);
+        }
+
+        public override void OnSubmit(BaseEventData eventData)
+        {
+            if (!SelectableBlockerManager.Instance.IsAllowSelectable(name))
+            {
+                return;
+            }
+
+            SelectableBlockerManager.Instance.OnClicked(gameObject.name);
+            if (useDefaultClickSound)
+            {
+                OnPlayDefaultClickSound?.Invoke(defaultClickSoundType);
+            }
+
+            base.OnSubmit(eventData);
+        }
+    }
+}
