@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
-using CookApps.Analytics;
 using Cysharp.Threading.Tasks;
 
 namespace Com.Cookapps.AppLovin
@@ -248,16 +247,16 @@ namespace Com.Cookapps.AppLovin
         {
             try
             {
-                var info = new CookAppsAdInfo()
-                {
-                    mediation = EnumAdMediation.AppLovin,
-                    ad_network = adInfo.NetworkName,
-                    ad_type = EnumAdType.rewarded,
-                    ad_unit_id = adInfo.AdUnitIdentifier,
-                    ad_placement = adInfo.Placement,
-                    revenue = adInfo.Revenue,
-                };
-                CAppEvent.ReportAdClickedThread(info);
+                // var info = new CookAppsAdInfo()
+                // {
+                //     mediation = EnumAdMediation.AppLovin,
+                //     ad_network = adInfo.NetworkName,
+                //     ad_type = EnumAdType.rewarded,
+                //     ad_unit_id = adInfo.AdUnitIdentifier,
+                //     ad_placement = adInfo.Placement,
+                //     revenue = adInfo.Revenue,
+                // };
+                // CAppEvent.ReportAdClickedThread(info);
                 await UniTask.SwitchToMainThread();
 
                 AppsflyerManager.Instance.SendAdRvRequestedEvent("rewarded", adInfo.NetworkName);
@@ -276,16 +275,16 @@ namespace Com.Cookapps.AppLovin
         {
             try
             {
-                var info = new CookAppsAdInfo()
-                {
-                    mediation = EnumAdMediation.AppLovin,
-                    ad_network = adInfo.NetworkName,
-                    ad_type = EnumAdType.rewarded,
-                    ad_unit_id = adInfo.AdUnitIdentifier,
-                    ad_placement = adInfo.Placement,
-                    revenue = adInfo.Revenue,
-                };
-                CAppEvent.ReportAdStartThread(info);
+                // var info = new CookAppsAdInfo()
+                // {
+                //     mediation = EnumAdMediation.AppLovin,
+                //     ad_network = adInfo.NetworkName,
+                //     ad_type = EnumAdType.rewarded,
+                //     ad_unit_id = adInfo.AdUnitIdentifier,
+                //     ad_placement = adInfo.Placement,
+                //     revenue = adInfo.Revenue,
+                // };
+                // CAppEvent.ReportAdStartThread(info);
                 await UniTask.SwitchToMainThread();
 
                 AppsflyerManager.Instance.SendAdRvCompletedEvent("rewarded", adInfo.NetworkName);
@@ -305,16 +304,16 @@ namespace Com.Cookapps.AppLovin
 
             try
             {
-                var info = new CookAppsAdInfo()
-                {
-                    mediation = EnumAdMediation.AppLovin,
-                    ad_network = adInfo.NetworkName,
-                    ad_type = EnumAdType.rewarded,
-                    ad_unit_id = adInfo.AdUnitIdentifier,
-                    ad_placement = adInfo.Placement,
-                    revenue = adInfo.Revenue,
-                };
-                CAppEvent.ReportAdRewardThread(info);
+                // var info = new CookAppsAdInfo()
+                // {
+                //     mediation = EnumAdMediation.AppLovin,
+                //     ad_network = adInfo.NetworkName,
+                //     ad_type = EnumAdType.rewarded,
+                //     ad_unit_id = adInfo.AdUnitIdentifier,
+                //     ad_placement = adInfo.Placement,
+                //     revenue = adInfo.Revenue,
+                // };
+                // CAppEvent.ReportAdRewardThread(info);
                 await UniTask.SwitchToMainThread();
             }
             catch (Exception e)
@@ -329,16 +328,16 @@ namespace Com.Cookapps.AppLovin
         {
             try
             {
-                var info = new CookAppsAdInfo()
-                {
-                    mediation = EnumAdMediation.AppLovin,
-                    ad_network = adInfo.NetworkName,
-                    ad_type = EnumAdType.rewarded,
-                    ad_unit_id = adInfo.AdUnitIdentifier,
-                    ad_placement = adInfo.Placement,
-                    revenue = adInfo.Revenue,
-                };
-                CAppEvent.ReportAdRevenuePaidThread(info);
+                // var info = new CookAppsAdInfo()
+                // {
+                //     mediation = EnumAdMediation.AppLovin,
+                //     ad_network = adInfo.NetworkName,
+                //     ad_type = EnumAdType.rewarded,
+                //     ad_unit_id = adInfo.AdUnitIdentifier,
+                //     ad_placement = adInfo.Placement,
+                //     revenue = adInfo.Revenue,
+                // };
+                // CAppEvent.ReportAdRevenuePaidThread(info);
                 await UniTask.SwitchToMainThread();
 
                 AppsflyerManager.Instance.SendAdViewEvent("rewarded", adInfo.NetworkName, "USD", adInfo.Revenue.ToString());
@@ -361,16 +360,16 @@ namespace Com.Cookapps.AppLovin
         {
             try
             {
-                var info = new CookAppsAdInfo()
-                {
-                    mediation = EnumAdMediation.AppLovin,
-                    ad_network = adInfo.NetworkName,
-                    ad_type = EnumAdType.interstitial,
-                    ad_unit_id = adInfo.AdUnitIdentifier,
-                    ad_placement = adInfo.Placement,
-                    revenue = adInfo.Revenue,
-                };
-                CAppEvent.ReportAdClickedThread(info);
+                // var info = new CookAppsAdInfo()
+                // {
+                //     mediation = EnumAdMediation.AppLovin,
+                //     ad_network = adInfo.NetworkName,
+                //     ad_type = EnumAdType.interstitial,
+                //     ad_unit_id = adInfo.AdUnitIdentifier,
+                //     ad_placement = adInfo.Placement,
+                //     revenue = adInfo.Revenue,
+                // };
+                // CAppEvent.ReportAdClickedThread(info);
                 await UniTask.SwitchToMainThread();
 
                 AppsflyerManager.Instance.SendAdInterstitialRequestedEvent("interstitial", adInfo.NetworkName);
@@ -389,16 +388,16 @@ namespace Com.Cookapps.AppLovin
         {
             try
             {
-                var info = new CookAppsAdInfo()
-                {
-                    mediation = EnumAdMediation.AppLovin,
-                    ad_network = adInfo.NetworkName,
-                    ad_type = EnumAdType.interstitial,
-                    ad_unit_id = adInfo.AdUnitIdentifier,
-                    ad_placement = adInfo.Placement,
-                    revenue = adInfo.Revenue,
-                };
-                CAppEvent.ReportAdStartThread(info);
+                // var info = new CookAppsAdInfo()
+                // {
+                //     mediation = EnumAdMediation.AppLovin,
+                //     ad_network = adInfo.NetworkName,
+                //     ad_type = EnumAdType.interstitial,
+                //     ad_unit_id = adInfo.AdUnitIdentifier,
+                //     ad_placement = adInfo.Placement,
+                //     revenue = adInfo.Revenue,
+                // };
+                // CAppEvent.ReportAdStartThread(info);
                 await UniTask.SwitchToMainThread();
 
                 AppsflyerManager.Instance.SendAdInterstitialExitEvent("interstitial", adInfo.NetworkName);
@@ -416,16 +415,16 @@ namespace Com.Cookapps.AppLovin
         {
             try
             {
-                var info = new CookAppsAdInfo()
-                {
-                    mediation = EnumAdMediation.AppLovin,
-                    ad_network = adInfo.NetworkName,
-                    ad_type = EnumAdType.interstitial,
-                    ad_unit_id = adInfo.AdUnitIdentifier,
-                    ad_placement = adInfo.Placement,
-                    revenue = adInfo.Revenue,
-                };
-                CAppEvent.ReportAdRevenuePaidThread(info);
+                // var info = new CookAppsAdInfo()
+                // {
+                //     mediation = EnumAdMediation.AppLovin,
+                //     ad_network = adInfo.NetworkName,
+                //     ad_type = EnumAdType.interstitial,
+                //     ad_unit_id = adInfo.AdUnitIdentifier,
+                //     ad_placement = adInfo.Placement,
+                //     revenue = adInfo.Revenue,
+                // };
+                // CAppEvent.ReportAdRevenuePaidThread(info);
                 await UniTask.SwitchToMainThread();
 
                 AppsflyerManager.Instance.SendAdViewEvent("interstitial", adInfo.NetworkName, "USD", adInfo.Revenue.ToString());

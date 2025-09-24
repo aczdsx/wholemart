@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using CookApps.AnalyticsLite;
 using UnityEngine;
 using Firebase.Analytics;
 using Firebase.Crashlytics;
 using Firebase;
 using Firebase.Extensions;
-using CookApps.Analytics;
 using Cysharp.Threading.Tasks;
 using RabbitDog;
 using WholeMart;
@@ -279,7 +279,7 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
     /// <param name="parameters"></param>
     private static void ReportCustom(string eventName, Dictionary<string, object> parameters)
     {
-        CAppEvent.ReportCustom(eventName, parameters);
+        CAppEventLite.ReportCustom(eventName, parameters);
 
         LogFirebaseEvent(eventName, parameters);
         EventDebugLog(eventName, parameters);
@@ -313,15 +313,6 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
     }
 
     #endregion
-
-    protected void OnApplicationPause(bool pauseStatus)
-    {
-        if (pauseStatus)
-        {
-            //앱 백그라운드에 들어갔을때 버퍼에 담겨 있는 이벤트 즉시 전송
-            CAppEvent.FlushBuffer();
-        }
-    }
 
     #region 퍼널
 
@@ -397,7 +388,7 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         try
         {
             SetCustomFixedValue();
-            CAppEvent.ReportInAppPurchaseFailed((UnityEngine.Purchasing.PurchaseFailureReason) reason.Code, id, at, order_id);
+            // CAppEventLite.ReportInAppPurchase((UnityEngine.Purchasing.PurchaseFailureReason) reason.Code, id, at, order_id);
         }
         catch (Exception e)
         {
