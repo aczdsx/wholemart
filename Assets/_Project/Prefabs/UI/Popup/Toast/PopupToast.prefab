@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 1751456824845524093}
   - component: {fileID: 982721793679851339}
   - component: {fileID: 8036263884908913634}
-  - component: {fileID: 3562442580526568569}
   - component: {fileID: 3953452412007566989}
   m_Layer: 5
   m_Name: PopupToast
@@ -117,30 +116,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &3562442580526568569
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2312610262597299367}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 662be6fc0986cb049aeccdae2ecfd92a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  popupType: 1
-  rtContent: {fileID: 328607656924682525}
-  duration: 0.3
-  closeByEscapeType: 2
-  animType: 4
-  animator: {fileID: 3953452412007566989}
-  animatorCloseMessage: Close
-  animatorOpenMessage: Open
-  isFixStackLayer: 0
-  isIgnoreStackLayer: 1
-  trNormal: {fileID: 4126644629706273272}
-  txtNormal: {fileID: 9191087280203471669}
 --- !u!95 &3953452412007566989
 Animator:
   serializedVersion: 7
