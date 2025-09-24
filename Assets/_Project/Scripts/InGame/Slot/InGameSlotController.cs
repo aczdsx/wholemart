@@ -9,7 +9,6 @@ using UnityEngine.Pool;
 using WholeMart.InGame.Effect;
 using WholeMart.InGame.Prop;
 using WholeMart.InGame.State;
-using WholeMart.Pool;
 
 namespace WholeMart.InGame.Slot
 {
@@ -190,7 +189,7 @@ namespace WholeMart.InGame.Slot
                     arr[j].Merge();
                 }
 
-                var pool = GameObjectPoolManager.GetPool<InGamePropMerger>(GameObjectPoolType.InGamePropMerger);
+                var pool = GameObjectPoolManager.GetPool<InGamePropMerger>(EffectAddress.InGamePropMerger);
                 var merger = pool.Get(slots[i+1].transform);
                 merger.transform.position = slots[i + 1].PropRootTransform.position;
                 merger.transform.rotation = Quaternion.Euler(0f, 0f, 0f);
@@ -237,7 +236,7 @@ namespace WholeMart.InGame.Slot
         {
             bool isCleared = false;
             // clear animation
-            var pool = await GameObjectPoolManager.GetPoolAsync<Transform>(GameObjectPoolType.InGameContinueCleaner);
+            var pool = await GameObjectPoolManager.GetPoolAsync<Transform>(EffectAddress.InGameContinueCleaner);
             var cleanerGo = pool.Get(transform);
             cleanerGo.transform.localPosition = Vector3.zero;
             var child = cleanerGo.transform.GetChild(0);

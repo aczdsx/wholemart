@@ -2,7 +2,6 @@ using UnityEngine;
 using System.Collections.Generic;
 using RabbitDog.Utility;
 using WholeMart.InGame.Effect;
-using WholeMart.Pool;
 using WholeMart.StateMachine;
 
 namespace WholeMart.InGame.State
@@ -52,7 +51,7 @@ namespace WholeMart.InGame.State
             }
             else
             {
-                var pool = await GameObjectPoolManager.GetPoolAsync<ContinueTimeBooster>(GameObjectPoolType.InGameContinueTimeBooster);
+                var pool = await GameObjectPoolManager.GetPoolAsync<ContinueTimeBooster>(EffectAddress.InGameContinueTimeBooster);
                 var comp = pool.Get(null);
                 comp.Initialize(_context);
                 await comp.RunAnimation(addTime);

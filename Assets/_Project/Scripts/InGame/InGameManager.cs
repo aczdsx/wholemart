@@ -1,18 +1,15 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using EPOOutline;
 using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using WholeMart.Common;
 using WholeMart.InGame.Effect;
 using WholeMart.InGame.Effects;
 using WholeMart.InGame.Prop;
 using WholeMart.InGame.State;
 using WholeMart.InGame.Touch;
-using WholeMart.Pool;
 using WholeMart.StateMachine;
 
 namespace WholeMart.InGame
@@ -116,9 +113,9 @@ namespace WholeMart.InGame
 
             PropLoader.Instance.UnloadAllProps();
             var awaitable1 = PropLoader.Instance.LoadProps(context.EnterInfo.StageInfo);
-            var awaitable2 = GameObjectPoolManager.PreloadPool<InGamePropMerger>(GameObjectPoolType.InGamePropMerger);
-            var awaitable3 = GameObjectPoolManager.PreloadPool<Transform>(GameObjectPoolType.InGameWindBlower);
-            var awaitable4 = GameObjectPoolManager.PreloadPool<UIEffectMoverFromWorld>(GameObjectPoolType.InGameTimeObject);
+            var awaitable2 = GameObjectPoolManager.PreloadPool<InGamePropMerger>(EffectAddress.InGamePropMerger);
+            var awaitable3 = GameObjectPoolManager.PreloadPool<Transform>(EffectAddress.InGameWindBlower);
+            var awaitable4 = GameObjectPoolManager.PreloadPool<UIEffectMoverFromWorld>(EffectAddress.InGameTimeObject);
 
             // 0.5초 고정대기
             await Awaitable.WaitForSecondsAsync(0.5f);
@@ -185,9 +182,9 @@ namespace WholeMart.InGame
             PropLoader.Instance.UnloadAllProps();
             var propTypes = snapshot.props.Select(x => x.type).Distinct().ToArray();
             var pre1 = PropLoader.Instance.LoadProps(propTypes);
-            var pre2 = GameObjectPoolManager.PreloadPool<InGamePropMerger>(GameObjectPoolType.InGamePropMerger);
-            var pre3 = GameObjectPoolManager.PreloadPool<Transform>(GameObjectPoolType.InGameWindBlower);
-            var pre4 = GameObjectPoolManager.PreloadPool<UIEffectMoverFromWorld>(GameObjectPoolType.InGameTimeObject);
+            var pre2 = GameObjectPoolManager.PreloadPool<InGamePropMerger>(EffectAddress.InGamePropMerger);
+            var pre3 = GameObjectPoolManager.PreloadPool<Transform>(EffectAddress.InGameWindBlower);
+            var pre4 = GameObjectPoolManager.PreloadPool<UIEffectMoverFromWorld>(EffectAddress.InGameTimeObject);
 
             await pre1; await pre2; await pre3; await pre4;
 

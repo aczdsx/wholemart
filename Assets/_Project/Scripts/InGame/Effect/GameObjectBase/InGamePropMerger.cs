@@ -1,8 +1,7 @@
-using System;
+using RabbitDog.Utility;
 using UnityEngine;
 using WholeMart.Common;
 using WholeMart.InGame.Prop;
-using WholeMart.Pool;
 
 namespace WholeMart.InGame.Effect
 {
@@ -45,7 +44,7 @@ namespace WholeMart.InGame.Effect
             left.transform.SetParent(null);
             right.transform.SetParent(null);
             center.transform.SetParent(null);
-            var pool = GameObjectPoolManager.GetPool<InGamePropMerger>(GameObjectPoolType.InGamePropMerger);
+            var pool = GameObjectPoolManager.GetPool<InGamePropMerger>(EffectAddress.InGamePropMerger);
             pool.Return(this);
         }
     }

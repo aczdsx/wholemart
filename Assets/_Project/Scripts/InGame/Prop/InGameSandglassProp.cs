@@ -2,8 +2,8 @@ using CS.AudioToolkit;
 using PrimeTween;
 using RabbitDog.Utility;
 using UnityEngine;
+using WholeMart.InGame.Effect;
 using WholeMart.InGame.Effects;
-using WholeMart.Pool;
 
 namespace WholeMart.InGame.Prop
 {
@@ -33,12 +33,12 @@ namespace WholeMart.InGame.Prop
                 self._context.AddLimitTime(addTime);
                 UIEffectMoverFromWorld timeObject;
                 {
-                    var pool = GameObjectPoolManager.GetPool<UIEffectMoverFromWorld>(GameObjectPoolType.InGameTimeObject);
+                    var pool = GameObjectPoolManager.GetPool<UIEffectMoverFromWorld>(EffectAddress.InGameTimeObject);
                     timeObject = pool.Get(self._context.InGameUI.InGameUICanvas.transform);
                 }
                 timeObject.SetData(self.transform.position, self._context.InGameUI.TimerNode.CachedRectTr, self._context.InGameUI.InGameUICanvas, mover =>
                 {
-                    var pool = GameObjectPoolManager.GetPool<UIEffectMoverFromWorld>(GameObjectPoolType.InGameTimeObject);
+                    var pool = GameObjectPoolManager.GetPool<UIEffectMoverFromWorld>(EffectAddress.InGameTimeObject);
                     pool.Return(mover);
                 });
 

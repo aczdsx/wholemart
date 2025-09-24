@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
+using RabbitDog.Utility;
 using UnityEngine;
+using WholeMart.InGame.Effect;
 using WholeMart.InGame.Prop;
-using WholeMart.Pool;
 
 namespace WholeMart.InGame.Effects
 {
@@ -54,7 +55,7 @@ namespace WholeMart.InGame.Effects
 
         private void CreateTimeObjects()
         {
-            var pool = GameObjectPoolManager.GetPool<UIEffectMoverFromWorld>(GameObjectPoolType.InGameTimeObject);
+            var pool = GameObjectPoolManager.GetPool<UIEffectMoverFromWorld>(EffectAddress.InGameTimeObject);
             timeObjects = new UIEffectMoverFromWorld[3];
             for (var i = 0; i < 3; i++)
             {
@@ -108,7 +109,7 @@ namespace WholeMart.InGame.Effects
                 {
                     try
                     {
-                        var pool = GameObjectPoolManager.GetPool<UIEffectMoverFromWorld>(GameObjectPoolType.InGameTimeObject);
+                        var pool = GameObjectPoolManager.GetPool<UIEffectMoverFromWorld>(EffectAddress.InGameTimeObject);
                         pool.Return(mover);
                     }
                     catch
