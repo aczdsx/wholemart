@@ -66,6 +66,9 @@ namespace WholeMart
         private static int? adUnlockStage;
         public static int AdUnlockStage => adUnlockStage ??= GetOptionFromSpec_Int("AD_UNLOCK_STAGE", 30);
 
+        private static int? startCoin;
+        public static int StartCoin => startCoin ??= GetOptionFromSpec_Int("START_COIN", 500);
+
         #region GetMethods
         
         private static string GetOptionFromSpec_String(string optionName, string defaultData)

@@ -19,14 +19,15 @@ public class SplashMainLayer : UILayer
 
     private async Awaitable EnterAsync()
     {
-        var fadeOutAsync = SceneTransition.FadeOutAsync();
+        await Awaitable.NextFrameAsync();
+        await SceneTransition.FadeOutAsync();
 
         var handle = audioControllerRef.InstantiateAsync();
         var audioController = await handle.WaitUntilDone();
         audioController.name = "AudioController";
         DontDestroyOnLoad(audioController);
-        await fadeOutAsync;
         SpecDataManager.Instance.LoadFromResource();
+        UserDataManager.Instance.Initialize();
         
         SceneTransition.Create<SceneTransition_FadeInOut>();
         await SceneTransition.FadeInAsync();
