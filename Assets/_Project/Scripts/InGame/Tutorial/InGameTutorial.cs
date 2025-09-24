@@ -52,7 +52,7 @@ namespace WholeMart.InGame.Tutorial
 
         [Serializable] public class BoosterTutorialTargetsBundle
         {
-            [Serializable] public class BoosterDict : SerializableDictionary<eItem, BoosterNode> { }
+            [Serializable] public class BoosterDict : SerializableDictionary<AssetType, BoosterNode> { }
 
             public BoosterDict boosterNodes;
             public Transform tutorialTarget;

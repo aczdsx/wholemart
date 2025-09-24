@@ -10,710 +10,300 @@ namespace WholeMart
 {
 
     [GeneratorSpecData]
-    public partial class StageInfo
+    public partial class SpecOption
     {
-        /// #SheetIndex
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public int stage_id;
-        public global::WholeMart.Difficulty difficulty;
-        public int tutorial_id;
-        public int combo_per_one_cycle;
-        public int limit_time;
-        public int star_3_limit;
-        public int star_2_limit;
-        public int[] mission_index_list = global::System.Array.Empty<int>();
-        public global::WholeMart.PropType prop_type_0;
-        public int prop_count_0;
-        public global::WholeMart.PropType prop_type_1;
-        public int prop_count_1;
-        public global::WholeMart.PropType prop_type_2;
-        public int prop_count_2;
-        public global::WholeMart.PropType prop_type_3;
-        public int prop_count_3;
-        public global::WholeMart.PropType prop_type_4;
-        public int prop_count_4;
-        public global::WholeMart.PropType prop_type_5;
-        public int prop_count_5;
-        public global::WholeMart.PropType prop_type_6;
-        public int prop_count_6;
-        public global::WholeMart.PropType prop_type_7;
-        public int prop_count_7;
-        public global::WholeMart.PropType prop_type_8;
-        public int prop_count_8;
-        public global::WholeMart.PropType prop_type_9;
-        public int prop_count_9;
-        public global::WholeMart.PropType prop_type_10;
-        public int prop_count_10;
-        public global::WholeMart.PropType prop_type_11;
-        public int prop_count_11;
-        public global::WholeMart.PropType prop_type_12;
-        public int prop_count_12;
-        public global::WholeMart.PropType prop_type_13;
-        public int prop_count_13;
-    }
-
-    [GeneratorSpecData]
-    public partial class StageInfo_A
-    {
-        /// #SheetIndex
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public int stage_id;
-        public global::WholeMart.Difficulty difficulty;
-        public int tutorial_id;
-        public int combo_per_one_cycle;
-        public int limit_time;
-        public int star_3_limit;
-        public int star_2_limit;
-        public int[] mission_index_list = global::System.Array.Empty<int>();
-        public global::WholeMart.PropType prop_type_0;
-        public int prop_count_0;
-        public global::WholeMart.PropType prop_type_1;
-        public int prop_count_1;
-        public global::WholeMart.PropType prop_type_2;
-        public int prop_count_2;
-        public global::WholeMart.PropType prop_type_3;
-        public int prop_count_3;
-        public global::WholeMart.PropType prop_type_4;
-        public int prop_count_4;
-        public global::WholeMart.PropType prop_type_5;
-        public int prop_count_5;
-        public global::WholeMart.PropType prop_type_6;
-        public int prop_count_6;
-        public global::WholeMart.PropType prop_type_7;
-        public int prop_count_7;
-        public global::WholeMart.PropType prop_type_8;
-        public int prop_count_8;
-        public global::WholeMart.PropType prop_type_9;
-        public int prop_count_9;
-        public global::WholeMart.PropType prop_type_10;
-        public int prop_count_10;
-        public global::WholeMart.PropType prop_type_11;
-        public int prop_count_11;
-        public global::WholeMart.PropType prop_type_12;
-        public int prop_count_12;
-        public global::WholeMart.PropType prop_type_13;
-        public int prop_count_13;
-    }
-
-    [GeneratorSpecData]
-    public partial class StageInfo_B
-    {
-        /// #SheetIndex
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public int stage_id;
-        public global::WholeMart.Difficulty difficulty;
-        public int tutorial_id;
-        public int combo_per_one_cycle;
-        public int limit_time;
-        public int star_3_limit;
-        public int star_2_limit;
-        public int[] mission_index_list = global::System.Array.Empty<int>();
-        public global::WholeMart.PropType prop_type_0;
-        public int prop_count_0;
-        public global::WholeMart.PropType prop_type_1;
-        public int prop_count_1;
-        public global::WholeMart.PropType prop_type_2;
-        public int prop_count_2;
-        public global::WholeMart.PropType prop_type_3;
-        public int prop_count_3;
-        public global::WholeMart.PropType prop_type_4;
-        public int prop_count_4;
-        public global::WholeMart.PropType prop_type_5;
-        public int prop_count_5;
-        public global::WholeMart.PropType prop_type_6;
-        public int prop_count_6;
-        public global::WholeMart.PropType prop_type_7;
-        public int prop_count_7;
-        public global::WholeMart.PropType prop_type_8;
-        public int prop_count_8;
-        public global::WholeMart.PropType prop_type_9;
-        public int prop_count_9;
-        public global::WholeMart.PropType prop_type_10;
-        public int prop_count_10;
-        public global::WholeMart.PropType prop_type_11;
-        public int prop_count_11;
-        public global::WholeMart.PropType prop_type_12;
-        public int prop_count_12;
-        public global::WholeMart.PropType prop_type_13;
-        public int prop_count_13;
-    }
-
-    [GeneratorSpecData]
-    public partial class StageInfo_C
-    {
-        /// #SheetIndex
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public int stage_id;
-        public global::WholeMart.Difficulty difficulty;
-        public int tutorial_id;
-        public int combo_per_one_cycle;
-        public int limit_time;
-        public int star_3_limit;
-        public int star_2_limit;
-        public int[] mission_index_list = global::System.Array.Empty<int>();
-        public global::WholeMart.PropType prop_type_0;
-        public int prop_count_0;
-        public global::WholeMart.PropType prop_type_1;
-        public int prop_count_1;
-        public global::WholeMart.PropType prop_type_2;
-        public int prop_count_2;
-        public global::WholeMart.PropType prop_type_3;
-        public int prop_count_3;
-        public global::WholeMart.PropType prop_type_4;
-        public int prop_count_4;
-        public global::WholeMart.PropType prop_type_5;
-        public int prop_count_5;
-        public global::WholeMart.PropType prop_type_6;
-        public int prop_count_6;
-        public global::WholeMart.PropType prop_type_7;
-        public int prop_count_7;
-        public global::WholeMart.PropType prop_type_8;
-        public int prop_count_8;
-        public global::WholeMart.PropType prop_type_9;
-        public int prop_count_9;
-        public global::WholeMart.PropType prop_type_10;
-        public int prop_count_10;
-        public global::WholeMart.PropType prop_type_11;
-        public int prop_count_11;
-        public global::WholeMart.PropType prop_type_12;
-        public int prop_count_12;
-        public global::WholeMart.PropType prop_type_13;
-        public int prop_count_13;
-    }
-
-    [GeneratorSpecData]
-    public partial class TOption
-    {
-        /// 옵션키
+        /// #Menu
         [GeneratorId(nameof(key), typeof(string))]
         public string key;
-        /// 옵션값
         public string value;
     }
 
     [GeneratorSpecData]
-    public partial class ServerItem
+    public partial class SpecRewardGroup
     {
-        /// 아이디
-        [GeneratorId(nameof(ItemId), typeof(int))]
-        public int ItemId;
-        /// 카테고리
-        public string Category;
-        /// 이름
-        public string Name;
-        /// 관리타입
-        public string PriceType;
-        /// 유니크 여부
-        public string IsUnique;
-        /// 초기지급 갯수
-        public uint[] InitCount = global::System.Array.Empty<uint>();
-        /// 초기지급 메타데이터(개발자용)
-        public string[] InitMetadata = global::System.Array.Empty<string>();
-        /// 아이템에 따른 앱이벤트 방식
-        public global::WholeMart.eItemAppEventType appevent_type;
-        public int arg_a;
-        public int target_id;
-        public string name_key;
-        public string desc_key;
-        public string icon;
-    }
-
-    [GeneratorSpecData]
-    public partial class ItemBundle
-    {
-        /// 아이디
-        [GeneratorId(nameof(Id), typeof(int))]
-        public int Id;
-        /// 상자 아이디
-        [GeneratorIdToData(nameof(BundleId), typeof(ServerItem))]
-        public int BundleId;
-        /// 아이템 아이디
-        [GeneratorIdToData(nameof(ItemId), typeof(ServerItem))]
-        public int ItemId;
-        /// 보상 수
-        public int ItemCount;
-    }
-
-    [GeneratorSpecData]
-    public partial class StageDefault
-    {
-        /// pk
-        [GeneratorId(nameof(Id), typeof(int))]
-        public int Id;
-        /// 스테이지
-        public int StageId;
-        /// 다음 스테이지
-        public int NextStageId;
-    }
-
-    [GeneratorSpecData]
-    public partial class TStageTheme
-    {
-        /// #SheetIndex
         [GeneratorId(nameof(id), typeof(int))]
         public int id;
-        public global::WholeMart.eLevelTheme theme;
-        public int coming_soon;
-        public int stage_start;
-        public int stage_end;
+        /// dim=중복
+        public int reward_group_id;
+        public global::WholeMart.RewardType reward_type;
+        public int reward_id;
+        public long reward_amount;
     }
 
     [GeneratorSpecData]
-    public partial class ServerShop
+    public partial class SpecConsumeGroup
     {
-        /// 아이디
-        [GeneratorId(nameof(Id), typeof(string))]
-        public string Id;
-        /// 카테고리
-        public string Category;
-        /// 인앱결제
-        public bool IsCashCheckRequired;
-        /// 스토어 상품 id
-        [GeneratorIdToData(nameof(ProductId), typeof(ServerPriceTemplate))]
-        public string ProductId;
-        /// 상품 이름
-        public string Name;
-        /// 인게임 상품 id
-        public string InGameProductId;
-        /// 소모 목록
-        [GeneratorIdToData(nameof(Consumes), typeof(ServerShopConsume))]
-        public string[] Consumes = global::System.Array.Empty<string>();
-        /// 보상 목록
-        [GeneratorIdToData(nameof(Rewards), typeof(ServerShopReward))]
-        public string[] Rewards = global::System.Array.Empty<string>();
-    }
-
-    [GeneratorSpecData]
-    public partial class ServerShopConsume
-    {
-        /// 아이디
-        [GeneratorId(nameof(Id), typeof(string))]
-        public string Id;
-        /// 아이템 아이디
-        [GeneratorIdToData(nameof(ItemId), typeof(ServerItem))]
-        public int ItemId;
-        /// 개수
-        public int ItemCount;
-    }
-
-    [GeneratorSpecData]
-    public partial class ServerShopReward
-    {
-        /// 아이디
-        [GeneratorId(nameof(Id), typeof(string))]
-        public string Id;
-        /// 아이템 아이디
-        [GeneratorIdToData(nameof(ItemId), typeof(ServerItem))]
-        public int ItemId;
-        /// 보상 수
-        public int ItemCount;
-    }
-
-    [GeneratorSpecData]
-    public partial class ServerPriceTemplate
-    {
-        /// 가격 템플릿 ID
-        [GeneratorId(nameof(Id), typeof(string))]
-        public string Id;
-        /// 가격 USD
-        public float Price;
-    }
-
-    [GeneratorSpecData]
-    public partial class TShopInfo
-    {
-        /// #SheetIndex
         [GeneratorId(nameof(id), typeof(int))]
         public int id;
-        public string shop_id;
-        public global::WholeMart.eShopPurchaseType purchase_type;
-        public global::WholeMart.ePurchasePeriodType period_type;
-        public long time_deal_sec;
-        public int puchase_count;
-        public string[] view_places = global::System.Array.Empty<string>();
-        public int order;
-        public int recommend_groupId;
-        public int recommend_priority;
-        public global::WholeMart.eShopUnlockType unlock_type;
-        public global::WholeMart.ePurchaseUnlockType unlock_condition;
-        public int unlock_condition_value;
+        /// dim=중복
+        public int consume_group_id;
+        public global::WholeMart.RewardType consume_type;
+        public int consume_id;
+        public long consume_amount;
+    }
+
+    [GeneratorSpecData]
+    public partial class SpecShop
+    {
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public global::WholeMart.ShopGroupType group;
+        public string product_id;
+        public int sort_order;
+        public string category;
+        public float price;
+        public int purchase_count;
+        public int time_deal_sec;
+        public int reward_group_id;
+    }
+
+    [GeneratorSpecData]
+    public partial class SpecBonusTry
+    {
+        /// #Menu
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public int try_count;
+        public int consume_group_id;
+        public int bonus_time;
+        public int reward_group_id;
+    }
+
+    [GeneratorSpecData]
+    public partial class SpecAssetInfo
+    {
+        /// #Menu
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public global::WholeMart.AssetType asset_type;
+        public string sprite_name;
+        public string desc;
+    }
+
+    [GeneratorSpecData]
+    public partial class SpecBooster
+    {
+        /// #Menu
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public global::WholeMart.BoosterType booster_type;
+        public int value_0;
+        public string sprite_name;
+    }
+
+    [GeneratorSpecData]
+    public partial class SpecItem
+    {
+        /// #Menu
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public global::WholeMart.ItemType item_type;
+        public int value_0;
+        public int value_1;
+    }
+
+    [GeneratorSpecData]
+    public partial class SpecBuff
+    {
+        /// #Menu
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public global::WholeMart.AssetType asset_type;
+        public int buff_value;
+    }
+
+    [GeneratorSpecData]
+    public partial class SpecInstantShop
+    {
+        /// #Menu
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public global::WholeMart.AssetType asset_type;
+        public int amount;
+        public int consume_group_id;
+    }
+
+    [GeneratorSpecData]
+    public partial class SpecLeagueStageInfo
+    {
+        /// #Menu
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        [GeneratorIdToData(nameof(stage_id), typeof(SpecStageInfo))]
+        public int stage_id;
+    }
+
+    [GeneratorSpecData]
+    public partial class SpecChallengeObject
+    {
+        /// #Menu
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public global::WholeMart.AssetType asset_type;
+        public global::WholeMart.PropType prop_type;
         public string prefab_name;
     }
 
     [GeneratorSpecData]
-    public partial class TWeeklyShopInfo
+    public partial class SpecChallenge
     {
-        /// #SheetIndex
+        /// #Menu
         [GeneratorId(nameof(id), typeof(int))]
         public int id;
-        public string shop_id;
-        /// 그룹_id
-        public string group_id;
-        /// 단계
-        public int step;
-        /// 상품 노출 타입
-        public global::WholeMart.eProductDisplayType display_type;
-        /// 강제 노출 여부
-        public int force_show;
-        /// 아이콘 노출여부
-        public int show_icon;
-        /// 인게임 팝업 노출 순위
-        public int order;
-        /// 인게임 노출 프리펩 네임
-        public string prefab_name;
-        /// 할인율
-        public int discount;
+        public int challenge_id;
+        public int challenge_step;
+        public global::WholeMart.AssetType need_asset_type;
+        public int need_asset_value;
+        public int asset_value_acc;
+        public int reward_group_id;
     }
 
     [GeneratorSpecData]
-    public partial class TVideoBonusAD
+    public partial class SpecLevelBox
     {
-        /// #SheetIndex
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public int step;
-        public string shop_id;
-        public int tim_sec;
-    }
-
-    [GeneratorSpecData]
-    public partial class LevelBox
-    {
-        /// #SheetIndex
+        /// #Menu
         [GeneratorId(nameof(id), typeof(int))]
         public int id;
         public int box_step;
         public int next_step;
         public int need_asset_value;
-        public bool is_ad;
-        /// 아이템 아이디
-        [GeneratorIdToData(nameof(ItemId), typeof(ServerShop))]
-        public string ItemId;
-        /// 개수
-        public int ItemCount;
-    }
-
-    [GeneratorSpecData]
-    public partial class EventSeason
-    {
-        /// 아이디
-        [GeneratorId(nameof(Id), typeof(int))]
-        public int Id;
-        /// 이벤트 타입
-        public int EventId;
-        /// 이벤트 아이디
-        public int SeasonIdx;
-        /// 마일스톤 리워드
-        public string[] MilestoneRewards = global::System.Array.Empty<string>();
-        /// 랭킹 리워드
-        public string[] RankRewards = global::System.Array.Empty<string>();
-        /// 0/1/2/3 챌린지 색상 설정
-        public int ArgA;
-    }
-
-    [GeneratorSpecData]
-    public partial class EventSchedule
-    {
-        /// #SheetIndex
-        [GeneratorId(nameof(Id), typeof(int))]
-        public int Id;
-        /// 이벤트 타입
-        public global::WholeMart.eGameEventType EventType;
-        /// 예고 시작 노출일
-        public int NoticeSec;
-        /// 시작일(UTC)
-        public string StartDate;
-        /// 종료일(UTC)
-        public string EndDate;
-        /// 보상 수령 가능일
-        public int RewardSec;
-        /// 시작 타임스탬프
-        public int StartTimestamp;
-        /// 종료 타임스탬프
-        public int EndTimestamp;
-        /// 시작 인터벌
-        public string StartCron;
-        /// 종료 인터벌
-        public string EndCron;
-    }
-
-    [GeneratorSpecData]
-    public partial class EventMilestoneReward
-    {
-        /// 아이디
-        [GeneratorId(nameof(Id), typeof(string))]
-        public string Id;
-        /// 그룹 아이디
-        public string GroupId;
-        /// 필요 포인트
-        public int RequiredPoint;
-        /// 아이템 아이디
-        [GeneratorIdToData(nameof(ItemId), typeof(ServerItem))]
-        public int ItemId;
-        /// 개수
-        public int ItemCount;
-        /// 순서(혹은 레벨)
-        public int Order;
-        /// 단계(필요시에만 사용)
-        public int Step;
-    }
-
-    [GeneratorSpecData]
-    public partial class EventRankReward
-    {
-        /// 아이디
-        [GeneratorId(nameof(Id), typeof(string))]
-        public string Id;
-        /// 그룹 아이디
-        public string GroupId;
-        /// 랭킹
-        public int Rank;
-        /// 아이템 아이디
-        [GeneratorIdToData(nameof(ItemId), typeof(ServerItem))]
-        public int ItemId;
-        /// 개수
-        public int ItemCount;
-        /// 순서(혹은 레벨)
-        public int Order;
-    }
-
-    [GeneratorSpecData]
-    public partial class EventCompetitionStep
-    {
-        /// 스텝(순서)
-        [GeneratorId(nameof(Step), typeof(int))]
-        public int Step;
-        /// 최솟값
-        public int Min;
-        /// 최댓값
-        public int Max;
-    }
-
-    [GeneratorSpecData]
-    public partial class EventBunnyRacePersona
-    {
-        /// #SheetIndex
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public global::WholeMart.ePersonaType persona_type;
-        /// 초당 이동 속도
-        public float base_speed;
-        public global::WholeMart.ePersonaTriggerType trigger_type;
-        public float trigger_value;
-        /// (추가 이동속도 100% 기준)
-        public float speed_multiplier;
-        /// 발동 지속 시간(second)
-        public float trigger_duration;
-        public int enter_delay_min;
-        public int enter_delay_max;
-        public int prop_stage1;
-        public int prop_stage2;
-        public int prop_stage3;
-    }
-
-    [GeneratorSpecData]
-    public partial class EventBunnyRacePersonaMatching
-    {
-        /// #SheetIndex
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public global::WholeMart.ePersonaType persona_type;
-        public int prop_stage1;
-        public int prop_stage2;
-        public int prop_stage3;
-    }
-
-    [GeneratorSpecData]
-    public partial class EventStarRaceProb
-    {
-        /// #SheetIndex
-        [GeneratorId(nameof(Id), typeof(int))]
-        public int Id;
-        /// 스테이지
-        public int Stage;
-        public int Star;
-        public int Prob;
-    }
-
-    [GeneratorSpecData]
-    public partial class EventRaceReward
-    {
-        /// 아이디
-        [GeneratorId(nameof(Id), typeof(int))]
-        public int Id;
-        /// 스테이지
-        public int Stage;
-        /// 아이템 아이디
-        [GeneratorIdToData(nameof(ItemId), typeof(ServerItem))]
-        public int ItemId;
-        /// 개수
-        public int ItemCount;
-    }
-
-    [GeneratorSpecData]
-    public partial class EventStarRaceReward
-    {
-        /// 아이디
-        [GeneratorId(nameof(Id), typeof(int))]
-        public int Id;
-        /// 스테이지
-        public int Stage;
-        /// 아이템 아이디
-        [GeneratorIdToData(nameof(ItemId), typeof(ServerItem))]
-        public int ItemId;
-        /// 개수
-        public int ItemCount;
-    }
-
-    [GeneratorSpecData]
-    public partial class EventMissionCenterReward
-    {
-        /// 아이디
-        [GeneratorId(nameof(Id), typeof(int))]
-        public int Id;
-        /// 단계
-        public int Step;
-        /// 미션 아이디
-        public int QuestId;
-        /// 보상
-        public string ServerShopId;
-        public int ArgA;
-    }
-
-    [GeneratorSpecData]
-    public partial class TQuest
-    {
-        /// #SheetIndex
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        /// 카테고리
-        public global::WholeMart.eQuestCategory category;
-        /// 퀘스트 타입
-        public global::WholeMart.eMissionType type;
-        /// 상황에 따라 다르게 사용하는 아규먼트
-        public int arg_a;
-        /// 이미지
-        public string resource_name;
-        /// 값
-        public long value;
-        /// 리워드
         public int reward_group_id;
     }
 
     [GeneratorSpecData]
-    public partial class AttendanceReward
+    public partial class SpecColorBox
     {
-        /// 아이디
-        [GeneratorId(nameof(Id), typeof(string))]
-        public string Id;
-        /// 아이템 아이디
-        [GeneratorIdToData(nameof(ItemId), typeof(ServerItem))]
-        public int ItemId;
-        /// 보상 수
-        public int ItemCount;
-    }
-
-    [GeneratorSpecData]
-    public partial class ExtraTryReward
-    {
-        /// 아이디
-        [GeneratorId(nameof(Id), typeof(int))]
-        public int Id;
-        /// 재시도 횟수
-        public int ExtraTryCount;
-        /// 아이템 아이디
-        [GeneratorIdToData(nameof(ItemId), typeof(ServerItem))]
-        public int ItemId;
-        /// 보상 수
-        public int ItemCount;
-    }
-
-    [GeneratorSpecData]
-    public partial class TWinningStreak
-    {
-        /// #SheetIndex
+        /// #Menu
         [GeneratorId(nameof(id), typeof(int))]
         public int id;
-        public int count;
-        public global::WholeMart.eSpecialProp prop_type;
-        public float prop_count;
+        public int box_step;
+        public int next_step;
+        public int need_asset_value;
+        public int reward_group_id;
     }
 
     [GeneratorSpecData]
-    public partial class TCarnivalStreak
+    public partial class SpecDailyGift
     {
-        /// #SheetIndex
+        /// #Menu
         [GeneratorId(nameof(id), typeof(int))]
         public int id;
-        public int count;
-        public int multiplier;
+        public int day_count;
+        public int reward_group_id;
     }
 
     [GeneratorSpecData]
-    public partial class THoleLevel
+    public partial class SpecStageInfo
     {
-        /// #SheetIndex
+        /// #Menu
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public int stage_id;
+        public global::WholeMart.Difficulty difficulty;
+        public int tutorial_id;
+        public int combo_per_one_cycle;
+        public int limit_time;
+        public int star_3_limit;
+        public int star_2_limit;
+        public int[] mission_index_list = global::System.Array.Empty<int>();
+        public global::WholeMart.PropType prop_type_0;
+        public int prop_count_0;
+        public global::WholeMart.PropType prop_type_1;
+        public int prop_count_1;
+        public global::WholeMart.PropType prop_type_2;
+        public int prop_count_2;
+        public global::WholeMart.PropType prop_type_3;
+        public int prop_count_3;
+        public global::WholeMart.PropType prop_type_4;
+        public int prop_count_4;
+        public global::WholeMart.PropType prop_type_5;
+        public int prop_count_5;
+        public global::WholeMart.PropType prop_type_6;
+        public int prop_count_6;
+        public global::WholeMart.PropType prop_type_7;
+        public int prop_count_7;
+        public global::WholeMart.PropType prop_type_8;
+        public int prop_count_8;
+        public global::WholeMart.PropType prop_type_9;
+        public int prop_count_9;
+        public global::WholeMart.PropType prop_type_10;
+        public int prop_count_10;
+        public global::WholeMart.PropType prop_type_11;
+        public int prop_count_11;
+        public global::WholeMart.PropType prop_type_12;
+        public int prop_count_12;
+        public global::WholeMart.PropType prop_type_13;
+        public int prop_count_13;
+    }
+
+    [GeneratorSpecData]
+    public partial class SpecFakeRank
+    {
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public int rank;
+        public string user_id;
+        public int score;
+    }
+
+    [GeneratorSpecData]
+    public partial class SpecDecorate
+    {
+        /// #Menu
         [GeneratorId(nameof(id), typeof(int))]
         public int id;
         public int level;
-        public float radius;
-        public float speed;
-        public int exp;
+        public string local_type_1;
+        public string local_type_2;
+        public string local_type_3;
+        public int reward_group_id;
     }
 
     [GeneratorSpecData]
-    public partial class TProfile
+    public partial class SpecStreak
     {
-        /// #SheetIndex
+        /// #Menu
         [GeneratorId(nameof(id), typeof(int))]
         public int id;
-        public int type;
-        public string resource_name;
+        public int streak_id;
+        public int streak_step;
+        public int reward_group_id;
     }
 
     [GeneratorSpecData]
-    public partial class TTeamProfile
+    public partial class SpecEnhancedBooster
     {
-        /// #SheetIndex
-        [GeneratorId(nameof(id), typeof(uint))]
-        public uint id;
-        public string resource_name;
-    }
-
-    [GeneratorSpecData]
-    public partial class TDynamicBalance
-    {
-        /// #SheetIndex
+        /// #Menu
         [GeneratorId(nameof(id), typeof(int))]
         public int id;
-        public global::WholeMart.eDynamicBalanceType type;
-        public int apply_stage_max;
-        public int fail_count;
-        public int value;
+        public global::WholeMart.BoosterType origin_booster_type;
+        public global::WholeMart.BoosterType target_booster_type;
+        public int target_winning_count;
     }
 
     [GeneratorSpecData]
-    public partial class TSevenDayAttendance
+    public partial class SpecContentsUnlockInfo
     {
-        /// #SheetIndex
+        /// #Menu
         [GeneratorId(nameof(id), typeof(int))]
         public int id;
-        public int day;
-        public string shop_id;
-        public string ad_shop_id;
+        public global::WholeMart.ContentsType contents_type;
+        public int expose_level;
+        public int unlock_level;
+        public int tutorial_id;
     }
 
     [GeneratorSpecData]
-    public partial class TSevenDayAttendanceProgress
+    public partial class SpecTutorial
     {
-        /// #SheetIndex
+        /// #Menu
         [GeneratorId(nameof(id), typeof(int))]
         public int id;
-        public int need_point;
-        public string shop_id;
+        public int tutorial_id;
+        public int tutorial_index;
+        public global::WholeMart.TutorialEventType tutorial_event;
+        public string value_1;
+        public string value_2;
+        public string value_3;
     }
 }

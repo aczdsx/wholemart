@@ -50,15 +50,15 @@ namespace WholeMart.InGame
     public class InGameEnterInfo
     {
         public IStageInfo StageInfo;
-        public eItem[] Boosters;
+        public AssetType[] Boosters;
         public bool IsAdBoost;
         public int CurrentStreakCount;
         public InGameChallengeInfo CurrentChallengeInfo;
         public bool IsInfHeart;
         public int FailCount;
 
-        public bool IsUseReadyRocket => Boosters.Contains(eItem.BOOST_SIZEUP);
-        public bool IsUseReadySandglass => Boosters.Contains(eItem.BOOST_TIMEUP);
+        public bool IsUseReadyRocket => Boosters.Contains(AssetType.PreBooster1);
+        public bool IsUseReadySandglass => Boosters.Contains(AssetType.PreBooster2);
     }
 
     public class ComboStatus

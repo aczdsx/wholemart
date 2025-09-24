@@ -18,7 +18,7 @@ namespace WholeMart.InGame
             public readonly Subject<(InGameNormalProp, bool)> PropSlottedSubject = new();
             public readonly Subject<InGameNormalProp[]> PropMergedSubject = new();
             public readonly Subject<InGameNormalProp> PropPoppedSubject = new();
-            public readonly Subject<eItem> BoosterUsedSubject = new();
+            public readonly Subject<AssetType> BoosterUsedSubject = new();
             public readonly ReactiveProperty<bool> PropClickBlocked = new(false);
 
             public void Dispose()
@@ -42,7 +42,7 @@ namespace WholeMart.InGame
             public Observable<(InGameNormalProp, bool)> OnPropSlotted;
             public Observable<InGameNormalProp[]> OnPropMerged;
             public Observable<InGameNormalProp> OnPropPopped;
-            public Observable<eItem> OnBoosterUsed;
+            public Observable<AssetType> OnBoosterUsed;
             public ReadOnlyReactiveProperty<bool> PropClickBlocked;
 
             public InGameEvents(InGameEventPublisher eventSource)

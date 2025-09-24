@@ -567,7 +567,7 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
     #region 획득&소모
 
     internal static void HARD_CURRENCY_EARNED(
-    eItem type, // 하드커런시 명칭
+    AssetType type, // 하드커런시 명칭
     string amount, // 획득량
     uint property, // 직전 보유량
     uint property_result, // 현재 보유량(획득 이나 소비 이후 보유량)
@@ -605,7 +605,7 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
     }
 
     internal static void HARD_CURRENCY_SPENT(
-        eItem type, // 하드커런시 명칭
+        AssetType type, // 하드커런시 명칭
         string amount, // 획득량
         uint property, // 직전 보유량
         uint property_result, // 현재 보유량(획득 이나 소비 이후 보유량)
@@ -643,7 +643,7 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
     }
 
     internal static void ENERGY_EARNED(
-        eItem type, // 하드커런시 명칭
+        AssetType type, // 하드커런시 명칭
         string amount, // 획득량
         uint property, // 직전 보유량
         uint property_result, // 현재 보유량(획득 이나 소비 이후 보유량)
@@ -685,7 +685,7 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
     }
 
     internal static void ENERGY_USED(
-        eItem type, // 하드커런시 명칭
+        AssetType type, // 하드커런시 명칭
         string amount, // 획득량
         uint property, // 직전 보유량
         uint property_result, // 현재 보유량(획득 이나 소비 이후 보유량)
@@ -727,7 +727,7 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
     }
 
     internal static void INGAME_ITEM_EARNED(
-        eItem type, // 하드커런시 명칭
+        AssetType type, // 하드커런시 명칭
         string amount, // 획득량
         uint property, // 직전 보유량
         uint property_result, // 현재 보유량(획득 이나 소비 이후 보유량)
@@ -765,7 +765,7 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
     }
 
     internal static void INGAME_ITEM_SPENT(
-        eItem type, // 하드커런시 명칭
+        AssetType type, // 하드커런시 명칭
         string amount, // 획득량
         uint property, // 직전 보유량
         uint property_result, // 현재 보유량(획득 이나 소비 이후 보유량)
@@ -805,7 +805,7 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
     }
 
     internal static void BOOSTER_ITEM_EARNED(
-        eItem type, // 하드커런시 명칭
+        AssetType type, // 하드커런시 명칭
         string amount, // 획득량
         uint property, // 직전 보유량
         uint property_result, // 현재 보유량(획득 이나 소비 이후 보유량)
@@ -847,7 +847,7 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
     }
 
     internal static void BOOSTER_ITEM_USED(
-        eItem type, // 하드커런시 명칭
+        AssetType type, // 하드커런시 명칭
         string amount, // 획득량
         uint property, // 직전 보유량
         uint property_result, // 현재 보유량(획득 이나 소비 이후 보유량)
@@ -889,7 +889,7 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
     }
 
     internal static void BENEFIT_EARNED(
-        eItem type, // 하드커런시 명칭
+        AssetType type, // 하드커런시 명칭
         string amount, // 획득량
         uint property, // 직전 보유량
         uint property_result, // 현재 보유량(획득 이나 소비 이후 보유량)

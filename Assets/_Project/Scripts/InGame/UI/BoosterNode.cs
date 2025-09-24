@@ -18,7 +18,7 @@ namespace WholeMart.InGame.UI
         [SerializeField] private AnimationEventHandler animationEventHandler;
         [SerializeField] private Transform launchEffectTransform;
         // [SerializeField] private UISlotBattleItem uiSlotBattleItem;
-        [SerializeField] private eItem itemType;
+        [SerializeField] private AssetType itemType;
         [SerializeField] private AssetReferenceT<GameObject>[] effectPrefabs;
         [SerializeField] private GameObject fingerArrow;
 
@@ -42,7 +42,7 @@ namespace WholeMart.InGame.UI
 
         public void Reset()
         {
-            if (itemType == eItem.ITEM_STOPWATCH)
+            if (itemType == AssetType.InGameItem4)
                 context.StopFreezeTimer();
             context = null;
             isEffectRunning = false;
@@ -59,7 +59,7 @@ namespace WholeMart.InGame.UI
         {
             switch (itemType)
             {
-                case eItem.ITEM_STOPWATCH:
+                case AssetType.InGameItem4:
                 {
                     preloadedEffects = new AsyncOperationHandle<GameObject>[1];
                     preloadedEffects[0] = effectPrefabs[0].InstantiateAsync(context.InGameUI.InGameUICanvas.transform);
@@ -163,19 +163,19 @@ namespace WholeMart.InGame.UI
             SoundManager.PlaySFX("sfx_ingame_item_use");
             switch (itemType)
             {
-                case eItem.ITEM_SPEEDUP:
+                case AssetType.InGameItem1:
                     SoundManager.PlaySFX("sfx_ingame_item_vacuum");
                     VacuumProps().Forget();
                     break;
-                case eItem.ITEM_NAVIGATION:
+                case AssetType.InGameItem2:
                     SoundManager.PlaySFX("sfx_ingame_item_spring");
                     PopSlottedProp().Forget();
                     break;
-                case eItem.ITEM_SMALLIZE:
+                case AssetType.InGameItem3:
                     SoundManager.PlaySFX("sfx_ingame_item_fan");
                     ShuffleProps().Forget();
                     break;
-                case eItem.ITEM_STOPWATCH:
+                case AssetType.InGameItem4:
                     SoundManager.PlaySFX("sfx_ingame_item_gun");
                     FreezeTimer(cts.Token).Forget();
                     break;
@@ -210,17 +210,17 @@ namespace WholeMart.InGame.UI
             }
         }
 
-        private static string GetAnimationName(eItem itemType)
+        private static string GetAnimationName(AssetType itemType)
         {
             switch (itemType)
             {
-                case eItem.ITEM_SPEEDUP:
+                case AssetType.InGameItem1:
                     return "Item_vcm_launch";
-                case eItem.ITEM_NAVIGATION:
+                case AssetType.InGameItem2:
                     return "Item_revert_launch";
-                case eItem.ITEM_SMALLIZE:
+                case AssetType.InGameItem3:
                     return "Item_wind_launch";
-                case eItem.ITEM_STOPWATCH:
+                case AssetType.InGameItem4:
                     return "Item_ice_launch";
                 default:
                     throw new ArgumentOutOfRangeException(nameof(itemType), itemType, null);
@@ -229,11 +229,11 @@ namespace WholeMart.InGame.UI
 
         private bool CanUseBooster()
         {
-            if (itemType == eItem.ITEM_SPEEDUP)
+            if (itemType == AssetType.InGameItem1)
             {
                 return context.GetMissionProps(vacuumedProps);
             }
-            if (itemType == eItem.ITEM_NAVIGATION)
+            if (itemType == AssetType.InGameItem2)
             {
                 var canPop = context.SlotController.IsAbleToPopLastSlottedProp();
                 // if (!canPop)

@@ -7,24 +7,30 @@ using RabbitDog;
 namespace WholeMart
 {
     public partial class SpecDataManager : SingletonMonoBehaviour<SpecDataManager>
-    {
-        public TOption GetOption(string key)
+    {        
+        public void LoadData()
         {
-            return TOption.Get(key);
+            LoadFromResource();
+        }
+        
+        public SpecOption GetOption(string key)
+        {
+            return SpecOption.Get(key);
         }
         
         #region TWinningStreak
 
-        public void GetByWinningStreak(int winningStreak, List<TWinningStreak> results)
+        public SpecStreak GetByWinningStreak(int winningStreak)
         {
-            results.Clear();
-            for (var i = 0; i < TWinningStreak.All.Count; i++)
+            for (var i = 0; i < SpecStreak.All.Count; i++)
             {
-                if (TWinningStreak.All[i].count == winningStreak)
+                if (SpecStreak.All[i].streak_step == winningStreak)
                 {
-                    results.Add(TWinningStreak.All[i]);
+                    return SpecStreak.All[i];
                 }
             }
+
+            return null;
         }
 
         #endregion

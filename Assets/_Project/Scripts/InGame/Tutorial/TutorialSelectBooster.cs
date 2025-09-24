@@ -9,7 +9,7 @@ namespace WholeMart.InGame.Tutorial
 {
     public class TutorialSelectBooster : TutorialBase
     {
-        private eItem itemType;
+        private AssetType itemType;
         private string localKey;
 
         public TutorialSelectBooster(InGameTutorial inGameTutorial, InGameContext context, InGameTutorial.TutorialType tutorialType) : base(inGameTutorial, context)
@@ -18,17 +18,17 @@ namespace WholeMart.InGame.Tutorial
 
             if (tutorialType == InGameTutorial.TutorialType.Booster_Vacuum)
             {
-                itemType = eItem.ITEM_SPEEDUP;
+                itemType = AssetType.InGameItem1;
                 localKey = "Tutorial_Items_101_1";
             }
             else if (tutorialType == InGameTutorial.TutorialType.Booster_Fan)
             {
-                itemType = eItem.ITEM_SMALLIZE;
+                itemType = AssetType.InGameItem3;
                 localKey = "Tutorial_Items_103_1";
             }
             else if (tutorialType == InGameTutorial.TutorialType.Booster_IceGun)
             {
-                itemType = eItem.ITEM_STOPWATCH;
+                itemType = AssetType.InGameItem4;
                 localKey = "Tutorial_Items_104_1";
             }
         }

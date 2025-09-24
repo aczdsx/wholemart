@@ -13,11 +13,11 @@ namespace WholeMart.InGame.Tutorial
 {
     public class TutorialSelectSpring : TutorialBase
     {
-        private eItem assetType;
+        private AssetType assetType;
         public TutorialSelectSpring(InGameTutorial inGameTutorial, InGameContext context) : base(inGameTutorial, context)
         {
             TutorialType = InGameTutorial.TutorialType.Booster_Spring;
-            assetType = eItem.ITEM_NAVIGATION;
+            assetType = AssetType.InGameItem2;
         }
 
         private int prevLayer;
@@ -49,7 +49,7 @@ namespace WholeMart.InGame.Tutorial
             prevLayer = boosterNode.gameObject.layer;
             boosterNode.ShowFingerArrow(true);
             boosterNode.gameObject.SetLayerRecursive(layer);
-            subscription = Context.Events.OnBoosterUsed.Where(x => x == eItem.ITEM_NAVIGATION).Take(1).Subscribe(this, (_, self) => self.BoosterClicked().Forget());
+            subscription = Context.Events.OnBoosterUsed.Where(x => x == AssetType.InGameItem2).Take(1).Subscribe(this, (_, self) => self.BoosterClicked().Forget());
         }
 
         private async Awaitable BoosterClicked()

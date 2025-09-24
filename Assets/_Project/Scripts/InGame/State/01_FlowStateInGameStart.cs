@@ -52,15 +52,14 @@ namespace WholeMart.InGame.State
             var streakCount = enterInfo.CurrentStreakCount;
             if (streakCount > 0)
             {
-                streakCount = Mathf.Clamp(streakCount, 0, SpecDataManager.Instance.TWinningStreak.All.Max(x => x.count));
-                using var _ = ListPool<TWinningStreak>.Get(out var streaks);
-                SpecDataManager.Instance.GetByWinningStreak(streakCount, streaks);
-                foreach (var reward in streaks)
+                streakCount = Mathf.Clamp(streakCount, 0, SpecDataManager.Instance.SpecStreak.All.Max(x => x.streak_step));
+                var streak = SpecDataManager.Instance.GetByWinningStreak(streakCount);
+                foreach (var reward in streak.RewardGroups)
                 {
-                    var propType = reward.prop_type.ToPropType();
+                    var propType = ((BoosterType)reward.RewardId).ToPropType();
                     if (propType == PropType.None)
                         continue;
-                    _context.GenerateSpecialProps(propType, (int)reward.prop_count);
+                    _context.GenerateSpecialProps(propType, (int)reward.RewardAmount);
                 }
             }
             #endregion

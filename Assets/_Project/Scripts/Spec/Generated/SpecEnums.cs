@@ -7,484 +7,44 @@
 namespace WholeMart
 {
 
-    /// #SheetIndex
-    public enum eOption
-    {
-        ENABLE_LOGIN_GOOGLE_APPLE = 1,
-        ENABLE_LOGIN_GOOGLE_FACEBOOK = 2,
-        ENABLE_LOGIN_APPLE_GOOGLE = 3,
-        ENABLE_LOGIN_APPLE_FACEBOOK = 4,
-        GRAVITY = 5,
-        CAMERA_DEPTH = 6,
-        IN_HOLE_DOWN_RADIUS = 7,
-        IN_HOLE_DOWN_FORCE = 8,
-        IN_HOLE_DOWN_FORCE_MULT = 9,
-        IN_HOLE_DOWN_RADIUS_DEEP = 10,
-        IN_HOLE_DOWN_FORCE_DEEP = 11,
-        IN_HOLE_DOWN_FORCE_MULT_DEEP = 12,
-        PROP_ANGULAR_DAMPING = 13,
-        LEVEL_CLEAR_STAR_2_RATE = 14,
-        LEVEL_CLEAR_STAR_3_RATE = 15,
-        LEVEL_FAIL_ADD_TIME = 16,
-        REVIEW_STAGE = 17,
-        LOBBY_HOME_PLAYER_GUIDE_LEVEL = 18,
-        WINNING_STREAK_PROP_DRAW_DIST_1 = 19,
-        WINNING_STREAK_PROP_DRAW_DIST_2 = 20,
-        WINNING_STREAK_PROP_DRAW_DIST_3 = 21,
-        WINNING_STREAK_PROP_DRAW_DIST_4 = 22,
-        WINNING_STREAK_PROP_DRAW_DIST_5 = 23,
-        FACEBOOK_PICUTRE_UPDATE_DAY = 24,
-        SUBMISSION_SHOW_TOTAL_COUNT = 25,
-        SESSION_DYNAMIC_INTERVAL_SEC = 26,
-        RACE_TIER_CORRECTION_1 = 27,
-        RACE_TIER_CORRECTION_2 = 28,
-        RACE_TIER_CORRECTION_3 = 29,
-        RACE_LEVEL_CORRECTION_1 = 30,
-        RACE_LEVEL_CORRECTION_2 = 31,
-        RACE_LEVEL_CORRECTION_3 = 32,
-        RACE_LEVEL_CORRECTION_4 = 33,
-        STAR_RACE_MINUTE_STAGE_1 = 34,
-        STAR_RACE_MINUTE_STAGE_2 = 35,
-        STAR_RACE_MINUTE_STAGE_3 = 36,
-        BOOST_TIMEUP_TIME_ADD = 37,
-        BOOST_SIZEUP_LEVEL_ADD = 38,
-        SPEICAL_PROP_LIGHTNING_EXP = 39,
-        SPEICAL_PROP_CLOCK_TIMEADD = 40,
-        SPEICAL_PROP_SIZEUP_RADIUS = 41,
-        SPEICAL_PROP_SIZEUP_DURATION = 42,
-        SPEICAL_PROP_MAGNET_RANGE_RATE = 43,
-        SPEICAL_PROP_MAGNET_DURATION = 44,
-        SPEICAL_PROP_MAGNET_POWER = 45,
-        SPEICAL_PROP_MAGNET_DOWN_POWER = 46,
-        SPEICAL_PROP_MAGNET_FULLPOWER_SIZE_MULT = 47,
-        SPEICAL_PROP_MAGNET_HALFPOWER_SIZE_MULT = 48,
-        SPEICAL_PROP_NAVIGATION_DURATION = 49,
-        SPEICAL_PROP_STOPWATCH_DURATION = 50,
-        SPEICAL_PROP_SPEEDUP_DURATION = 51,
-        SPEICAL_PROP_SPEEDUP_SPEEDUP = 52,
-        SPEICAL_PROP_SPEEDUP_GRAVITYUP = 53,
-        SPECIAL_PROP_SMALLIZE_RANGE_RATE = 54,
-        SPECIAL_PROP_SMALLIZE_DURATION = 55,
-        SPECIAL_PROP_SMALLIZE_SMALL_RATE = 56,
-        SPECIAL_PROP_BOMB_LINEAR_DAMPING = 57,
-        GIMMIC_PROP_TNT_RADIUS = 58,
-        GIMMIC_PROP_TNT_POWER = 59,
-        FEVER_MAX = 60,
-        FEVER_DURATION = 61,
-        FEVER_SPEED_UP_RATE = 62,
-        FEVER_SIZEUP_RADIUS = 63,
-        FEVER_MAGNET_RANGE_RATE = 64,
-        FEVER_MAGNET_POWER = 65,
-        FEVER_MAGNET_DOWN_POWER = 66,
-        FEVER_ZOOMOUT_MULT = 67,
-        AD_UNLOCK_STAGE_A = 68,
-        AD_UNLOCK_STAGE_B = 69,
-        AD_REMOVE_UNLOCK_STAGE = 70,
-        AD_CHOICE_UNLOCK_STAGE = 71,
-        AD_CONDITION_PLAY_COUNT = 72,
-        AD_CONDITION_PLAY_SEC = 73,
-        TUTORIAL_LEVEL_GOLD = 74,
-        TUTORIAL_GOLD_CARD = 75,
-        TUTORIAL_ANIMAL = 76,
-        TUTORIAL_DIFICCULT = 77,
-        TUTORIAL_EAT_SIZEUP = 78,
-        TUTORIAL_EAT_TIMEUP = 79,
-        TUTORIAL_EAT_FEVER = 80,
-        LOCK_STAGE_NAVIGATION = 81,
-        LOCK_STAGE_SMALLIZE = 82,
-        LOCK_STAGE_STOPWATCH = 83,
-        LOCK_STAGE_SPEEDUP = 84,
-        LOCK_STAGE_FEVER = 85,
-        LOCK_STAGE_BOMB = 86,
-        LOCK_STAGE_TNT = 87,
-        LOCK_BOOST_SIZEUP = 88,
-        LOCK_BOOST_TIMEUP = 89,
-        LOCK_ATTENDANCE = 90,
-        LOCK_SEASONPASS = 91,
-        LOCK_MILESTONE = 92,
-        LOCK_PROFILE = 93,
-        LOCK_COMPETITION = 94,
-        LOCK_JETPACK = 95,
-        LOCK_RACE = 96,
-        LOCK_VIDEOBONUS = 97,
-        LOCK_MISSIONCENTER = 98,
-        LOCK_SEVEN_DAY_ATTENDANCE = 99,
-        LOCK_LEADERBOARD = 100,
-        LOCK_TEAM_GOAL = 101,
-        LOCK_STAGE_WINNING_STREAK = 102,
-        STAGE_CLEAR_GOLD_REWARD = 103,
-        LEVEL_FAIL_COST = 104,
-        TIME_OVER_LEVEL_FAIL_COST_1 = 105,
-        TIME_OVER_LEVEL_FAIL_COST_2 = 106,
-        TIME_OVER_LEVEL_FAIL_COST_3 = 107,
-        HEART_MAX_COUNT = 108,
-        HEART_CHARGE_INTERVAL_SEC = 109,
-        ATTENDANCE_REWARD_RESET_HOUR = 110,
-        COMPETITION_REWARD_GOLD_AMOUNT = 111,
-        COMPETITION_RESET_HOUR = 112,
-        COMPETITION_RETRY_MINUTE = 113,
-        COMPETITION_WIN_AMOUNT_FOR_COMPLETE = 114,
-        SEASONPASS_CHEST_UNIT_POINT = 115,
-        SEASONPASS_CHEST_EXCHANGE = 116,
-        SEASONPASS_CHEST_GOLD_MAX = 117,
-        SEASONPASS_PREMIUM_ADD_HEART_COUNT_MAX = 118,
-        RACE_WIN_AMOUNT_STAGE_0 = 119,
-        RACE_WIN_AMOUNT_STAGE_1 = 120,
-        RACE_WIN_AMOUNT_STAGE_2 = 121,
-        RACE_OPPONENT_COUNT_STAGE_0 = 122,
-        RACE_OPPONENT_COUNT_STAGE_1 = 123,
-        RACE_OPPONENT_COUNT_STAGE_2 = 124,
-        RACE_MAX_STAGE = 125,
-        VIDEO_BONUS_RESET_HOUR = 126,
-        LOCK_STAGE_GUILD = 127,
-        GUILD_CREATE_COST_GOLD = 128,
-        GUILD_MAX_MEMBER_COUNT = 129,
-        GUILD_MAX_JOIN_REQUEST_COUNT = 130,
-        GUILD_HEART_REQUEST_INTERVAL_SEC = 131,
-        GUILD_HEART_REQUEST_RECEIVE_COUNT = 132,
-        GUILD_HEART_REQUEST_PASSUSER_RECEIVE_COUNT = 133,
-        GUILD_HEART_SEND_REWARD_GOLD = 134,
-        SEASON_EVENT_LEADERBOARD_GUILD_LIMIT = 135,
-        GUILD_IAP_GIFT_REWARD_GOLD = 136,
-        GUILD_COLEADER_COUNT = 137,
-        GUILD_CHAT_LIMIT_COUNT = 138,
-        GUILD_NAME_LIMIT_COUNT = 139,
-        GUILD_DESC_LIMIT_COUNT = 140,
-        LOCK_CARNIVAL = 141,
-        HINT_TIME_UNTIL_HINT = 100001,
-        HINT_DURATION = 100002,
-        READY_BOOSTER_ROCKET_TARGET_COUNT = 100003,
-        READY_BOOSTER_TIME_ADD_AMOUNT = 100004,
-        HINT_OPEN_LEVEL = 100005,
-        LOCK_AD_BOOSTER = 100006,
-        AD_CONTINUE_DAILY_COUNT = 100007,
-        AD_CONTINUE_BONUS_TIME = 100008,
-        AD_CONTINUE_BONUS_SLOT = 100009,
-        AD_HEART_DAILY_COUNT = 100010,
-        AD_HEART_BONUS_HEART = 100011,
-        AD_LEVELBOX_DAILY_COUNT = 100012,
-        LOCK_AD_REMOVE = 100013,
-        AD_CONDITION_PLAY_COUNT_PU = 100014,
-        AD_CONDITION_PLAY_SEC_PU = 100015,
-        AD_DELAY_SECOND = 100016,
-        AD_BOOSTER_VALUE = 100017,
-        AD_BOOSTER_DAILY_COUNT = 100018,
-        DDA_V_UP_WIN_COUNT = 100019,
-        DDA_V_DOWN_FAIL_COUNT = 100020,
-        DDA_DEFAULT_MEDIAN_V = 100021,
-        DDA_RETURN_USER_DATE = 100022,
-        DDA_RETURN_USER_V = 100023,
-        DDA_RETURN_USER_DURATION = 100024,
-        LOCK_AD_LEVELBOX = 100025,
-    }
-
-    public enum eItem
-    {
-        NONE = 0,
-        GOLD = 100001,
-        HEART = 100002,
-        ITEM_SMALLIZE = 110001,
-        ITEM_NAVIGATION = 110002,
-        ITEM_STOPWATCH = 110003,
-        ITEM_SPEEDUP = 110004,
-        BOOST_TIMEUP = 120001,
-        BOOST_SIZEUP = 120002,
-        WINNING_STREAK = 130001,
-        ATTENDANCE_INFO = 130002,
-        INDIVIDUAL_COMPETITION_INFO = 130003,
-        MILESTONE_INFO = 130004,
-        RACE_INFO = 130005,
-        VIDEO_BONUS_INFO = 130006,
-        STAR_RACE_INFO = 130007,
-        STAGE_SCORE = 200001,
-        BUFF_INF_HEART_00_15 = 300101,
-        BUFF_INF_HEART_00_30 = 300102,
-        BUFF_INF_HEART_01_00 = 300103,
-        BUFF_INF_HEART_02_00 = 300104,
-        BUFF_INF_HEART_04_00 = 300105,
-        BUFF_INF_HEART_06_00 = 300106,
-        BUFF_INF_HEART_12_00 = 300107,
-        BUFF_INF_HEART_24_00 = 300108,
-        BUFF_INF_HEART_48_00 = 300109,
-        BUFF_INF_HEART_100_00 = 300110,
-        BUFF_INF_BOOST_TIME_00_15 = 300201,
-        BUFF_INF_BOOST_TIME_00_30 = 300202,
-        BUFF_INF_BOOST_TIME_01_00 = 300203,
-        BUFF_INF_BOOST_TIME_02_00 = 300204,
-        BUFF_INF_BOOST_TIME_04_00 = 300205,
-        BUFF_INF_BOOST_TIME_06_00 = 300206,
-        BUFF_INF_BOOST_TIME_12_00 = 300207,
-        BUFF_INF_BOOST_TIME_24_00 = 300208,
-        BUFF_INF_BOOST_TIME_48_00 = 300209,
-        BUFF_INF_BOOST_TIME_100_00 = 300210,
-        BUFF_INF_BOOST_SIZE_00_15 = 300301,
-        BUFF_INF_BOOST_SIZE_00_30 = 300302,
-        BUFF_INF_BOOST_SIZE_01_00 = 300303,
-        BUFF_INF_BOOST_SIZE_02_00 = 300304,
-        BUFF_INF_BOOST_SIZE_04_00 = 300305,
-        BUFF_INF_BOOST_SIZE_06_00 = 300306,
-        BUFF_INF_BOOST_SIZE_12_00 = 300307,
-        BUFF_INF_BOOST_SIZE_24_00 = 300308,
-        BUFF_INF_BOOST_SIZE_48_00 = 300309,
-        BUFF_INF_BOOST_SIZE_100_00 = 300310,
-        BUFF_MULT_MILESTONE_00_15 = 310001,
-        BUFF_MULT_MILESTONE_00_30 = 310002,
-        BUFF_MULT_MILESTONE_01_00 = 310003,
-        BUFF_HEART_MAX_SEASONPASS = 320001,
-        BOX_SEASONPASS_1 = 400001,
-        BOX_SEASONPASS_2 = 400002,
-        BOX_SEASONPASS_3 = 400003,
-        BOX_SEASONPASS_PREMIUM_1 = 410001,
-        BOX_SEASONPASS_PREMIUM_2 = 410002,
-        BOX_SEASONPASS_PREMIUM_3 = 410003,
-        BOX_VIDEOBONUS_1 = 411001,
-        BOX_VIDEOBONUS_2 = 411002,
-        BOX_VIDEOBONUS_PREMIUM_1 = 411011,
-        BOX_VIDEOBONUS_PREMIUM_2 = 411012,
-        BOX_SUPERBUNNY_20 = 412001,
-        BOX_SUPERBUNNY_25 = 412002,
-        BOX_SUPERBUNNY_35 = 412003,
-        BOX_SUPERBUNNY_45 = 412004,
-        BOX_SUPERBUNNY_60 = 412005,
-        MISSIONCENTER_REWARD_1 = 413001,
-        MISSIONCENTER_REWARD_2 = 413002,
-        MISSIONCENTER_REWARD_3 = 413003,
-        MISSIONCENTER_REWARD_4 = 413004,
-        MISSIONCENTER_REWARD_5 = 413005,
-        CARNIVAL_REWARD_1 = 414001,
-        CARNIVAL_REWARD_2 = 414002,
-        CARNIVAL_REWARD_3 = 414003,
-        CARNIVAL_REWARD_4 = 414004,
-        SEVEN_ATTENDANCE_PROGRESS_1 = 415001,
-        SEVEN_ATTENDANCE_PROGRESS_2 = 415002,
-        SEVEN_ATTENDANCE_PROGRESS_3 = 415003,
-        SEVEN_ATTENDANCE_PROGRESS_4 = 415004,
-        BENEFIT_SEASONPASS = 500001,
-        BENEFIT_AD_REMOVE = 500002,
-        BENEFIT_VIDEOBONUS_AD_SKIP = 500003,
-        USER_DATA_INFO = 9000001,
-        USER_DATA_STAGE = 9000002,
-        USER_DATA_PERIODIC = 9000003,
-        USER_DATA_SHOP = 9000004,
-        USER_DATA_EVENT_SCHEDULE = 9000005,
-        USER_DATA_SEASON_PASS = 9000006,
-        USER_DATA_MILESTONE = 9000007,
-        USER_DATA_COMPETITION = 9000008,
-        USER_DATA_ATTENDANCE = 9000009,
-        USER_DATA_TUTORIAL = 9000010,
-        USER_DATA_JETPACK = 9000011,
-        USER_DATA_RACE = 9000012,
-        USER_DATA_VIDEOBONUSE = 9000013,
-        USER_DATA_QUEST = 9000014,
-        USER_DATA_MISSIONCENTER = 9000015,
-        USER_DATA_STAR_RACE = 9000016,
-        USER_DATA_TEAM = 9000017,
-        USER_DATA_TEAMGOAL = 9000018,
-        USER_DATA_CARNIVAL = 9000019,
-    }
-
-    public enum eItemMainType
-    {
-        CURRENCY = 1,
-        POINT = 2,
-        BUFF_INF = 3,
-        BUFF_MULT = 4,
-        BUFF_HEART_MAX = 5,
-        INFO = 6,
-        BUNDLE = 7,
-        BENEFIT = 8,
-        USER_DATA = 99,
-    }
-
-    public enum eQuestCategory
-    {
-        MISSION_CENTER = 1,
-    }
-
-    public enum eMissionType
-    {
-        DAILY_JOIN_GAME = 1,
-        STAGE_CLEAR_COUNT = 2,
-        STAGE_CLEAR_COUNT_ACC = 3,
-        HARD_STAGE_CLEAR_COUNT = 4,
-        SUPERHARD_STAGE_CLEAR_COUNT = 5,
-        ACHIEVE_EVENT_GOAL_SEASON_PASS = 6,
-        ACHIEVE_EVENT_GOAL_MILESTONE_ACC = 7,
-        ACHIEVE_EVENT_GOAL_RACE = 8,
-        ACHIEVE_EVENT_GOAL_STAR_RACE = 9,
-        ACHIEVE_EVENT_GOAL_JETPACK_ACC = 10,
-        ACQUIRE_STAR = 11,
-    }
-
-    public enum eItemAppEventType
-    {
-        NONE = 0,
-        HARD_CURRENCY = 1,
-        ENERGY = 2,
-        INGAME_ITEM = 3,
-        BOOSTER_ITEM = 4,
-        BENEFIT = 5,
-    }
-
-    public enum eGameEventType
-    {
-        NONE = 0,
-        SEASON_PASS = 1,
-        MILESTONE = 2,
-        RACE = 3,
-        JETPACK = 4,
-        STAR_RACE = 5,
-        MISSION_CENTER = 6,
-        TEAM_GOAL = 7,
-        CARNIVAL = 8,
-    }
-
-    public enum eLevelTheme
-    {
-        Default = 1,
-        Misc = 2,
-        Preset = 3,
-        Animal = 4,
-        Special = 5,
-        Fruits = 102,
-        Vegetables = 103,
-        Drinks = 104,
-        Toys = 105,
-        Gold = 111,
-        Foods_FastFood = 119,
-        Foods_Dessert = 120,
-        Beach = 121,
-        Camp = 122,
-        WholeFood = 1001,
-        SweetHome = 1002,
-        ToyCastle = 1003,
-        SportsActivity = 1004,
-        FashionNBeauty = 1005,
-        Electronics = 1006,
-        AnimalFreinds = 1007,
-    }
-
-    public enum eSpecialProp
-    {
-        NONE = 0,
-        Special_Bomb = 1,
-        Special_Clock = 2,
-        Special_Lightning = 3,
-        Special_Fever = 4,
-        Special_TNT = 5,
-        Special_MileStone_Fuel_Yellow = 6,
-        Special_MileStone_Fuel_Red = 7,
-        Special_Coin = 8,
-        Special_TeamGoal = 9,
-    }
-
-    public enum eStageType
-    {
-        STAGE = 1,
-    }
-
-    public enum eItemStackType
-    {
-        STACK = 1,
-        UNSTACK = 2,
-    }
-
-    public enum eStat
-    {
-        NONE = 0,
-        ATK = 100001,
-    }
-
-    public enum eContentUnlockKey
-    {
-        NONE = -1,
-        TAB_TOWER = 1,
-        QUEST = 2,
-        INGAME_SPEED_UP = 3,
-        TAB_TRAIT = 4,
-    }
-
-    public enum eContentUnlockType
-    {
-        NONE = -1,
-        STAGE_CLEAR = 1,
-    }
-
-    public enum eProductDisplayType
-    {
-        NONE = 1,
-        WEEKDAYS = 2,
-        WEEKENDS = 3,
-    }
-
-    public enum eShopPurchaseType
-    {
-        FREE = 1,
-        AD = 2,
-        CURRENCY = 3,
-        IAP = 4,
-    }
-
-    public enum ePurchasePeriodType
-    {
-        NONE = 0,
-        LIMIT = 1,
-        DAILY = 2,
-        WEEKLY = 3,
-        MONTHLY = 4,
-        TIME_DEAL = 5,
-    }
-
-    public enum ePurchaseUnlockType
-    {
-        NONE = 0,
-        STAGE_CLEAR = 1,
-        BUY_SHOP_DAY = 2,
-        BUY_SHOP_TOTAL = 3,
-    }
-
-    public enum eDynamicBalanceType
-    {
-        BOMB = 1,
-        TIME = 2,
-    }
-
-    public enum ePersonaType
-    {
-        REGULAR = 1,
-        FAST_START = 2,
-        FACEMAKER = 3,
-        LAST_BOOST = 4,
-        LAST_SLOW = 5,
-        TEMP_BOOST = 6,
-        TURTLE_A = 7,
-        TURTLE_B = 8,
-        TURTLE_C = 9,
-    }
-
-    public enum ePersonaTriggerType
-    {
-        NONE = 0,
-        POINT = 1,
-        PLYAER_GAP = 2,
-        PLAYER_CLEAR_PER = 3,
-        AI_CLEAR_PER = 4,
-        TIME = 5,
-    }
-
-    public enum eShopUnlockType
-    {
-        NONE = 0,
-        PERMANENT = 1,
-        DAILY = 2,
-    }
-
+    /// #Menu
     public enum Difficulty
     {
         None = 0,
         Normal = 1,
         Hard = 2,
         VeryHard = 3,
+    }
+
+    public enum RewardType
+    {
+        None = 0,
+        Asset = 1,
+        Buff = 2,
+        Booster = 3,
+    }
+
+    public enum AssetType
+    {
+        None = 0,
+        Coin = 1,
+        Heart = 2,
+        PreBooster1 = 3,
+        PreBooster2 = 4,
+        InGameItem1 = 5,
+        InGameItem2 = 6,
+        InGameItem3 = 7,
+        InGameItem4 = 8,
+        ChallengeCollection1 = 9,
+        ChallengeCollection2 = 10,
+        ChallengeCollection3 = 11,
+        ChallengeCollection4 = 12,
+        ChallengeCollection5 = 13,
+        ChallengeCollection6 = 14,
+        Paint = 15,
+        LevelBoxPoint = 16,
+        ColorBoxPoint = 17,
+        GameClear = 99,
     }
 
     public enum PropType
@@ -1245,5 +805,108 @@ namespace WholeMart
         Ticket_2 = 91002,
         Ticket_3 = 91003,
         Ticket_4 = 91004,
+    }
+
+    public enum BoosterType
+    {
+        None = 0,
+        Rocket = 1,
+        PowerCell = 2,
+        Timer = 3,
+        TimerSuper = 4,
+        ShineObject = 5,
+        Coin = 6,
+        CoinSuper = 7,
+        RocketEnhanced = 8,
+    }
+
+    public enum ItemType
+    {
+        None = 0,
+        MagnifyingGlass = 1,
+        PopSlot = 2,
+        GoldFinger = 3,
+        FreezingBeam = 4,
+        ShineObject = 5,
+        Magnet = 6,
+        Fan = 7,
+    }
+
+    public enum MapThemeType
+    {
+        None = 0,
+        Farm = 1,
+        City = 2,
+        MiddleEaste = 3,
+        IceLand = 4,
+        WesternUS = 5,
+        Ocean = 6,
+    }
+
+    public enum ContentsType
+    {
+        None = 0,
+        InGameRule = 1,
+        InGameSuperTap = 2,
+        InGameCamera = 3,
+        InGameLockSlot = 4,
+        InGameItem1 = 5,
+        InGameItem2 = 6,
+        InGameItem3 = 7,
+        InGameItem4 = 8,
+        InGameUnlockableJail = 9,
+        InGameUnlockableIce = 10,
+        OutGamePreBooster1 = 11,
+        OutGamePreBooster2 = 12,
+        OutGameChallenge = 13,
+        OutGameDefaultStreak = 14,
+        OutGameEnhancedBooster = 15,
+        PassMain = 16,
+        Shop = 17,
+        Setting = 18,
+        Home = 19,
+        InAppReview = 20,
+        BottomBar = 21,
+        DailyGift = 22,
+        Decorate = 23,
+        Collection = 24,
+        Pack = 25,
+        Team = 26,
+        Ranking = 27,
+        Hard = 28,
+    }
+
+    public enum TutorialEventType
+    {
+        None = 0,
+        ShowDialog = 1,
+        HideDialog = 2,
+        ShowPopup = 3,
+        HighlightObject = 4,
+        ForcePickObject = 5,
+        WaitForLevelClear = 6,
+        ShowFinger = 7,
+        ShowInGameDim = 8,
+        WaitForButtonClick = 9,
+        ShowInGameItemUnlock = 10,
+        WaitForSignal = 11,
+        HoldClearUntilSignal = 12,
+        AnyTouch = 13,
+        WaitForAnyClickForButton = 14,
+    }
+
+    public enum ShopGroupType
+    {
+        None = 0,
+        ShopMain = 1,
+        CoinPack = 2,
+        Popup = 3,
+    }
+
+    public enum StageType
+    {
+        None = 0,
+        Default = 1,
+        League = 2,
     }
 }
