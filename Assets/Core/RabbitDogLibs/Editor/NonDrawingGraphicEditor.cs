@@ -1,7 +1,8 @@
 #if UNITY_EDITOR
 using UnityEditor;
+using UnityEngine;
 
-namespace UnityEngine.UI.Extensions.Editor
+namespace RabbitDog.Utility.Editor
 {
     [CustomEditor(typeof(NonDrawingGraphic))]
     public class NonDrawingGraphicEditor : UnityEditor.Editor

@@ -30,7 +30,8 @@ namespace RabbitDog.CypherPrefs
                 }
                 return res;
             }
-            throw new KeyNotFoundException($"No preference found with key '{key}'.");
+
+            return null;
         }
         
         public static void SaveAll()

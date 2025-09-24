@@ -1,0 +1,45 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Serialization;
+using UnityEngine.UI;
+
+public class SimpleObjectActiveSwapper : SimpleSwapper
+{
+    [SerializeField] private SerializableDictionary<SimpleSwapType, Item> objects;
+    [SerializeField] private SimpleSwapType currentType;
+
+    [Serializable]
+    public class Item
+    {
+        public List<GameObject> list;
+    }
+
+    private void Awake()
+    {
+        Refresh();
+    }
+
+    private void Refresh()
+    {
+        foreach (var pair in objects)
+        {
+            bool isActive = pair.Key == currentType;
+            foreach (var e in pair.Value.list)
+                e.SetActive(isActive);
+        }
+    }
+
+    public override void Swap(SimpleSwapType swapType)
+    {
+        if (currentType == swapType)
+            return;
+
+        currentType = swapType;
+
+        Refresh();
+    }
+}
+
+
