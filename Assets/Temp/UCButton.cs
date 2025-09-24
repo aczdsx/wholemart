@@ -1,6 +1,4 @@
 using System;
-using DG.Tweening;
-using Sigtrap.Relays;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using Button = UnityEngine.UI.Button;
@@ -29,8 +27,6 @@ public class UCButton : Button
 
     public enum eButtonPressType { Jelly, Scale, None }
     public eButtonPressType PressType => pressType;
-    public readonly Relay onStartClick = new();
-    public readonly Relay onResetClick = new();
     public bool IsLongPressing { get; private set; } = false;
 
     private const float KEEP_PRESS_CLICK_TIME = 0.05f;
@@ -62,7 +58,6 @@ public class UCButton : Button
         _isPress = true;
         _isCancel = false;
 
-        onStartClick?.Dispatch();
         SoundManager.PlayClick();
     }
 
@@ -83,18 +78,11 @@ public class UCButton : Button
     public override void OnPointerClick(PointerEventData eventData)
     {
         var goName = gameObject.name;
-        if (!SelectableBlockerManager.Inst.IsAllowSelectable(goName))
-        {
-            ResetClick();
-            return;
-        }
 
         if (_keepCount == 0 && !_isCancel)
         {
             base.OnPointerClick(eventData);
-            SelectableBlockerManager.Inst.OnClicked(goName);
             SoundManager.PlayClick();
-            FeedBackManager.HapticClick();
         }
 
         ResetClick();
@@ -128,18 +116,8 @@ public class UCButton : Button
 
         return _trButton;
     }
-
-    private Tweener tweener;
     private void PlayScaleAnimation()
     {
-        tweener?.Kill();
-        var key = pressCurveX.keys[^1];
-        tweener = DOVirtual.Float(0f, key.time, key.time, t =>
-        {
-            var x = pressCurveX.Evaluate(t); // 현재 시간 t에서의 커브 값
-            var y = pressCurveY.Evaluate(t);
-            GetTransform().localScale = new Vector3(x, y, 1);
-        });
     }
 
     private void PlayJellyAnimation()
@@ -159,40 +137,6 @@ public class UCButton : Button
     {
         KillAnimation();
 
-
-        switch (pressType)
-        {
-            case eButtonPressType.Scale:
-                tweener?.Kill();
-                if (GetTransform().localScale != _originScale)
-                {
-                    var key = releaseCurveX.keys[^1];
-                    tweener = DOVirtual.Float(0f, key.time, key.time, t =>
-                    {
-                        var x = releaseCurveX.Evaluate(t); // 현재 시간 t에서의 커브 값
-                        var y = releaseCurveY.Evaluate(t);
-                        GetTransform().localScale = new Vector3(x, y, 1);
-                    });
-                }
-                break;
-            case eButtonPressType.Jelly:
-
-                _targetScale = _originScale;
-                _sequence.Stop();
-                _sequence = Sequence.Create(useUnscaledTime: true);
-                if (GetTransform().localScale != _originScale)
-                {
-                    _targetScale = new Vector3(_originScale.x * 1.1f, _originScale.y * 1.1f, 1f);
-                    _sequence.Chain(Tween.Scale(GetTransform(), _targetScale, JELLY_GAP_DURATION, Ease.Linear));
-
-                     _targetScale = new Vector3(_originScale.x * 0.95f, _originScale.y * 0.95f, 1f);
-                    _sequence.Chain(Tween.Scale(GetTransform(), _targetScale, JELLY_GAP_DURATION, Ease.Linear));
-
-                    _targetScale = _originScale;
-                    _sequence.Chain(Tween.Scale(GetTransform(), _targetScale, JELLY_GAP_DURATION, Ease.Linear));
-                }
-                break;
-        }
     }
 
     private void KillAnimation()
@@ -260,8 +204,6 @@ public class UCButton : Button
         _checkPressTime = 0f;
 
         IsLongPressing = false;
-
-        onResetClick?.Dispatch();
     }
 
     private void Animate()
@@ -319,9 +261,6 @@ public class UCButton : Button
 
     protected override void OnDestroy()
     {
-        onStartClick?.RemoveAll();
-        onResetClick?.RemoveAll();
-
         base.OnDestroy();
     }
 

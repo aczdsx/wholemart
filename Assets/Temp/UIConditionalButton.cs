@@ -4,24 +4,19 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
-using VInspector;
 
 public class UIConditionalButton : MonoBehaviour
 {
     #region field - serialized
 
-    [Tab("Required")]
     [SerializeField] private GameObject goEnable;
     [SerializeField] private GameObject goDisable;
-    [EndTab]
 
-    [Tab("Optional")]
     [SerializeField] private bool canClickWhenDisableState = false;
     [SerializeField] private bool canClickWhenMaxState = false;
     [SerializeField] private GameObject goMax;
     [SerializeField] private List<TMP_Text> txtValues;
     [SerializeField] private List<Image> imgCurrencies;
-    [EndTab]
 
     #endregion
 
