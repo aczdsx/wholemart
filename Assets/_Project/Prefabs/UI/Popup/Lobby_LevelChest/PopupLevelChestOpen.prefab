@@ -120760,7 +120760,6 @@ GameObject:
   - component: {fileID: 4013361813069397946}
   - component: {fileID: 7635467840989168574}
   - component: {fileID: 2992753617462987507}
-  - component: {fileID: 8776363744885255933}
   m_Layer: 5
   m_Name: BTN_Close
   m_TagString: Untagged
@@ -120836,7 +120835,7 @@ MonoBehaviour:
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
   m_Interactable: 1
-  m_TargetGraphic: {fileID: 8776363744885255933}
+  m_TargetGraphic: {fileID: 0}
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
@@ -120952,26 +120951,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &8776363744885255933
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6269913007213396012}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef1faae06b6e44c09f04ae8390c50858, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &6326451347463751230
 GameObject:
   m_ObjectHideFlags: 0
@@ -151518,7 +151497,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:3f0785eba528e9a44a897fdf7b9e4f11
     m_TableEntryReference:
-      m_KeyId: 46287040786432
+      m_KeyId: 332551094775808
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -156777,7 +156756,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:3f0785eba528e9a44a897fdf7b9e4f11
     m_TableEntryReference:
-      m_KeyId: 49133928820736
+      m_KeyId: 333212716871680
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -156810,7 +156789,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:3f0785eba528e9a44a897fdf7b9e4f11
     m_TableEntryReference:
-      m_KeyId: 49133928820736
+      m_KeyId: 333212716871680
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -157129,44 +157108,8 @@ PrefabInstance:
     - {fileID: 2921553284494512429, guid: d4d0b78a39b79724894061078f6a2937, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6730985982961010019, guid: d4d0b78a39b79724894061078f6a2937, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 266035264042220773}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d4d0b78a39b79724894061078f6a2937, type: 3}
---- !u!1 &7538232695416906414 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6730985982961010019, guid: d4d0b78a39b79724894061078f6a2937, type: 3}
-  m_PrefabInstance: {fileID: 3887849633787488205}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &266035264042220773
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7538232695416906414}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_StringReference:
-    m_TableReference:
-      m_TableCollectionName: GUID:3f0785eba528e9a44a897fdf7b9e4f11
-    m_TableEntryReference:
-      m_KeyId: 49516117995520
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  m_FormatArguments: []
-  m_UpdateString:
-    m_PersistentCalls:
-      m_Calls: []
-  references:
-    version: 2
-    RefIds: []
 --- !u!224 &9058763178284870064 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5207106444969102973, guid: d4d0b78a39b79724894061078f6a2937, type: 3}
@@ -157344,7 +157287,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:3f0785eba528e9a44a897fdf7b9e4f11
     m_TableEntryReference:
-      m_KeyId: 49133928820736
+      m_KeyId: 333212716871680
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -157377,7 +157320,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:3f0785eba528e9a44a897fdf7b9e4f11
     m_TableEntryReference:
-      m_KeyId: 49133928820736
+      m_KeyId: 333212716871680
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -157773,7 +157716,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:3f0785eba528e9a44a897fdf7b9e4f11
     m_TableEntryReference:
-      m_KeyId: 48991960018944
+      m_KeyId: 333025621553152
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -157811,7 +157754,7 @@ MonoBehaviour:
     m_TableReference:
       m_TableCollectionName: GUID:3f0785eba528e9a44a897fdf7b9e4f11
     m_TableEntryReference:
-      m_KeyId: 48991960018944
+      m_KeyId: 333025621553152
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
