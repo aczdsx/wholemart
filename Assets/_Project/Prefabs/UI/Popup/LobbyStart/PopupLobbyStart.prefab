@@ -5668,6 +5668,7 @@ GameObject:
   - component: {fileID: 982721793679851339}
   - component: {fileID: 8036263884908913634}
   - component: {fileID: 2448937665546173331}
+  - component: {fileID: 7105854050112624161}
   m_Layer: 5
   m_Name: PopupLobbyStart
   m_TagString: Untagged
@@ -5793,6 +5794,35 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7105854050112624161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2312610262597299367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb100a7fa044417a82af3c4e060458ad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseAnimator: {fileID: 0}
+  titleInfoDict:
+    m_keys: 
+    m_values: []
+  trButtonRoot: {fileID: 0}
+  goWinningStreakLock: {fileID: 0}
+  txtWinningStreakUnlockLevel: {fileID: 0}
+  winningStreakImgRoot: {fileID: 0}
+  winningStreakImgRefs: []
+  goPlayWithAdBtn: {fileID: 0}
+  adRemainText: {fileID: 0}
+  goAdRemainRoot: {fileID: 0}
+  goFreeAd: {fileID: 0}
+  goWinningStreakBars: []
+  txtWinCount: {fileID: 0}
+  goMultMileStones: []
+  txtMileStoneBoostTime: {fileID: 0}
 --- !u!1 &3058797184710781250
 GameObject:
   m_ObjectHideFlags: 0
