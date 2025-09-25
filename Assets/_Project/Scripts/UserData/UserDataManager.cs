@@ -27,5 +27,32 @@ namespace WholeMart
                 await Awaitable.NextFrameAsync();
             }
         }
+        
+        public UserBasicDataContainer GetBasicData()
+        {
+            if (_userDataMap.TryGetValue(typeof(UserBasicDataContainer), out var container))
+            {
+                return container as UserBasicDataContainer;
+            }
+            throw new Exception($"No UserDataContainer of type UserBasicDataContainer found.");
+        }
+        
+        public UserAssetDataContainer GetAssetData()
+        {
+            if (_userDataMap.TryGetValue(typeof(UserAssetDataContainer), out var container))
+            {
+                return container as UserAssetDataContainer;
+            }
+            throw new Exception($"No UserDataContainer of type UserAssetDataContainer found.");
+        }
+
+        public UserStageDataContainer GetStageData()
+        {
+            if (_userDataMap.TryGetValue(typeof(UserStageDataContainer), out var container))
+            {
+                return container as UserStageDataContainer;
+            }
+            throw new Exception($"No UserDataContainer of type UserStageDataContainer found.");
+        }
     }
 }

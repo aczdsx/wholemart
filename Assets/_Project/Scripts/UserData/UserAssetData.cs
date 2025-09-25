@@ -66,5 +66,10 @@ namespace WholeMart
             // 찾지 못한 경우 새 에셋 생성
             return CreateNewAsset(assetType);
         }
+        
+        public int GetAssetAmount(AssetType assetType)
+        {
+            return GetAssetInternal(assetType).Amount;
+        }
     }
 }

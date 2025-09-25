@@ -32,14 +32,13 @@ namespace WholeMart.UI
     
     [RegisterUILayer(UILayerType.Cover, "Prefabs/UI/Lobby/LobbyMainLayer.prefab")]
     [RegisterScene("Lobby", "Scenes/Lobby.unity", typeof(LobbyMainLayer))]
-    public class LobbyMainLayer : UILayer
+    public class LobbyMainLayer : UILayer, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
         [SerializeField] private AssetReferenceGameObject lobbyEnv;
         [SerializeField] private float percentThreshold = 0.2f;
         [SerializeField] private float animDuration = 0.2f;
         [SerializeField] private RectTransform content;
         [SerializeField] private LobbyPageHolder[] pages;
-        [SerializeField] private Vector2[] buttonOffsets;
         [SerializeField] private float buttonMoveDuration = 0.5f;
         [SerializeField] private MainBottomButton[] bottomButtons;
         [SerializeField] private RectTransform pageIndicator;
@@ -49,12 +48,14 @@ namespace WholeMart.UI
         private bool isInit;
         private int pointerId;
 
-        private LobbyEnterInfo lobbyEnterData;
-        public LobbyEnterInfo LobbyEnterData => lobbyEnterData;
+        private LobbyEnterInfo lobbyEnterInfo;
+        public LobbyEnterInfo LobbyEnterInfo => lobbyEnterInfo;
 
+        public LobbyEnvironmentRoot LobbyEnvironmentRoot { get; private set; }
+        
         public void ClearLobbyEnterData()
         {
-            lobbyEnterData = null;
+            lobbyEnterInfo = null;
         }
 
         public T GetPage<T>() where T : LobbyPageBase
@@ -75,8 +76,6 @@ namespace WholeMart.UI
         public bool IsTabAnimating { get; private set; } = false;
         private bool isTabOpen = false;
 
-        
-
         protected override void OnPreEnter(object param)
         {
             base.OnPreEnter(param);
@@ -94,13 +93,12 @@ namespace WholeMart.UI
             {
                 var handle = lobbyEnv.InstantiateAsync();
                 await handle.WaitUntilDone();
+                LobbyEnvironmentRoot = handle.Result.GetComponent<LobbyEnvironmentRoot>();
             }
 
             await SceneTransition.FadeOutAsync();
             
-            var enterInfo = param as LobbyEnterInfo;
-            if (enterInfo == null)
-                return;
+            lobbyEnterInfo = param as LobbyEnterInfo;
         }
 
         protected override void OnPostExit()
@@ -109,6 +107,10 @@ namespace WholeMart.UI
             {
                 page.OnOutGameExit();
             }
+            
+            lobbyEnv.ReleaseInstance(LobbyEnvironmentRoot.gameObject);
+            Destroy(LobbyEnvironmentRoot.gameObject);
+            LobbyEnvironmentRoot = null;
         }
 
         protected override void OnBackButton(ref bool offPrevUI)
@@ -145,31 +147,28 @@ namespace WholeMart.UI
             content.pivot = new Vector2(firstPageWidth * 0.5f / contentSize.x, 0.5f);
         }
 
-        public void OnBeginDrag(BaseEventData eventData)
+        public void OnBeginDrag(PointerEventData eventData)
         {
-            var pointerEventData = (PointerEventData) eventData;
-            pointerId = pointerEventData.pointerId;
+            pointerId = eventData.pointerId;
         }
 
-        public void OnDrag(BaseEventData eventData)
+        public void OnDrag(PointerEventData eventData)
         {
-            var pointerEventData = (PointerEventData) eventData;
-            if (pointerEventData.pointerId != pointerId)
+            if (eventData.pointerId != pointerId)
             {
                 return;
             }
 
-            float difference = pointerEventData.pressPosition.x - pointerEventData.position.x;
+            float difference = eventData.pressPosition.x - eventData.position.x;
             Vector2 pos = content.anchoredPosition;
             pos.x = -pages[activatePageIdx].CachedRectTr.anchoredPosition.x - difference;
             content.anchoredPosition = pos;
             UpdatePages(this);
         }
 
-        public void OnEndDrag(BaseEventData eventData)
+        public void OnEndDrag(PointerEventData eventData)
         {
-            var pointerEventData = (PointerEventData) eventData;
-            float difference = pointerEventData.pressPosition.x - pointerEventData.position.x;
+            float difference = eventData.pressPosition.x - eventData.position.x;
             float percentage = difference / CachedRectTr.rect.size.x;
             if (Mathf.Abs(percentage) >= percentThreshold)
             {
@@ -214,24 +213,6 @@ namespace WholeMart.UI
                 pages[activatePageIdx].OnGoTo();
             }
 
-            for (var i = 0; i < bottomButtons.Length; i++)
-            {
-                // int offsetIdx = Mathf.Clamp(targetIndex - i, -1, 1);
-                // Vector2 offset = buttonOffsets[offsetIdx + 1];
-                // Tween.UIAnchoredPosition3D(bottomButtons[i].CachedRectTr, offset, buttonMoveDuration);
-                
-                // if (targetIndex == i)
-                // {
-                //     btnIcons[i].sizeDelta = new Vector2(120, 120);
-                // }
-                // else
-                // {
-                //     btnIcons[i].sizeDelta = new Vector2(94, 94);
-                // }
-
-                // btnNames[i].gameObject.SetActive(targetIndex == i);
-            }
-            
             for (var i = 0; i < bottomButtons.Length; i++)
             {
                 bottomButtons[i].SetSelected(i == targetIndex);

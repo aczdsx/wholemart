@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -5,10 +6,20 @@ namespace WholeMart.UI
 {
     public class LobbyPreview : MonoBehaviour
     {
-        [SerializeField] private Camera cam;
         [SerializeField] private RawImage raw;
+        
+        private Camera cam;
         RenderTexture rt;
 
+        public void SetCamera(Camera camera)
+        {
+            cam = camera;
+            if (rt != null)
+            {
+                cam.targetTexture = rt;
+            }
+        }
+        
         void Start()
         {
             var h = 2048;//1024;
@@ -17,7 +28,20 @@ namespace WholeMart.UI
             rt.Create();
             raw.texture = rt;
             raw.enabled = true;
-            cam.targetTexture = rt;
+        }
+
+        private void OnDestroy()
+        {
+            if (cam != null)
+            {
+                cam.targetTexture = null;
+            }
+            if (rt != null)
+            {
+                rt.Release();
+                Destroy(rt);
+                rt = null;
+            }
         }
     }
 }
