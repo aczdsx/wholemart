@@ -27,7 +27,7 @@ public sealed class LobbyPageHolder : CachedMonoBehaviour
         panel.OnExit();
     }
 
-    public void Initialize(LobbyMainLayer lobbyMain, int index, Vector2 safeAreaSize)
+    public void Initialize(LobbyMain lobbyMain, int index, Vector2 safeAreaSize)
     {
         Vector2 size = CachedRectTr.sizeDelta;
         size.x = safeAreaSize.x;

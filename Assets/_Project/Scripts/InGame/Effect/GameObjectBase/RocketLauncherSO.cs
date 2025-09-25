@@ -7,7 +7,7 @@ using UnityEngine.Rendering;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using WholeMart.InGame.Prop;
 
-namespace WholeMart.InGame.Effects
+namespace WholeMart.InGame.Effect
 {
     [CreateAssetMenu(fileName = "RocketLauncherData", menuName = "WholeMart/Rocket Launcher ScriptableObject", order = 1)]
     public class RocketLauncherSO : ScriptableObject

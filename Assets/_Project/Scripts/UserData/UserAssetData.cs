@@ -27,25 +27,28 @@ namespace WholeMart
 
         public override void InitData()
         {
-            Load();
-            if (data == null)
-            {
-                data = new UserAssetData();
-                var startCoin = SpecOptionDict.StartCoin;
-                CreateNewAsset(AssetType.Coin, startCoin);
-                CreateNewAsset(AssetType.Heart, 5);
-                CreateNewAsset(AssetType.PreBooster1, 3);
-                CreateNewAsset(AssetType.PreBooster2, 3);
-                CreateNewAsset(AssetType.InGameItem1, 3);
-                CreateNewAsset(AssetType.InGameItem2, 3);
-                CreateNewAsset(AssetType.InGameItem3, 3);
-                CreateNewAsset(AssetType.InGameItem4, 3);
-                CreateNewAsset(AssetType.LevelBoxPoint, 1);
-            }
+            base.InitData();
+            
+            var startCoin = SpecOptionDict.StartCoin;
+            CreateNewAsset(AssetType.Coin, startCoin);
+            CreateNewAsset(AssetType.Heart, 5);
+            CreateNewAsset(AssetType.PreBooster1, 3);
+            CreateNewAsset(AssetType.PreBooster2, 3);
+            CreateNewAsset(AssetType.InGameItem1, 3);
+            CreateNewAsset(AssetType.InGameItem2, 3);
+            CreateNewAsset(AssetType.InGameItem3, 3);
+            CreateNewAsset(AssetType.InGameItem4, 3);
+            CreateNewAsset(AssetType.LevelBoxPoint, 1);
         }
 
         private UserAsset CreateNewAsset(AssetType assetType, int amount = 0, int extra = 0)
         {
+            for (var i = 0; i < data.assets.Count; i++)
+            {
+                if (data.assets[i].AssetType == assetType)
+                    return data.assets[i];
+            }
+
             var asset = new UserAsset
             {
                 AssetType = assetType,
@@ -71,6 +74,31 @@ namespace WholeMart
         public int GetAssetAmount(AssetType assetType)
         {
             return GetAssetInternal(assetType).Amount;
+        }
+        
+        public int GetAssetExtra(AssetType assetType)
+        {
+            return GetAssetInternal(assetType).Extra;
+        }
+        
+        public bool CanUseAsset(AssetType assetType, int amount)
+        {
+            var asset = GetAssetInternal(assetType);
+            return asset.Amount >= amount;
+        }
+
+        public bool UseAsset(AssetType assetType, int amount)
+        {
+            if (amount <= 0)
+                return false;
+            
+            var asset = GetAssetInternal(assetType);
+            if (asset.Amount < amount)
+                return false;
+            
+            asset.Amount -= amount;
+            Save();
+            return true;
         }
     }
 }

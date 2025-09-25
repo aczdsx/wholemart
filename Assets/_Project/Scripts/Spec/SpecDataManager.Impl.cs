@@ -3,18 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using CookApps.SpecData;
 using RabbitDog;
+using UnityEngine;
 
 namespace WholeMart
 {
     public partial class SpecDataManager : SingletonMonoBehaviour<SpecDataManager>
     {
+        private Dictionary<int, List<SpecChallenge>> _dataDicByChallengeId = null;
+
         public SpecOption GetOption(string key)
         {
             return SpecOption.Get(key);
         }
         
-        #region TWinningStreak
-
         public SpecStreak GetByWinningStreak(int winningStreak)
         {
             for (var i = 0; i < SpecStreak.All.Count; i++)
@@ -28,7 +29,38 @@ namespace WholeMart
             return null;
         }
 
-        #endregion
+        private void Check_Challenge()
+        {
+            if (_dataDicByChallengeId != null)
+                return;
 
+            _dataDicByChallengeId = new Dictionary<int, List<SpecChallenge>>();
+            for (var i = 0; i < SpecChallenge.All.Count; i++)
+            {
+                var spec = SpecChallenge.All[i];
+                spec.PostProcess();
+                if (!_dataDicByChallengeId.TryGetValue(spec.challenge_id, out var list))
+                {
+                    list = new List<SpecChallenge>();
+                    _dataDicByChallengeId.Add(spec.challenge_id, list);
+                }
+
+                list.Add(spec);
+            }
+        }
+        
+        public List<SpecChallenge> GetChallengeList(int challengeId)
+        {
+            Check_Challenge();
+            if (_dataDicByChallengeId.TryGetValue(challengeId, out var list))
+                return list;
+            return null;
+        }
+
+        public int GetTotalChallengeTypeCount()
+        {
+            Check_Challenge();
+            return _dataDicByChallengeId.Count;
+        }
     }
 }

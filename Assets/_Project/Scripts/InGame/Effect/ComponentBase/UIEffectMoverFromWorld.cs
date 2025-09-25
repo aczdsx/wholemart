@@ -6,7 +6,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 using WholeMart.Common;
 using Random = UnityEngine.Random;
 
-namespace WholeMart.InGame.Effects
+namespace WholeMart.InGame.Effect
 {
     public class UIEffectMoverFromWorld : MonoBehaviour
     {
@@ -52,7 +52,7 @@ namespace WholeMart.InGame.Effects
         public async Awaitable Launch()
         {
             // 월드 위치를 스크린 좌표로 변환 후 캔버스 로컬 포인트로 변환
-            Vector2 screenPos = Env.Current.MainCamera.WorldToScreenPoint(startWorldPoint);
+            Vector2 screenPos = InGameManager.MainCamera.WorldToScreenPoint(startWorldPoint);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
                 canvas.transform as RectTransform,
                 screenPos,

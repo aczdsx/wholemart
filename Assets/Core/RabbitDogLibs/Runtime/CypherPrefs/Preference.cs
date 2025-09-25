@@ -142,7 +142,10 @@ namespace RabbitDog.CypherPrefs
         {
             var serialized = getterSetter.Get(EncryptedKey, string.Empty);
             if (string.IsNullOrEmpty(serialized))
+            {
                 data = new ();
+                return;
+            }
             Deserialize(serialized);
         }
 

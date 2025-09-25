@@ -4,12 +4,15 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Pool;
 using UnityEngine.InputSystem.EnhancedTouch;
-using WholeMart.Common;
 
 namespace WholeMart.InGame.Touch
 {
-    public class TouchManager : SingletonMonoBehaviour<TouchManager>
+    public class TouchManager : CachedMonoBehaviour
     {
+        private static TouchManager instance;
+        public static TouchManager Instance => instance;
+        private static bool IsAlive() => !ReferenceEquals(instance, null);
+        
         private readonly List<ITouchBlocker> _blockers = new();
         private List<ITouchListener> managedListeners = new ();
         private List<ITouchListener> willAddListeners = new ();
@@ -18,12 +21,7 @@ namespace WholeMart.InGame.Touch
         private int layerMask;
 
         [SerializeField] private TouchCorrectionCylinder cylinderPrefab;
-
-        private Camera rayCamera;
-        public Camera RayCamera
-        {
-            get => rayCamera ?? Env.Current.MainCamera;
-        }
+        [SerializeField] private Camera rayCamera;
 
         // Multitouch state per finger
         private class TouchState
@@ -41,11 +39,11 @@ namespace WholeMart.InGame.Touch
         private ObjectPool<TouchCorrectionCylinder> cylinderPool;
         public bool IsTouching => activeTouches.Count > 0;
 
-        protected void OnAwake()
+        protected void Awake()
         {
+            instance = this;
             SetDefaultLayerMask();
 
-            // Enable Enhanced Touch support
             EnhancedTouchSupport.Enable();
 
             // Initialize cylinder pool
@@ -77,12 +75,14 @@ namespace WholeMart.InGame.Touch
             );
         }
 
-        // protected override void OnDestroy()
-        // {
-        //     // Disable Enhanced Touch support when destroyed
-        //     EnhancedTouchSupport.Disable();
-        //     base.OnDestroy();
-        // }
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            EnhancedTouchSupport.Disable();
+            instance = null;
+            cylinderPool.Dispose();
+            cylinderPool = null;
+        }
 
         public void SetLayerMask(Camera rayCamera, params int[] masks)
         {
@@ -154,7 +154,7 @@ namespace WholeMart.InGame.Touch
 
         private void SetCylinderPosition(TouchCorrectionCylinder cyl, Vector2 screenPos)
         {
-            Ray ray = RayCamera.ScreenPointToRay(screenPos);
+            Ray ray = rayCamera.ScreenPointToRay(screenPos);
             cyl.CachedTr.position = ray.origin;
             cyl.CachedTr.rotation = Quaternion.LookRotation(ray.direction);
         }
@@ -230,8 +230,8 @@ namespace WholeMart.InGame.Touch
             activeTouches[touch.touchId] = state;
 
             // Try to determine initial listener
-            Ray ray = RayCamera.ScreenPointToRay(touchPos);
-            if (!Physics.Raycast(ray, out RaycastHit hit, RayCamera.transform.position.y + 10f, layerMask))
+            Ray ray = rayCamera.ScreenPointToRay(touchPos);
+            if (!Physics.Raycast(ray, out RaycastHit hit, rayCamera.transform.position.y + 10f, layerMask))
             {
                 return;
             }
@@ -268,8 +268,8 @@ namespace WholeMart.InGame.Touch
             // Update cylinder position for this touch every frame
             SetCylinderPosition(state.Cylinder, state.Pos);
 
-            Ray ray = RayCamera.ScreenPointToRay(curPos);
-            if (!Physics.Raycast(ray, out RaycastHit hit, RayCamera.transform.position.y + 10f, layerMask))
+            Ray ray = rayCamera.ScreenPointToRay(curPos);
+            if (!Physics.Raycast(ray, out RaycastHit hit, rayCamera.transform.position.y + 10f, layerMask))
             {
                 state.Listener?.TouchCanceled();
                 state.Listener = null;
@@ -330,8 +330,8 @@ namespace WholeMart.InGame.Touch
             // Final cylinder position for this touch
             SetCylinderPosition(state.Cylinder, state.Pos);
 
-            Ray ray = RayCamera.ScreenPointToRay(touchPos);
-            if (!Physics.Raycast(ray, out RaycastHit hit, RayCamera.transform.position.y + 10f, layerMask))
+            Ray ray = rayCamera.ScreenPointToRay(touchPos);
+            if (!Physics.Raycast(ray, out RaycastHit hit, rayCamera.transform.position.y + 10f, layerMask))
             {
                 state.Listener?.TouchCanceled();
                 state.Listener = null;

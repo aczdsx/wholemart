@@ -28,6 +28,14 @@ namespace WholeMart
             }
         }
         
+        private void LateUpdate()
+        {
+            foreach (var container in _userDataMap.Values)
+            {
+                container.Save();
+            }
+        }
+        
         public UserBasicDataContainer GetBasicData()
         {
             if (_userDataMap.TryGetValue(typeof(UserBasicDataContainer), out var container))
@@ -53,6 +61,15 @@ namespace WholeMart
                 return container as UserStageDataContainer;
             }
             throw new Exception($"No UserDataContainer of type UserStageDataContainer found.");
+        }
+        
+        public UserMileStoneDataContainer GetMileStoneData()
+        {
+            if (_userDataMap.TryGetValue(typeof(UserMileStoneDataContainer), out var container))
+            {
+                return container as UserMileStoneDataContainer;
+            }
+            throw new Exception($"No UserDataContainer of type UserMileStoneDataContainer found.");
         }
     }
 }

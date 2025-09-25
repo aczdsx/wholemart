@@ -78,6 +78,21 @@ namespace WholeMart
         private static int? lockStageWinningStreak;
         public static int LockStageWinningStreak => lockStageWinningStreak ??= GetOptionFromSpec_Int("LOCK_STAGE_WINNING_STREAK", 3);
 
+        private static int? lockVacuum;
+        public static int UnlockVacuum => lockVacuum ??= GetOptionFromSpec_Int("LOCK_VACCUM", 3);
+        private static int? lockSpring;
+        public static int UnlockSpring => lockSpring ??= GetOptionFromSpec_Int("LOCK_SPRING", 5);
+        private static int? lockFan;
+        public static int UnlockFan => lockFan ??= GetOptionFromSpec_Int("LOCK_FAN", 7);
+        private static int? lockIceGun;
+        public static int UnlockIceGun => lockIceGun ??= GetOptionFromSpec_Int("LOCK_ICEGUN", 9);
+
+        private static int? challengePeriodDay;
+        public static int ChallengePeriodDay => challengePeriodDay ??= GetOptionFromSpec_Int("CHALLENGE_PERIOD_DAY", 3);
+
+        private static int? challengeStartDate;
+        public static DateTime ChallengeStartDate => (challengeStartDate ??= GetOptionFromSpec_Int("CHALLENGE_START_DATE", 0)).ToDate();
+
         #region GetMethods
         
         private static string GetOptionFromSpec_String(string optionName, string defaultData)

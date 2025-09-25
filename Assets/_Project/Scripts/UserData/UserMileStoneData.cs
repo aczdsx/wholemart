@@ -20,7 +20,7 @@ namespace WholeMart
         
         internal bool CanReward(int currentPoint)
         {
-            return !_isRewarded && currentPoint >= (Spec?.need_asset_value ?? int.MaxValue);
+            return !_isRewarded && currentPoint >= (Spec?.asset_value_acc ?? int.MaxValue);
         }
     }
 
@@ -56,10 +56,6 @@ namespace WholeMart
         public override void InitData()
         {
             Load();
-            if (data == null)
-            {
-                data = new UserMileStoneData();
-            }
             
             data._unclaimedPoint = 0;
 

@@ -1,6 +1,6 @@
 using PrimeTween;
 using UnityEngine;
-using WholeMart.InGame.Effects;
+using WholeMart.InGame.Effect;
 
 namespace WholeMart.InGame.Prop
 {

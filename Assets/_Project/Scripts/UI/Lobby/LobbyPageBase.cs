@@ -4,7 +4,7 @@ namespace WholeMart.UI
 {
     public abstract class LobbyPageBase : CachedMonoBehaviour
     {
-        public LobbyMainLayer lobbyMain { get; set; }
+        public LobbyMain lobbyMain { get; set; }
 
         /// <summary>
         /// 스크린에 조금이라도 보이게 되었을 때

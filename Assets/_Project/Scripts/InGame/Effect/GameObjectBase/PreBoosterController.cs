@@ -5,7 +5,7 @@ using UnityEngine;
 using WholeMart.InGame.Effect;
 using WholeMart.InGame.Prop;
 
-namespace WholeMart.InGame.Effects
+namespace WholeMart.InGame.Effect
 {
     public class PreBoosterController : MonoBehaviour
     {
@@ -41,7 +41,7 @@ namespace WholeMart.InGame.Effects
         {
             this.targets = targets;
             this.context = context;
-            context.InGameUI.InGameUICanvas.renderMode = RenderMode.ScreenSpaceCamera;
+            context.InGameMain.InGameUICanvas.renderMode = RenderMode.ScreenSpaceCamera;
 
             if ((preBoosterType & PreBoosterType.Rocket) == PreBoosterType.Rocket)
             {
@@ -59,7 +59,7 @@ namespace WholeMart.InGame.Effects
             timeObjects = new UIEffectMoverFromWorld[3];
             for (var i = 0; i < 3; i++)
             {
-                timeObjects[i] = pool.Get(context.InGameUI.InGameUICanvas.transform);
+                timeObjects[i] = pool.Get(context.InGameMain.InGameUICanvas.transform);
                 timeObjects[i].gameObject.SetActive(false);
                 timeObjects[i].transform.localPosition = Vector3.zero;
                 timeObjects[i].transform.localRotation = Quaternion.identity;
@@ -81,7 +81,7 @@ namespace WholeMart.InGame.Effects
             if (!animRunning)
                 return;
 
-            context.InGameUI.InGameUICanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            context.InGameMain.InGameUICanvas.renderMode = RenderMode.ScreenSpaceOverlay;
 
             if ((preBoosterType & PreBoosterType.Rocket) == PreBoosterType.Rocket)
             {
@@ -105,7 +105,7 @@ namespace WholeMart.InGame.Effects
                     continue;
 
                 timeObjects[i].gameObject.SetActive(true);
-                timeObjects[i].SetData(timeGenPoint.transform.position, context.InGameUI.TimerNode.CachedRectTr, context.InGameUI.InGameUICanvas, mover =>
+                timeObjects[i].SetData(timeGenPoint.transform.position, context.InGameMain.TimerNode.CachedRectTr, context.InGameMain.InGameUICanvas, mover =>
                 {
                     try
                     {

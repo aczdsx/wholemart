@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using RabbitDog.Utility;
 using UnityEngine;
-using WholeMart.InGame.Effects;
 
 namespace WholeMart.InGame.Effect
 {
@@ -16,7 +15,7 @@ namespace WholeMart.InGame.Effect
         public void Initialize(InGameContext context)
         {
             this.context = context;
-            inGameUICanvas = context.InGameUI.InGameUICanvas;
+            inGameUICanvas = context.InGameMain.InGameUICanvas;
             inGameUICanvas.renderMode = RenderMode.ScreenSpaceCamera;
 
             if (timeGenPoint != null)
@@ -77,7 +76,7 @@ namespace WholeMart.InGame.Effect
                     continue;
 
                 timeObjects[i].gameObject.SetActive(true);
-                timeObjects[i].SetData(timeGenPoint.transform.position, context.InGameUI.TimerNode.CachedRectTr, inGameUICanvas, mover =>
+                timeObjects[i].SetData(timeGenPoint.transform.position, context.InGameMain.TimerNode.CachedRectTr, inGameUICanvas, mover =>
                 {
                     var pool = GameObjectPoolManager.GetPool<UIEffectMoverFromWorld>(EffectAddress.InGameTimeObject);
                     pool.Return(mover);

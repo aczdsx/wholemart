@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using RabbitDog.UIManagements;
 using RabbitDog.Utility;
+using TMPro;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using WholeMart.Common;
-using WholeMart.InGame.Effects;
+using WholeMart.InGame.Effect;
 using WholeMart.InGame.Prop;
 using WholeMart.InGame.Touch;
 
@@ -17,10 +19,18 @@ namespace WholeMart.InGame.UI
         [SerializeField] private Animator animator;
         [SerializeField] private AnimationEventHandler animationEventHandler;
         [SerializeField] private Transform launchEffectTransform;
-        // [SerializeField] private UISlotBattleItem uiSlotBattleItem;
-        [SerializeField] private AssetType itemType;
+        [SerializeField] private AssetType assetType;
         [SerializeField] private AssetReferenceT<GameObject>[] effectPrefabs;
         [SerializeField] private GameObject fingerArrow;
+
+        [SerializeField] private Collider compActive;
+        [SerializeField] private GameObject goActive;
+        [SerializeField] private GameObject goLock;
+        [SerializeField] private GameObject goAmount;
+        [SerializeField] private GameObject goAdd;
+        [SerializeField] private TMP_Text txtAmount;
+        [SerializeField] private TMP_Text txtLock;
+        [SerializeField] private GameObject goFree;
 
         private InGameContext context;
         private bool isEffectRunning = false;
@@ -33,23 +43,59 @@ namespace WholeMart.InGame.UI
         {
             this.context = context;
             TouchManager.AddTouchable(this);
-            // uiSlotBattleItem.Init(itemType);
-            // uiSlotBattleItem.OnClicked.AddListener(RunClickBooster);
             animationEventHandler.OnEvent += AnimationCallback;
             cts = new CancellationTokenSource();
             PreloadEffect().Forget();
+            UpdateView();
+        }
+
+        private void UpdateView()
+        {
+            OnItemChanged();
+
+            int unlockStage = GetUnlockStage();
+            var stageId = context.EnterInfo.StageInfo.StageId;
+
+            compActive.enabled = stageId >= unlockStage;
+            goLock.SetActive(stageId < unlockStage);
+            txtLock.text = $"Lv.{unlockStage}";
+        }
+
+        private void OnItemChanged()
+        {
+            int unlockStage = GetUnlockStage();
+            var stageId = context.EnterInfo.StageInfo.StageId;
+            bool isFree = IsFree();
+            var amount = UserDataManager.Instance.GetAssetData().GetAssetAmount(assetType);
+
+            goAmount.SetActive(!isFree && stageId >= unlockStage && amount > 0);
+            goAdd.SetActive(!isFree && stageId >= unlockStage && amount == 0);
+            goFree.SetActive(isFree);
+            txtAmount.text = amount.ToString();
+        }
+
+        private bool IsFree() => GetUnlockStage() == context.EnterInfo.StageInfo.StageId;
+        private int GetUnlockStage()
+        {
+            switch (assetType)
+            {
+                case AssetType.InGameItem1: return SpecOptionDict.UnlockVacuum;
+                case AssetType.InGameItem2: return SpecOptionDict.UnlockSpring;
+                case AssetType.InGameItem3: return SpecOptionDict.UnlockFan;
+                case AssetType.InGameItem4: return SpecOptionDict.UnlockIceGun;
+            }
+
+            return 0;
         }
 
         public void Reset()
         {
-            if (itemType == AssetType.InGameItem4)
+            if (assetType == AssetType.InGameItem4)
                 context.StopFreezeTimer();
             context = null;
             isEffectRunning = false;
             isAnimationRunning = false;
             TouchManager.RemoveTouchable(this);
-            // uiSlotBattleItem.Clear();
-            // uiSlotBattleItem.OnClicked.RemoveListener(RunClickBooster);
             animationEventHandler.OnEvent -= AnimationCallback;
             cts.Cancel();
             UnloadPreloadEffect();
@@ -57,12 +103,12 @@ namespace WholeMart.InGame.UI
 
         private async Awaitable PreloadEffect()
         {
-            switch (itemType)
+            switch (assetType)
             {
                 case AssetType.InGameItem4:
                 {
                     preloadedEffects = new AsyncOperationHandle<GameObject>[1];
-                    preloadedEffects[0] = effectPrefabs[0].InstantiateAsync(context.InGameUI.InGameUICanvas.transform);
+                    preloadedEffects[0] = effectPrefabs[0].InstantiateAsync(context.InGameMain.InGameUICanvas.transform);
                     await preloadedEffects[0].WaitUntilDone();
                 }
                     break;
@@ -87,7 +133,7 @@ namespace WholeMart.InGame.UI
             preloadedEffects = null;
         }
 
-        public string ListenerName => "BoosterNode_" /*+ AssetType*/;
+        public string ListenerName => "BoosterNode_" + assetType;
 
         public int TouchPriority => 0;
 
@@ -138,49 +184,50 @@ namespace WholeMart.InGame.UI
             if (isAnimationRunning || isEffectRunning)
                 return;
 
-            // if (ItemSystem.GetAmount(itemType) <= 0)
-            // {
-            //     //부스터 구매 팝업
-            //     switch (itemType)
-            //     {
-            //         case eItem.ITEM_SMALLIZE: PopupManager.Show(ePopupType.LOBBY_BOOSTER_BUY).ContinueWith(x => x.CastObj<PopupBoosterBuy>().SetData("INGAME_BOOST_SMALLIZE")); break;
-            //         case eItem.ITEM_NAVIGATION: PopupManager.Show(ePopupType.LOBBY_BOOSTER_BUY).ContinueWith(x => x.CastObj<PopupBoosterBuy>().SetData("INGAME_BOOST_NAVIGATION")); break;
-            //         case eItem.ITEM_STOPWATCH: PopupManager.Show(ePopupType.LOBBY_BOOSTER_BUY).ContinueWith(x => x.CastObj<PopupBoosterBuy>().SetData("INGAME_BOOST_STOPWATCH")); break;
-            //         case eItem.ITEM_SPEEDUP: PopupManager.Show(ePopupType.LOBBY_BOOSTER_BUY).ContinueWith(x => x.CastObj<PopupBoosterBuy>().SetData("INGAME_BOOST_SPEEDUP")); break;
-            //     }
-            // }
+            var assetData = UserDataManager.Instance.GetAssetData();
+            if (assetData.GetAssetAmount(assetType) <= 0)
+            {
+                SceneUILayerManager.Instance.PushUILayerAsync<PopupBoosterBuy>(assetType).Forget();
+                return;
+            }
 
             if (!CanUseBooster())
                 return;
 
             HapticPatternsHelper.PlaySoftHaptic();
-            // uiSlotBattleItem.OnClick();
-        }
-
-        private void RunClickBooster()
-        {
-            isEffectRunning = true;
-            SoundManager.PlaySFX("sfx_ingame_item_use");
-            switch (itemType)
+            
+            //아이템 사용
+            if (IsFree() || assetData.UseAsset(assetType, 1))
             {
-                case AssetType.InGameItem1:
-                    SoundManager.PlaySFX("sfx_ingame_item_vacuum");
-                    VacuumProps().Forget();
-                    break;
-                case AssetType.InGameItem2:
-                    SoundManager.PlaySFX("sfx_ingame_item_spring");
-                    PopSlottedProp().Forget();
-                    break;
-                case AssetType.InGameItem3:
-                    SoundManager.PlaySFX("sfx_ingame_item_fan");
-                    ShuffleProps().Forget();
-                    break;
-                case AssetType.InGameItem4:
-                    SoundManager.PlaySFX("sfx_ingame_item_gun");
-                    FreezeTimer(cts.Token).Forget();
-                    break;
+                // var itemUseCount = context.GetTotalItemUseCount();
+                // itemUseCount += 1;
+        
+                //직접 앱이벤트 전송
+                // InventoryUtils.SendItemAppEventSpent(Type, 1, "StageBoostUse", $"Stage_{Facade.stage.Value}", eItemAppEventType.INGAME_ITEM, itemUseSequence);
+            
+                isEffectRunning = true;
+                SoundManager.PlaySFX("sfx_ingame_item_use");
+                switch (assetType)
+                {
+                    case AssetType.InGameItem1:
+                        SoundManager.PlaySFX("sfx_ingame_item_vacuum");
+                        VacuumProps().Forget();
+                        break;
+                    case AssetType.InGameItem2:
+                        SoundManager.PlaySFX("sfx_ingame_item_spring");
+                        PopSlottedProp().Forget();
+                        break;
+                    case AssetType.InGameItem3:
+                        SoundManager.PlaySFX("sfx_ingame_item_fan");
+                        ShuffleProps().Forget();
+                        break;
+                    case AssetType.InGameItem4:
+                        SoundManager.PlaySFX("sfx_ingame_item_gun");
+                        FreezeTimer(cts.Token).Forget();
+                        break;
+                }
+                context.EventPublisher.BoosterUsedSubject.OnNext(assetType);
             }
-            context.EventPublisher.BoosterUsedSubject.OnNext(itemType);
         }
 
         public async Awaitable RunLaunchAnimation()
@@ -190,7 +237,7 @@ namespace WholeMart.InGame.UI
 
             isAnimationRunning = true;
             isLaunchAnimationRunning = true;
-            animator.Play(GetAnimationName(itemType));
+            animator.Play(GetAnimationName(assetType));
 
             while (isLaunchAnimationRunning)
             {
@@ -229,11 +276,11 @@ namespace WholeMart.InGame.UI
 
         private bool CanUseBooster()
         {
-            if (itemType == AssetType.InGameItem1)
+            if (assetType == AssetType.InGameItem1)
             {
                 return context.GetMissionProps(vacuumedProps);
             }
-            if (itemType == AssetType.InGameItem2)
+            if (assetType == AssetType.InGameItem2)
             {
                 var canPop = context.SlotController.IsAbleToPopLastSlottedProp();
                 // if (!canPop)
@@ -327,7 +374,7 @@ namespace WholeMart.InGame.UI
                 context.StartFreezeTimer();
 
             freezeEffect.AddTime(SpecOptionDict.InGameFreezeDuration);
-            var handleBulletEffect = effectPrefabs[1].InstantiateAsync(context.InGameUI.InGameUICanvas.transform);
+            var handleBulletEffect = effectPrefabs[1].InstantiateAsync(context.InGameMain.InGameUICanvas.transform);
             var launchAnimation = RunLaunchAnimation();
             await handleBulletEffect.WaitUntilDone();
             handleBulletEffect.Result.SetActive(false);

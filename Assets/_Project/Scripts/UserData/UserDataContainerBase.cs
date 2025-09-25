@@ -27,7 +27,7 @@ namespace WholeMart
         {
         }
 
-        public abstract void InitData();
+        public virtual void InitData() => Load();
     }
     
     public abstract class UserDataContainerBase<T> : UserDataContainerBase where T : class, new()
@@ -36,7 +36,7 @@ namespace WholeMart
         {
         }
 
-        protected T data = null;
+        protected T data = new();
 
         private string encryptedKey = null;
 
@@ -51,34 +51,35 @@ namespace WholeMart
 
         private void Clear()
         {
-            data = null;
+            data = new();
             isDirty = true;
         }
 
-        private static string Serialize(T target)
+        protected virtual bool Deserialize(string serializedData)
         {
-            var bytes = MemoryPackSerializer.Serialize(target);
-            ObfuscateBytes(bytes);
-            return Convert.ToBase64String(bytes);
-        }
-
-        private static bool Deserialize(string data, ref T target)
-        {
-            if (string.IsNullOrEmpty(data))
+            if (string.IsNullOrEmpty(serializedData))
                 return false;
-
+            
             try
             {
-                var bytes = EncryptData(data);
-                MemoryPackSerializer.Deserialize(bytes, ref target);
+                var bytes = EncryptData(serializedData);
+                MemoryPackSerializer.Deserialize(bytes, ref data);
             }
             catch (Exception e)
             {
-                Debug.Log(e.Message);
+                Debug.LogException(e);
+                data = new ();
                 return false;
             }
 
             return true;
+        }
+
+        protected virtual string Serialize()
+        {
+            var bytes = MemoryPackSerializer.Serialize(data);
+            ObfuscateBytes(bytes);
+            return Convert.ToBase64String(bytes);
         }
 
         public override void Save()
@@ -86,24 +87,27 @@ namespace WholeMart
             if (!isDirty)
                 return;
 
-            var serialized = Serialize(data);
-            PlayerPrefs.SetString(EncryptedKey, serialized);
+            var serialized = Serialize();
+            getterSetter.Set(EncryptedKey, serialized);
             isDirty = false;
         }
 
         public override void Load()
         {
-            var serialized = PlayerPrefs.GetString(EncryptedKey, string.Empty);
-            if (string.IsNullOrEmpty(serialized) || !Deserialize(serialized, ref data))
+            var serialized = getterSetter.Get(EncryptedKey, string.Empty);
+            if (string.IsNullOrEmpty(serialized))
             {
-                Clear();
+                data = new ();
+                return;
             }
+            
+            Deserialize(serialized);
         }
 
         public override void Delete()
         {
-            Clear();
-            PlayerPrefs.DeleteKey(EncryptedKey);
+            data = new ();
+            getterSetter.Delete(EncryptedKey);
             isDirty = false;
         }
     }

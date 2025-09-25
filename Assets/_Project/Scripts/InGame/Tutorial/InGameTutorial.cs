@@ -71,14 +71,14 @@ namespace WholeMart.InGame.Tutorial
             Booster_AdRocket = 10,
         }
 
-        [SerializeField] private Canvas uiCanvas;
+        private Canvas uiCanvas;
         [SerializeField] private Camera tutorialCamera;
         [SerializeField] private GameObject worldDimmedRoot;
         [SerializeField] private SpriteRenderer worldDimmedImage;
         [SerializeField] private WorldTextDialogBundle worldTextDialog;
-        [SerializeField] private UITextDialogBundle uiTextDialog;
-        [SerializeField] private ObjectiveTutorialTargetsBundle objectiveTutorialTargets;
-        [SerializeField] private TimerTutorialTargetsBundle timerTutorialTargets;
+        private UITextDialogBundle uiTextDialog;
+        private ObjectiveTutorialTargetsBundle objectiveTutorialTargets;
+        private TimerTutorialTargetsBundle timerTutorialTargets;
         [SerializeField] private BoosterTutorialTargetsBundle boosterTutorialTargets;
 
         TutorialBase currentTutorial;
@@ -92,6 +92,14 @@ namespace WholeMart.InGame.Tutorial
         public BoosterTutorialTargetsBundle BoosterTutorialTargets => boosterTutorialTargets;
 
         public bool IsTutorialRunning => currentTutorial != null;
+
+        public void PassUITutorialObjects(Canvas inGameUICanvas, UITextDialogBundle uiTextDialogBundle, ObjectiveTutorialTargetsBundle objectiveTutorialTargetsBundle, TimerTutorialTargetsBundle timerTutorialTargetsBundle)
+        {
+            uiCanvas = inGameUICanvas;
+            uiTextDialog = uiTextDialogBundle;
+            objectiveTutorialTargets = objectiveTutorialTargetsBundle;
+            timerTutorialTargets = timerTutorialTargetsBundle;
+        }
 
         private void Awake()
         {

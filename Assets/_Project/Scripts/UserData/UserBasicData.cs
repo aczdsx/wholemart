@@ -91,25 +91,24 @@ namespace WholeMart
 
         public override void InitData()
         {
-            Load();
-            if (data == null)
+            base.InitData();
+            if (data._avatarId == 0)
             {
-                data = new UserBasicData();
-                if (data._avatarId == 0)
-                {
-                    data._avatarId = 1001;
-                }
-
-                if (data._frameId == 0)
-                {
-                    data._frameId = 2001;
-                }
-                
-                TimeSystem.OnSecond += AddTotalPlaySec;
-
-                if (data._appFirstDay == 0)
-                    data._appFirstDay = TimeSystem.Instance.CurrentUnixTimestamp;
+                data._avatarId = 1001;
             }
+
+            if (data._frameId == 0)
+            {
+                data._frameId = 2001;
+            }
+
+            if (data._appFirstDay == 0)
+            {
+                data._appFirstDay = TimeSystem.Instance.CurrentUnixTimestamp;
+            }
+    
+            TimeSystem.OnSecond += AddTotalPlaySec;
+
         }
 
         public void CreateData()

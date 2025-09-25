@@ -15,6 +15,7 @@ public class PreBoosterNode : CachedMonoBehaviour
     [SerializeField] private GameObject selectedNode;
 
     private bool isInfinite;
+    public bool IsInfinite => isInfinite;
     public bool isSelected = false;
     public AssetType AssetType => assetType;
 

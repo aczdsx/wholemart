@@ -3,7 +3,7 @@ using R3;
 using SRF;
 using UnityEngine;
 using WholeMart.Common;
-using WholeMart.InGame.Effects;
+using WholeMart.InGame.Effect;
 using WholeMart.InGame.Prop;
 using WholeMart.InGame.Touch;
 

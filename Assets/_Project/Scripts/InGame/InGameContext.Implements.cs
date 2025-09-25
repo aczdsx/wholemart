@@ -28,14 +28,15 @@ namespace WholeMart.InGame
 
         private void OnDestroy()
         {
-            Reset(true);
+            Reset(false);
             EventPublisher.Dispose();
             EventPublisher = null;
             Events = null;
         }
 
-        public void Initialize(InGameEnterInfo enterInfo)
+        public void Initialize(UI.InGameMain inGameMain, InGameEnterInfo enterInfo)
         {
+            this.inGameMain = inGameMain;
             disposableBag = new DisposableBag();
             // BattleData = new StageBattleData(this);
             EnterInfo = enterInfo;
@@ -76,6 +77,11 @@ namespace WholeMart.InGame
                 boundsSize.y *= Mathf.Min(3, Mathf.Ceil(allPropsCount / 40f));
                 createArea.size = boundsSize;
                 createArea.center += new Vector3(0f, boundsSize.y / 2f, 0f);
+            }
+
+            foreach (var boosterNode in boosterNodes)
+            {
+                boosterNode.Initialize(this);
             }
 
             SlotController.Initialize(this);
@@ -138,16 +144,19 @@ namespace WholeMart.InGame
             HintStatus.OnHintCancel -= CancelHint;
             playTime = 0f;
             if (!isFromDestroy)
-                inGameUI.Reset();
+                inGameMain.Reset();
             snapshotSaveCts?.Cancel();
             snapshotSaveCts?.Dispose();
             snapshotSaveCts = null;
-        }
-
-        public void InitializeInGameUI()
-        {
-            inGameUI.Initialize(this);
-            inGameUI.UpdateFakeTicketNode(FakeTicketNode);
+            
+            if (!isFromDestroy)
+            {
+                for (var i = 0; i < boosterNodes.Length; i++)
+                {
+                    var boosterNode = boosterNodes[i];
+                    boosterNode.Reset();
+                }
+            }
         }
 
         #region Snapshot
@@ -335,7 +344,7 @@ namespace WholeMart.InGame
             }
 
             // 시간 경고는 복원 시 표시하지 않음
-            InGameUI.TimeWarningEffect.SetActive(false);
+            InGameMain.TimeWarningEffect.SetActive(false);
 
             // 미션 카운트는 복원 값으로 덮어씀(슬롯 이동에 따른 카운트 변경 무시 목적)
             if (snapshot.missions != null && missions != null && snapshot.missions.Length == missions.Length)
@@ -689,7 +698,7 @@ namespace WholeMart.InGame
                 limitTime = 0;
             }
 
-            InGameUI.TimeWarningEffect.SetActive(limitTime < 10f);
+            InGameMain.TimeWarningEffect.SetActive(limitTime < 10f);
         }
 
         public void AddLimitTime(float amount)
@@ -700,13 +709,13 @@ namespace WholeMart.InGame
         public void StartFreezeTimer()
         {
             freezeTimer = true;
-            InGameUI.HudItemFreezingBeam.gameObject.SetActive(true);
+            InGameMain.HudItemFreezingBeam.gameObject.SetActive(true);
         }
 
         public void StopFreezeTimer()
         {
             freezeTimer = false;
-            InGameUI.HudItemFreezingBeam.gameObject.SetActive(false);
+            InGameMain.HudItemFreezingBeam.gameObject.SetActive(false);
         }
         #endregion
 
@@ -787,6 +796,16 @@ namespace WholeMart.InGame
                 return 0;
 
             return EnterInfo.StageInfo.GetStarCountByLimitTime(limitTime);
+        }
+        
+        public void IncreaseItemUseCount(AssetType type)
+        {
+            itemUseCountDict[type]++;
+        }
+        
+        public int GetTotalItemUseCount()
+        {
+            return itemUseCountDict.Values.Sum();
         }
     }
 }

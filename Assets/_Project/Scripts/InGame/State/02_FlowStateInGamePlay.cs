@@ -64,7 +64,7 @@ namespace WholeMart.InGame.State
         {
             var lastSlotIdx = _context.SlotController.MaxSlotCount - 1;
             _context.SlotController.GetSlot(lastSlotIdx).PlayWarningAnimation(false);
-            _context.InGameUI.TimeWarningEffect.SetActive(false);
+            _context.InGameMain.TimeWarningEffect.SetActive(false);
             InGameSnapshotStorage.Delete(_context.CurrentLevel);
         }
 

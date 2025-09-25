@@ -25,7 +25,6 @@ namespace WholeMart.InGame
         int Id { get; }
         int StageId { get; }
         Difficulty Difficulty { get; }
-        int SlotCount { get; }
         int TimeLimitSec { get; }
         int ComboPerOneCycle { get; }
         int TutorialId { get; }
@@ -50,15 +49,15 @@ namespace WholeMart.InGame
     public class InGameEnterInfo
     {
         public IStageInfo StageInfo;
-        public AssetType[] Boosters;
+        public Dictionary<AssetType, int> Boosters;
         public bool IsAdBoost;
         public int CurrentStreakCount;
         public InGameChallengeInfo CurrentChallengeInfo;
         public bool IsInfHeart;
         public int FailCount;
 
-        public bool IsUseReadyRocket => Boosters.Contains(AssetType.PreBooster1);
-        public bool IsUseReadySandglass => Boosters.Contains(AssetType.PreBooster2);
+        public bool IsUseReadyRocket => Boosters.ContainsKey(AssetType.PreBooster1);
+        public bool IsUseReadySandglass => Boosters.ContainsKey(AssetType.PreBooster2);
     }
 
     public class ComboStatus

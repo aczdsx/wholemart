@@ -4,7 +4,7 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using WholeMart.InGame.Prop;
 
-namespace WholeMart.InGame.Effects
+namespace WholeMart.InGame.Effect
 {
     [RequireComponent(typeof(Transform))]
     public class RocketCurveMover : MonoBehaviour

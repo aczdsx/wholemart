@@ -35,11 +35,7 @@ namespace WholeMart
         public override void InitData()
         {
             Load();
-            if (data == null)
-            {
-                data = new ();
-                UpdateMaxStage();
-            }
+            UpdateMaxStage();
         }
 
         internal bool TrySetClearedStage(int stage)
@@ -78,7 +74,6 @@ namespace WholeMart
             data._isInPlaying = true;
             data._isUseHeartInPlaying = isUseHeart;
             isDirty = true;
-            return;
         }
 
         internal void ResetFailStackCountThisSession()

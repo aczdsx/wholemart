@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using WholeMart.InGame.UI;
 
-namespace WholeMart.InGame.Effects
+namespace WholeMart.InGame.Effect
 {
     public class FreezeEffect : MonoBehaviour
     {
@@ -37,7 +37,7 @@ namespace WholeMart.InGame.Effects
         {
             var mover = this.handle.Result.GetComponent<UIEffectMoverFromWorld>();
             var handle = this.handle;
-            mover.SetData(launchStartTr.position, context.InGameUI.TimerNode.CachedRectTr, context.InGameUI.InGameUICanvas, mover =>
+            mover.SetData(launchStartTr.position, context.InGameMain.TimerNode.CachedRectTr, context.InGameMain.InGameUICanvas, mover =>
             {
                 Destroy(handle.Result);
                 handle.Release();
@@ -53,7 +53,7 @@ namespace WholeMart.InGame.Effects
                     particles[i].Play();
                 }
             }
-            hud = context.InGameUI.HudItemFreezingBeam;
+            hud = context.InGameMain.HudItemFreezingBeam;
             hud.gameObject.SetActive(true);
         }
 

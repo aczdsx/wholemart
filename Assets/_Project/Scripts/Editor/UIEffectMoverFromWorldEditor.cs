@@ -2,7 +2,7 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace WholeMart.InGame.Effects
+namespace WholeMart.InGame.Effect
 {
     [CustomEditor(typeof(UIEffectMoverFromWorld))]
     public class UIEffectMoverFromWorldEditor : Editor

@@ -5,6 +5,7 @@ using UnityEngine;
 using WholeMart.InGame.Prop;
 using WholeMart.InGame.Slot;
 using WholeMart.InGame.Tutorial;
+using WholeMart.InGame.UI;
 
 namespace WholeMart.InGame
 {
@@ -60,9 +61,9 @@ namespace WholeMart.InGame
 
         [SerializeField] private Transform stageRoot;
         [SerializeField] private InGameSlotController slotController;
+        [SerializeField] private BoosterNode[] boosterNodes;
         [SerializeField] private InGameTutorial tutorial;
         [SerializeField] private BoxCollider createArea;
-        [SerializeField] private UI.InGameUI inGameUI;
         [SerializeField] private Transform fakeTicketNode;
 
         public InGameEventPublisher EventPublisher { get; private set; }
@@ -71,7 +72,9 @@ namespace WholeMart.InGame
         public Transform StageRoot => stageRoot;
         public InGameSlotController SlotController => slotController;
         public InGameTutorial Tutorial => tutorial;
-        public UI.InGameUI InGameUI => inGameUI;
+        
+        private UI.InGameMain inGameMain;
+        public UI.InGameMain InGameMain => inGameMain;
         public Transform FakeTicketNode => fakeTicketNode;
 
         private System.Random globalRandom;
@@ -109,5 +112,13 @@ namespace WholeMart.InGame
         public ref DisposableBag DisposableBag => ref disposableBag;
 
         public int RetryCount { get; set; } = 0;
+
+        private Dictionary<AssetType, int> itemUseCountDict = new Dictionary<AssetType, int>
+        {
+            { AssetType.InGameItem1, 0 },
+            { AssetType.InGameItem2, 0 },
+            { AssetType.InGameItem3, 0 },
+            { AssetType.InGameItem4, 0 }
+        };
     }
 }

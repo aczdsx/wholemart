@@ -32,9 +32,7 @@ namespace WholeMart.UI
         [SerializeField] private GameObject goFreeAd;
         [SerializeField] private List<GameObject> goWinningStreakBars;
         [SerializeField] private TMP_Text txtWinCount;
-        // [Header("부스터")]
-        // [SerializeField] private LobbyBoostView lobbyBoostView;
-        [Header("마일스톤")]
+        [SerializeField] private PreBoosterNode[] preBoosterNodes;
         [SerializeField] private List<GameObject> goMultMileStones;
         [SerializeField] private TMP_Text txtMileStoneBoostTime;
 

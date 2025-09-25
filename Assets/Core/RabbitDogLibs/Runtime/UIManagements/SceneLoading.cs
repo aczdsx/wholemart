@@ -1,70 +1,83 @@
-using System.Collections.Generic;
+using System;
 using RabbitDog.Utility;
 using UnityEngine;
 
 namespace RabbitDog.UIManagements
 {
+    public class SceneLoadingEventReceiver
+    {
+        public Func<Awaitable> OnLoading { get; }
+        public Action OnNextSceneLoaded { get; }
+        
+        public SceneLoadingEventReceiver(Func<Awaitable> onLoading, Action onNextSceneLoaded)
+        {
+            OnLoading = onLoading;
+            OnNextSceneLoaded = onNextSceneLoaded;
+        }
+    }
+    
     public abstract class SceneLoading : UILayer
     {
-        private static string currentSceneName;
-        private static string nextSceneName;
-        private static object nextSceneData;
-
-        public delegate Awaitable SceneLoadedAsyncTask(string prevScene, string nextScene, object defaultUIData);
-
-        private static List<SceneLoadedAsyncTask> startChangeSceneAsyncTasks = new ();
-
-        public static event SceneLoadedAsyncTask OnStartChangeScene
+        private class SceneLoadingData
         {
-            add => startChangeSceneAsyncTasks.Add(value);
-            remove => startChangeSceneAsyncTasks.Remove(value);
+            public string CurrentSceneName;
+            public string NextSceneName;
+            public object NextSceneData;
+            public SceneLoadingEventReceiver SceneLoadingEventReceiver;
         }
 
+        private SceneLoadingData sceneLoadingData;
         /// <summary>
         /// 무거운 씬간 전환시 사용, 전환 중간에 가벼운 씬을 둠으로써 무거운 씬2개가 동시에 떠서 메모리가 부족해지는 것을 방지
         /// </summary>
         /// <param name="nextScene"></param>
         /// <param name="nextSceneData"></param>
         /// <param name="transition"></param>
-        public static void GoToNextScene(string nextScene, object nextSceneData = null)
+        public static void GoToNextScene(string nextScene, SceneLoadingEventReceiver sceneLoadingEventReceiver = null, object nextSceneData = null)
         {
             // transition 연출 진행중 다른 씬으로 넘어가는 것을 방지하기 위해
             SceneUILayerManager.Instance.isSceneChanging = true;
-            currentSceneName = SceneUILayerManager.Instance.CurrentSceneName;
-            nextSceneName = nextScene;
-            SceneLoading.nextSceneData = nextSceneData;
-            SceneUILayerManager.Instance.ChangeScene("SceneLoading");
+            var data = new SceneLoadingData
+            {
+                CurrentSceneName = SceneUILayerManager.Instance.CurrentSceneName,
+                NextSceneName = nextScene,
+                NextSceneData = nextSceneData,
+                SceneLoadingEventReceiver = sceneLoadingEventReceiver
+            };
+            SceneUILayerManager.Instance.ChangeScene("SceneLoading", data);
         }
 
         protected internal override void OnPreEnter(object param)
         {
+            sceneLoadingData = param as SceneLoadingData;
             EnterAsync().Forget();
         }
 
         private async Awaitable EnterAsync()
         {
-            await Awaitable.NextFrameAsync();
-            var allTasks = new Awaitable[startChangeSceneAsyncTasks.Count];
-            for (var i = 0; i < startChangeSceneAsyncTasks.Count; i++)
+            if (sceneLoadingData.SceneLoadingEventReceiver != null)
             {
-                allTasks[i] = startChangeSceneAsyncTasks[i].Invoke(currentSceneName, nextSceneName, nextSceneData);
+                if (sceneLoadingData.SceneLoadingEventReceiver.OnLoading != null)
+                {
+                    await sceneLoadingData.SceneLoadingEventReceiver.OnLoading();
+                }
             }
-
-            await allTasks.WhenAll();
-            SceneUILayerManager.SceneLoadAsyncOperationWrapper wrapper = SceneUILayerManager.Instance.ChangeScene(nextSceneName, nextSceneData);
+            var wrapper = SceneUILayerManager.Instance.ChangeScene(sceneLoadingData.NextSceneName, sceneLoadingData.NextSceneData);
             wrapper.Completed += OneTimeCheckSceneLoaded;
         }
 
         private void OneTimeCheckSceneLoaded()
         {
+            if (sceneLoadingData.SceneLoadingEventReceiver != null)
+            {
+                sceneLoadingData.SceneLoadingEventReceiver.OnNextSceneLoaded?.Invoke();
+            }
             ClearData();
         }
 
         private void ClearData()
         {
-            currentSceneName = null;
-            nextSceneName = null;
-            nextSceneData = null;
+            sceneLoadingData = null;
         }
     }
 }

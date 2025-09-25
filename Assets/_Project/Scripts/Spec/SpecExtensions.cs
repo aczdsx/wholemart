@@ -347,79 +347,37 @@ namespace WholeMart
         // public long CostAmount => shop_idToData.ConsumesToData[0].ItemCount;
     }
 
-    public interface IStageInfo
-    {
-        public int Id { get; }
-        public int StageId { get; }
-        public Difficulty Difficulty { get; }
-        public int SlotCount { get; }
-        public int TimeLimitSec { get; }
-        public int ComboPerOneCycle { get; }
-        public int MaxCoin { get; }
-        public int TutorialId { get; }
-        public string MapDataResourceKey { get; }
-        public StageType StageType { get; }
-        public string DisplayStageId { get; }
-        public int[] MissionIndexList { get; }
-        public IReadOnlyList<StagePropData> StagePropList { get; }
-        public float GetStarLimit(int index);
-    }
-
     public partial class SpecStageInfo : IStageInfo
     {
         public int Id => stage_id;
         public int StageId => stage_id;
         public Difficulty Difficulty => difficulty;
-        public int SlotCount => 8; // slot_count;
         public int TimeLimitSec => limit_time;
         public int ComboPerOneCycle => combo_per_one_cycle;
         public int MaxCoin => 0; // max_coin;
 
-        public int TutorialId
-        {
-            get
-            {
-                return tutorial_id;
-                // // 설정된 스테이지보다 높으면 a그룹으로 반환
-                // var gameConfigMapTest = SpecDataManager.Instance.GetGameConfig<int>("abctest_level_max");
-                // if(StageId > gameConfigMapTest)
-                // {
-                //     return tutorial_id_a;
-                // }
-                //
-                // // CohortGroupManager.MapGroup a,b,c 테스트에 맞게 반환
-                // return CohortGroupManager.MapGroup switch
-                // {
-                //     ConstCohortGroup.MapGroupA => tutorial_id_a,
-                //     ConstCohortGroup.MapGroupB => tutorial_id_b,
-                //     ConstCohortGroup.MapGroupC => tutorial_id_c,
-                //     _ => tutorial_id_a
-                // };
-            }
-        }
-        public string MapDataResourceKey
-        {
-            get
-            {
-                return null;
-                // // 설정된 스테이지보다 높으면 a그룹으로 반환
-                // var gameConfigMapTest = SpecDataManager.Instance.GetGameConfig<int>("abctest_level_max");
-                // if(StageId > gameConfigMapTest)
-                // {
-                //     return mapdata_resource_key;
-                // }
-                // // CohortGroupManager.MapGroup a,b,c 테스트에 맞게 반환
-                // return $"{mapdata_resource_key}_{CohortGroupManager.MapGroup}";
-            }
-        }
+        public int TutorialId => tutorial_id;
         public StageType StageType => StageType.Default;
 
         public string DisplayStageId => stage_id.ToString();
-        // public List<SpecComboBoosterSet> ComboBoosterSetList { get; set; }
 
         public int[] MissionIndexList => mission_index_list;
 
         private List<StagePropData> stagePropList;
+        public int GetStarCountByLimitTime(float limitTime)
+        {
+            if (limitTime <= star_3_limit)
+            {
+                return 3;
+            }
+            if (limitTime <= star_2_limit)
+            {
+                return 2;
+            }
+
+            return 1;
+        }
+
         public IReadOnlyList<StagePropData> StagePropList
         {
             get
@@ -465,27 +423,6 @@ namespace WholeMart
                 return star_2_limit;
             }
 
-            return 0;
-        }
-    }
-
-    public partial class SpecLeagueStageInfo : IStageInfo
-    {
-        public int Id => id;
-        public int StageId => stage_idToData.StageId;
-        public Difficulty Difficulty => stage_idToData.Difficulty;
-        public int SlotCount => 8;//stage_idToData.slot_count;
-        public int TimeLimitSec => stage_idToData.TimeLimitSec - 10;
-        public int ComboPerOneCycle => stage_idToData.ComboPerOneCycle;
-        public int MaxCoin => stage_idToData.MaxCoin;
-        public int TutorialId => 0;
-        public string MapDataResourceKey => stage_idToData.MapDataResourceKey;
-        public StageType StageType => StageType.League;
-        public string DisplayStageId => "??";
-        public int[] MissionIndexList => stage_idToData.mission_index_list;
-        public IReadOnlyList<StagePropData> StagePropList => null;
-        public float GetStarLimit(int index)
-        {
             return 0;
         }
     }
