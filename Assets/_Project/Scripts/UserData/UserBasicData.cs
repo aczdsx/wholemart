@@ -79,6 +79,7 @@ namespace WholeMart
         public long AppFirstDay => data._appFirstDay;
         public int FirstTryWins => data._firstTryWins;
         public int MaxWinStreak => data._maxWinStreak;
+        public int WinStreak => data._winStreak;
         public int CompetitionWinCount => data._competitionWinCount;
         public int LevelBoxCount => data._levelBoxCount;
         public int LevelBoxStep => data._levelBoxStep == 0 ? 1 : data._levelBoxStep;
