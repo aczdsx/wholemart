@@ -28,6 +28,7 @@ public class SplashMainLayer : UILayer
         DontDestroyOnLoad(audioController);
         SpecDataManager.Instance.LoadFromResource();
         UserDataManager.Instance.Initialize();
+        TimerManager.Instance.Initialize(new TimerDataSourceImpl());
         
         SceneTransition.Create<SceneTransition_FadeInOut>();
         await SceneTransition.FadeInAsync();

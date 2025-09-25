@@ -14,6 +14,15 @@ namespace RabbitDog.CypherPrefs
 {
     public abstract class Preference
     {
+        protected IPreferenceGetterSetter getterSetter;
+        public Preference(IPreferenceGetterSetter getterSetter)
+        {
+            this.getterSetter = getterSetter ?? throw new ArgumentNullException(nameof(getterSetter));
+            GlobalCypherPrefs.RegisterPreference(this);
+        }
+
+        public abstract string PreferenceKey { get; }
+
         protected static byte[] Buffer = new byte[1024];
         protected static readonly byte[] ObfuscationKey = {
             0xA3, 0x7F, 0x52, 0xC8, 0x1B, 0xE4, 0x96, 0x3D,
@@ -21,6 +30,11 @@ namespace RabbitDog.CypherPrefs
             0x5F, 0x84, 0x2C, 0xE9, 0x71, 0xD0, 0x38, 0xBF,
             0x46, 0x9A, 0x13, 0xCD, 0x7E, 0x02, 0xF8, 0x59
         };
+
+        protected string encryptedKey;
+        protected virtual string EncryptedKey => encryptedKey ??= Convert.ToBase64String(EncryptData(PreferenceKey));
+
+        protected bool isDirty = false;
         
         protected static void CheckBufferSize(ref byte[] buffer, int requiredSize)
         {
@@ -44,10 +58,100 @@ namespace RabbitDog.CypherPrefs
             }
         }
 
-        public abstract string PreferenceKey { get; }
+        protected static Span<byte> EncryptData(string data)
+        {
+            CheckBufferSize(ref Buffer, data.Length + 4);
+            Span<byte> bytes;
+            if (Convert.TryFromBase64String(data, Buffer, out var bytesWritten))
+            {
+                bytes = Buffer.AsSpan(0, bytesWritten);
+            }
+            else
+            {
+                // sring to bytes
+                bytesWritten = Encoding.UTF8.GetBytes(data, Buffer);
+                bytes = Buffer.AsSpan(0, bytesWritten);
+            }
+            ObfuscateBytes(bytes);
+            return bytes;
+        }
+        
         public abstract void Save();
         public abstract void Load();
         public abstract void Delete();
+    }
+    
+    public abstract class Preference<T> : Preference where T : class, new()
+    {
+        protected Preference(IPreferenceGetterSetter getterSetter) : base(getterSetter)
+        {
+        }
+
+        protected T data = new ();
+
+        protected virtual bool Deserialize(string serializedData)
+        {
+            if (string.IsNullOrEmpty(serializedData))
+                return false;
+            
+            try
+            {
+                var bytes = EncryptData(serializedData);
+#if ENABLE_MEMORYPACK
+                MemoryPackSerializer.Deserialize(bytes, ref data);
+#else
+                data = Encoding.UTF8.GetString(bytes);
+                target = JsonConvert.DeserializeObject<PreferenceDict<TKey, TValue>>(data);
+#endif
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                data = new ();
+                return false;
+            }
+
+            return true;
+        }
+
+        protected virtual string Serialize()
+        {
+#if ENABLE_MEMORYPACK
+            var bytes = MemoryPackSerializer.Serialize(data);
+#else
+            var json = JsonConvert.SerializeObject(target);
+            CheckBufferSize(ref Buffer, json.Length + 4);
+            var bytesWritten = Encoding.UTF8.GetBytes(json, Buffer);
+            var bytes = Buffer.AsSpan(0, bytesWritten);
+#endif
+            ObfuscateBytes(bytes);
+            return Convert.ToBase64String(bytes);
+        }
+
+        public override void Save()
+        {
+            if (!isDirty)
+                return;
+
+            var serialized = Serialize();
+            getterSetter.Set(EncryptedKey, serialized);
+            isDirty = false;
+        }
+
+        public override void Load()
+        {
+            var serialized = getterSetter.Get(EncryptedKey, string.Empty);
+            if (string.IsNullOrEmpty(serialized))
+                data = new ();
+            Deserialize(serialized);
+        }
+
+        public override void Delete()
+        {
+            data = new ();
+            getterSetter.Delete(EncryptedKey);
+            isDirty = false;
+        }
     }
 
 #if ENABLE_MEMORYPACK
@@ -68,10 +172,10 @@ namespace RabbitDog.CypherPrefs
     {
         private PreferenceDict<TKey, TValue> dict = new();
 
-        private string encryptedKey;
-        private string EncryptedKey => encryptedKey ??= Convert.ToBase64String(EncryptData(PreferenceKey));
+        protected Preference(IPreferenceGetterSetter getterSetter) : base(getterSetter)
+        {
+        }
 
-        private bool isDirty = false;
         public void SetIsDirty(bool dirty)
         {
             isDirty = dirty;
@@ -83,28 +187,10 @@ namespace RabbitDog.CypherPrefs
             isDirty = true;
         }
 
-        private static Span<byte> EncryptData(string data)
-        {
-            CheckBufferSize(ref Buffer, data.Length + 4);
-            Span<byte> bytes;
-            if (Convert.TryFromBase64String(data, Buffer, out var bytesWritten))
-            {
-                bytes = Buffer.AsSpan(0, bytesWritten);   
-            }
-            else
-            {
-                // sring to bytes
-                bytesWritten = Encoding.UTF8.GetBytes(data, Buffer);
-                bytes = Buffer.AsSpan(0, bytesWritten);
-            }
-            ObfuscateBytes(bytes);
-            return bytes;
-        }
-
-        private static string Serialize(PreferenceDict<TKey, TValue> target)
+        private string Serialize()
         {
     #if ENABLE_MEMORYPACK
-            var bytes = MemoryPackSerializer.Serialize(target);
+            var bytes = MemoryPackSerializer.Serialize(dict);
     #else
             var json = JsonConvert.SerializeObject(target);
             CheckBufferSize(ref Buffer, json.Length + 4);
@@ -115,7 +201,7 @@ namespace RabbitDog.CypherPrefs
             return Convert.ToBase64String(bytes);
         }
         
-        private static bool Deserialize(string data, ref PreferenceDict<TKey, TValue> target)
+        private bool Deserialize(string data)
         {
             if (string.IsNullOrEmpty(data))
                 return false;
@@ -124,15 +210,16 @@ namespace RabbitDog.CypherPrefs
             {
                 var bytes = EncryptData(data);
 #if ENABLE_MEMORYPACK
-                MemoryPackSerializer.Deserialize(bytes, ref target);
+                MemoryPackSerializer.Deserialize(bytes, ref dict);
 #else
                 data = Encoding.UTF8.GetString(bytes);
-                target = JsonConvert.DeserializeObject<PreferenceDict<TKey, TValue>>(data);
+                dict = JsonConvert.DeserializeObject<PreferenceDict<TKey, TValue>>(data);
 #endif
             }
             catch (Exception e)
             {
                 Debug.Log(e.Message);
+                dict = new ();
                 return false;
             }
 
@@ -149,30 +236,37 @@ namespace RabbitDog.CypherPrefs
         {
             return dict.datas.GetValueOrDefault(key, default);
         }
-
+        
+        public void RemoveData(TKey key)
+        {
+            if (dict.datas.Remove(key))
+            {
+                isDirty = true;
+            }
+        }
+        
         public override void Save()
         {
             if (!isDirty)
                 return;
 
-            var serialized = Serialize(dict);
-            PlayerPrefs.SetString(EncryptedKey, serialized);
+            var serialized = Serialize();
+            getterSetter.Set(EncryptedKey, serialized);
             isDirty = false;
         }
 
         public override void Load()
         {
-            var serialized = PlayerPrefs.GetString(EncryptedKey, string.Empty);
-            if (string.IsNullOrEmpty(serialized) || !Deserialize(serialized, ref dict))
-            {
-                Clear();
-            }
+            var serialized = getterSetter.Get(EncryptedKey, string.Empty);
+            if (string.IsNullOrEmpty(serialized))
+                dict = new ();
+            Deserialize(serialized);
         }
 
         public override void Delete()
         {
-            Clear();
-            PlayerPrefs.DeleteKey(EncryptedKey);
+            dict = new ();
+            getterSetter.Delete(EncryptedKey);
             isDirty = false;
         }
     }

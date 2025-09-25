@@ -16,7 +16,8 @@ public class SimpleTilemapColorSwapper : SimpleSwapper
         if (tilemap == null)
             tilemap = GetComponent<Tilemap>();
 
-        tilemap.color = colors[currentType];
+        if (colors.TryGetValue(currentType, out var color))
+            tilemap.color = color;
     }
 
     public override void Swap(SimpleSwapType swapType)

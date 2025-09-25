@@ -23,14 +23,23 @@ namespace WholeMart
 
     public abstract class UserDataContainerBase : Preference
     {
+        protected UserDataContainerBase(IPreferenceGetterSetter getterSetter) : base(getterSetter)
+        {
+        }
+
         public abstract void InitData();
     }
     
     public abstract class UserDataContainerBase<T> : UserDataContainerBase where T : class, new()
     {
-        protected T data;
+        protected UserDataContainerBase() : base(PreferenceGetterSetter.Default)
+        {
+        }
 
-        private string encryptedKey;
+        protected T data = null;
+
+        private string encryptedKey = null;
+
         private string EncryptedKey => encryptedKey ??= Convert.ToBase64String(EncryptData(PreferenceKey));
 
         protected bool isDirty = false;
@@ -44,25 +53,6 @@ namespace WholeMart
         {
             data = null;
             isDirty = true;
-        }
-
-        private static Span<byte> EncryptData(string data)
-        {
-            CheckBufferSize(ref Buffer, data.Length + 4);
-            Span<byte> bytes;
-            if (Convert.TryFromBase64String(data, Buffer, out var bytesWritten))
-            {
-                bytes = Buffer.AsSpan(0, bytesWritten);
-            }
-            else
-            {
-                // sring to bytes
-                bytesWritten = Encoding.UTF8.GetBytes(data, Buffer);
-                bytes = Buffer.AsSpan(0, bytesWritten);
-            }
-
-            ObfuscateBytes(bytes);
-            return bytes;
         }
 
         private static string Serialize(T target)

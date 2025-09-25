@@ -1,9 +1,5 @@
-using CookApps.BM.Utility;
-using RabbitDog.Utility;
 using TMPro;
-using UnityEditor.Localization;
 using UnityEngine;
-using UnityEngine.Localization.Settings;
 
 [RequireComponent(typeof(TMP_Text))]
 public class SimpleTextLocalKeySwapper : SimpleSwapper
@@ -16,7 +12,9 @@ public class SimpleTextLocalKeySwapper : SimpleSwapper
     {
         if (text == null)
             text = GetComponent<TMP_Text>();
-        text.text = LocalizationManager.Instance.GetString(keys[currentType]);
+        
+        if (keys.TryGetValue(currentType, out var key))
+            text.text = LocalizationManager.Instance.GetString(key);
     }
 
     public override void Swap(SimpleSwapType swapType)

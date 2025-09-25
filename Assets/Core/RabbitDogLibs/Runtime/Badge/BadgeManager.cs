@@ -8,8 +8,11 @@ namespace RabbitDog.BadgeSystem
 {
     internal class BadgePathPref : Preference<int, List<string>>
     {
+        public BadgePathPref() : base(PreferenceGetterSetter.Default)
+        {
+        }
+
         public override string PreferenceKey => "RD_BadgeSystem_State";
-        
         public void AddBadgePath(BadgeType type, string path)
         {
             var list = GetData((int)type) ?? new List<string>();

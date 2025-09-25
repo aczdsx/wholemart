@@ -1,5 +1,6 @@
 ﻿using System;
 using MemoryPack;
+using RabbitDog.CypherPrefs;
 
 namespace WholeMart
 {

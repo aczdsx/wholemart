@@ -16,7 +16,9 @@ public class SimpleParticleColorSwapper : SimpleSwapper
             particleSystem = GetComponent<ParticleSystem>();
 
         var main = particleSystem.main;
-        main.startColor = colors[currentType];
+        
+        if (colors.TryGetValue(currentType, out var color))
+            main.startColor = color;
     }
 
     public override void Swap(SimpleSwapType swapType)

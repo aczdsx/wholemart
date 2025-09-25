@@ -13,7 +13,9 @@ public class SimpleImageColorSwapper : SimpleSwapper
         if (image == null)
             image = GetComponent<Image>();
 
-        image.color = colors[currentType];
+
+        if (colors.TryGetValue(currentType, out var color))
+            image.color = color;
     }
 
     public override void Swap(SimpleSwapType swapType)

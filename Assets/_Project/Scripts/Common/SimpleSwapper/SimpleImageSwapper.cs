@@ -15,7 +15,8 @@ public class SimpleImageSwapper : SimpleSwapper
         if (image == null)
             image = GetComponent<Image>();
 
-        image.sprite = sprites[currentType];
+        if (sprites.TryGetValue(currentType, out var sprite))
+            image.sprite = sprite;
     }
 
     public override void Swap(SimpleSwapType swapType)

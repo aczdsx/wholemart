@@ -14,7 +14,8 @@ public class SimpleTextMaterialSwapper : SimpleSwapper
         if (text == null)
             text = GetComponent<TMP_Text>();
 
-        text.fontMaterial = materials[currentType];
+        if (materials.TryGetValue(currentType, out var material))
+            text.fontMaterial = material;
     }
 
     public override void Swap(SimpleSwapType swapType)

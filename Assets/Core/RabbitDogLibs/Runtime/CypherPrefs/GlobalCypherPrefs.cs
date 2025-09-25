@@ -8,7 +8,7 @@ namespace RabbitDog.CypherPrefs
     {
         private static Dictionary<string, Preference> preferences = new();
         
-        public static void RegisterPreference(Preference preference)
+        internal static void RegisterPreference(Preference preference)
         {
             if (preference == null)
                 throw new System.ArgumentNullException(nameof(preference));

@@ -14,7 +14,8 @@ public class SimpleTextColorSwapper : SimpleSwapper
         if (text == null)
             text = GetComponent<TMP_Text>();
 
-        text.color = colors[currentType];
+        if (colors.TryGetValue(currentType, out var color))
+            text.color = color;
     }
 
     public override void Swap(SimpleSwapType swapType)

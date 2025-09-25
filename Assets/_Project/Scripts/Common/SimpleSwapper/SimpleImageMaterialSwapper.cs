@@ -14,8 +14,8 @@ public class SimpleImageMaterialSwapper : SimpleSwapper
         if (image == null)
             image = GetComponent<Image>();
 
-        materials.TryGetValue(currentType, out var material);
-        image.material = material;
+        if (materials.TryGetValue(currentType, out var material))
+            image.material = material;
     }
 
     public override void Swap(SimpleSwapType swapType)

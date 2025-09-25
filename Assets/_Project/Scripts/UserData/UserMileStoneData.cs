@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using MemoryPack;
+using RabbitDog.CypherPrefs;
 
 namespace WholeMart
 {
@@ -36,7 +37,7 @@ namespace WholeMart
         public bool _isShowIntro;
     }
 
-    public sealed partial class UserMileStoneDataContainer : UserDataContainerBase<UserMileStoneData>
+    public sealed class UserMileStoneDataContainer : UserDataContainerBase<UserMileStoneData>
     {
         public override string PreferenceKey => "UserMileStoneData";
 

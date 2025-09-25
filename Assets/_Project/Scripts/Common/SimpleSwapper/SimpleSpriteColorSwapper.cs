@@ -15,7 +15,8 @@ public class SimpleSpriteColorSwapper : SimpleSwapper
         if (image == null)
             image = GetComponent<SpriteRenderer>();
 
-        image.color = colors[currentType];
+        if (colors.TryGetValue(currentType, out var color))
+            image.color = color;
     }
 
     public override void Swap(SimpleSwapType swapType)

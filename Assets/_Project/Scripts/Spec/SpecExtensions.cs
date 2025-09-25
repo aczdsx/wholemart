@@ -4,8 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using CookApps.BM.Utility;
-using WholeMart;
 using WholeMart.InGame;
 
 public enum FailType
