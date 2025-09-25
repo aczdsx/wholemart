@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace RabbitDog.UIManagements
@@ -158,7 +159,7 @@ namespace RabbitDog.UIManagements
 
         private void Update()
         {
-            if (Input.GetKeyUp(KeyCode.Escape))
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 OnEventBackKey();
             }
