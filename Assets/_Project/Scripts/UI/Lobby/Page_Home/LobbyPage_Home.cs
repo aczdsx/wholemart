@@ -9,10 +9,8 @@ namespace WholeMart.UI
 {
     public class LobbyPage_Home : LobbyPageBase
     {
-        [SerializeField] private GameObject goBtnRoot;
-        [SerializeField] private List<GameObject> goMileStoneBoosts;
+        [SerializeField] private SimpleSwapper[] goMileStoneBoosts;
         [SerializeField] private TMP_Text txtBileStoneBoostTime;
-        [SerializeField] private GameObject goPlayPointer;
         [SerializeField] private LobbyPreview preview;
 
         private Cart cart;
@@ -27,11 +25,8 @@ namespace WholeMart.UI
         
         public void UpdateView(LobbyEnterInfo enterInfo, int stage)
         {
-            cart.SetLevel(stage);
-            for (int iter = 0; iter < goMileStoneBoosts.Count; iter++)
-            {
-                // goMileStoneBoosts[iter].SetActiveGo(TimeContentManager.Inst.HasTimeBoost(eTimeBoostType.MULT_MILESTONE));
-            }
+            cart.SetLevel(enterInfo?.enterState == LobbyEnterInfo.EnterState.Win ? stage - 1 : stage);
+            goMileStoneBoosts.Swap(TimerManager.Instance.IsRunning(TimerType.MultiplierMilestone) ? SimpleSwapType.Custom_1 : SimpleSwapType.Custom_0);
         }
 
         public void OnClickPlay()

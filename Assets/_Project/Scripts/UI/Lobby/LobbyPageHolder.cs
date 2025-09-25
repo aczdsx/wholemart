@@ -5,7 +5,6 @@ using WholeMart.UI;
 
 public sealed class LobbyPageHolder : CachedMonoBehaviour
 {
-    [SerializeField] private Canvas canvas;
     [SerializeField] private LobbyPageBase panel;
 
     private AsyncOperationHandle handle;

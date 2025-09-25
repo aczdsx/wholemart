@@ -84,17 +84,16 @@ namespace WholeMart.UI
         
         private async Awaitable EnterAsync(object param)
         {
-            await Awaitable.NextFrameAsync();
-            pointerId = -1;
-            InitializePages();
-            GoTo(pages.Length / 2, false);
-
             if (lobbyEnv != null && lobbyEnv.RuntimeKeyIsValid())
             {
                 var handle = lobbyEnv.InstantiateAsync();
                 await handle.WaitUntilDone();
                 LobbyEnvironmentRoot = handle.Result.GetComponent<LobbyEnvironmentRoot>();
             }
+
+            pointerId = -1;
+            InitializePages();
+            GoTo(pages.Length / 2, false);
 
             await SceneTransition.FadeOutAsync();
             
