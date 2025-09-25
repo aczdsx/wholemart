@@ -10701,9 +10701,9 @@ RectTransform:
   - {fileID: 661170556990751016}
   m_Father: {fileID: 8322431286978100476}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 850, y: -200}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1700, y: 480}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &5654670056745571276
@@ -49259,9 +49259,9 @@ RectTransform:
   - {fileID: 5565113074288065106}
   m_Father: {fileID: 8322431286978100476}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 850, y: -100}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1700, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7827475094093295113
@@ -67612,6 +67612,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6440159330013096672, guid: 423b360783f6a1f48b52196df5474289, type: 3}
+      propertyPath: m_TargetGraphic
+      value: 
+      objectReference: {fileID: 737553932411875092}
     - target: {fileID: 7064953383707409571, guid: 423b360783f6a1f48b52196df5474289, type: 3}
       propertyPath: m_SizeDelta.y
       value: 70
@@ -67636,6 +67640,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 6474080052842473869}
   m_SourcePrefab: {fileID: 100100000, guid: 423b360783f6a1f48b52196df5474289, type: 3}
+--- !u!114 &737553932411875092 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3844735908313808044, guid: 423b360783f6a1f48b52196df5474289, type: 3}
+  m_PrefabInstance: {fileID: 4568743032297460664}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d839d9103d4d4a8b8830da61d4a8661, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &1394793897533985295 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3187460277553906103, guid: 423b360783f6a1f48b52196df5474289, type: 3}
