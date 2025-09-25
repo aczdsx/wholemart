@@ -3,6 +3,7 @@ using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.Pool;
 using WholeMart.InGame.Effect;
 using WholeMart.InGame.Prop;
 using WholeMart.InGame.State;
@@ -203,19 +204,51 @@ namespace WholeMart.InGame
             StartSceneInternal().Forget();
         }
 
-        public static bool MakeInGameEnterInfo(Dictionary<AssetType, int> boosterList, out InGameEnterInfo enterInfo)
+        public enum MakeResult
+        {
+            Success,
+            NotEnoughHeart,
+            NotEnoughPreBooster1,
+            NotEnoughPreBooster2,
+        }
+        public static MakeResult MakeInGameEnterInfo(Dictionary<AssetType, bool> boosterList, out InGameEnterInfo enterInfo)
         {
             enterInfo = null;
             var assetData = UserDataManager.Instance.GetAssetData();
-            foreach (var kv in boosterList)
+            if (boosterList != null)
             {
-                if (kv.Value <= 0)
-                    continue;
+                foreach (var kv in boosterList)
+                {
+                    if (kv.Value)
+                        continue;
 
-                if (!assetData.CanUseAsset(kv.Key, kv.Value))
-                    return false;
+                    if (!assetData.CanUseAsset(kv.Key, 1))
+                        return MakeResult.NotEnoughPreBooster1 + (int)kv.Key - (int)AssetType.PreBooster1;
+                }
             }
 
+            var isInfHeart = TimerManager.Instance.IsRunning(TimerType.InfiniteHeartTimer);
+            if (!isInfHeart)
+            {
+                if (!assetData.CanUseAsset(AssetType.Heart, 1))
+                    return MakeResult.NotEnoughHeart;
+            }
+            
+            if (boosterList != null)
+            {
+                foreach (var kv in boosterList)
+                {
+                    if (kv.Value)
+                        continue;
+                    
+                    assetData.UseAsset(kv.Key, 1);
+                }
+            }
+            if (!isInfHeart)
+            {
+                assetData.UseAsset(AssetType.Heart, 1);
+            }
+            
             InGameChallengeInfo challengeInfo = default;
             var mileStoneData = UserDataManager.Instance.GetMileStoneData();
             if (mileStoneData.Season != 0 && !mileStoneData.IsServerEnd)
@@ -225,28 +258,10 @@ namespace WholeMart.InGame
                 {
                     ChallengeId = mileStoneData.Season,
                     PropType = spec.prop_type,
-                    PropCount = UnityEngine.Random.Range(2, 5),
+                    PropCount = Random.Range(2, 5),
                 };
             }
-            var isInfHeart = TimerManager.Instance.IsRunning(TimerType.InfiniteHeartTimer);
-            if (!isInfHeart)
-            {
-                if (!assetData.CanUseAsset(AssetType.Heart, 1))
-                    return false;
-            }
-            
-            foreach (var kv in boosterList)
-            {
-                if (kv.Value <= 0)
-                    continue;
-                
-                assetData.UseAsset(kv.Key, kv.Value);
-            }
-            if (!isInfHeart)
-            {
-                assetData.UseAsset(AssetType.Heart, 1);
-            }
-            
+
             var stageData = UserDataManager.Instance.GetStageData();
             stageData.StartPlaying(!isInfHeart);
             
@@ -277,7 +292,7 @@ namespace WholeMart.InGame
                 CurrentChallengeInfo = challengeInfo,
                 IsInfHeart = isInfHeart,
             };
-            return true;
+            return MakeResult.Success;
         }
 
     }

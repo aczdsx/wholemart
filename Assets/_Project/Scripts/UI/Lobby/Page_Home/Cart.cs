@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Cysharp.Text;
 using PrimeTween;
+using SRF;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Playables;
@@ -148,22 +150,22 @@ namespace WholeMart.UI
 
         public void SetLevel(int level)
         {
-            // var currentStageInfo = SpecDataManager.Inst.StageInfo.Get(level);
-            // difficultyMeshRenderer.material = difficultyMaterials[currentStageInfo.Difficulty];
-            // var handleMaterials = handleDifficultyMeshRenderer.materials;
-            // handleMaterials[0] = difficultyMaterials[currentStageInfo.Difficulty];
-            // handleDifficultyMeshRenderer.materials = handleMaterials;
-            // levelText.SetText(currentStageInfo.DisplayStageId);
-            //
-            // if (currentStageInfo.difficulty < Difficulty.Hard)
-            // {
-            //     difficultyText.gameObject.SetActive(false);
-            // }
-            // else
-            // {
-            //     difficultyText.gameObject.SetActive(true);
-            //     difficultyText.SetText(currentStageInfo.Difficulty.ToLocalizedString() ?? "Normal");
-            // }
+            var currentStageInfo = SpecDataManager.Instance.SpecStageInfo.Get(level);
+            difficultyMeshRenderer.material = difficultyMaterials[currentStageInfo.Difficulty];
+            var handleMaterials = handleDifficultyMeshRenderer.materials;
+            handleMaterials[0] = difficultyMaterials[currentStageInfo.Difficulty];
+            handleDifficultyMeshRenderer.materials = handleMaterials;
+            levelText.SetText(currentStageInfo.DisplayStageId);
+            
+            if (currentStageInfo.difficulty < Difficulty.Hard)
+            {
+                difficultyText.gameObject.SetActive(false);
+            }
+            else
+            {
+                difficultyText.gameObject.SetActive(true);
+                difficultyText.SetText(currentStageInfo.Difficulty.ToLocalizedString() ?? "Normal");
+            }
         }
 
         public async Awaitable RunClearAnimationAsync()
@@ -234,37 +236,37 @@ namespace WholeMart.UI
         private List<InGameNormalProp> CreateProps(int level)
         {
             var allProps = new List<InGameNormalProp>();
-            // var stageInfo = SpecDataManager.Inst.StageInfo.Get(level);
-            // var missionIndexList = stageInfo.MissionIndexList;
-            // for (var i = 0; i < stageInfo.StagePropList.Count; i++)
-            // {
-            //     var isMissionProp = false;
-            //     for (var j = 0; j < missionIndexList.Length; j++)
-            //     {
-            //         if (i == missionIndexList[j])
-            //         {
-            //             isMissionProp = true;
-            //             break;
-            //         }
-            //     }
-            //
-            //     if (!isMissionProp)
-            //         continue;
-            //
-            //     var stageProp = stageInfo.StagePropList[i];
-            //     GameObject go = Facade.PropDB.GetProp(stageProp.propType);
-            //     for (var j = 0; j < stageProp.propCount; j++)
-            //     {
-            //         GameObject gameObj = Instantiate(go, transform);
-            //         gameObj.name = ZString.Format("Prop_{0}_{1}", stageProp.propType, j);
-            //         var prop = gameObj.GetComponent<InGameNormalProp>();
-            //         prop.gameObject.SetActive(false); // Initially deactivate props
-            //         // prop.SetPropData(stageProp.propType);
-            //         prop.DisablePhysics();
-            //         prop.gameObject.SetLayerRecursive(LayerMask.NameToLayer("Cart"));
-            //         allProps.Add(prop);
-            //     }
-            // }
+            var stageInfo = SpecDataManager.Instance.SpecStageInfo.Get(level);
+            var missionIndexList = stageInfo.MissionIndexList;
+            for (var i = 0; i < stageInfo.StagePropList.Count; i++)
+            {
+                var isMissionProp = false;
+                for (var j = 0; j < missionIndexList.Length; j++)
+                {
+                    if (i == missionIndexList[j])
+                    {
+                        isMissionProp = true;
+                        break;
+                    }
+                }
+            
+                if (!isMissionProp)
+                    continue;
+            
+                var stageProp = stageInfo.StagePropList[i];
+                GameObject go = PropLoader.Instance.GetPropPrefab(stageProp.propType);
+                for (var j = 0; j < stageProp.propCount; j++)
+                {
+                    GameObject gameObj = Instantiate(go, transform);
+                    gameObj.name = ZString.Format("Prop_{0}_{1}", stageProp.propType, j);
+                    var prop = gameObj.GetComponent<InGameNormalProp>();
+                    prop.gameObject.SetActive(false); // Initially deactivate props
+                    // prop.SetPropData(stageProp.propType);
+                    prop.DisablePhysics();
+                    prop.gameObject.SetLayerRecursive(LayerMask.NameToLayer("Cart"));
+                    allProps.Add(prop);
+                }
+            }
 
             return allProps;
         }

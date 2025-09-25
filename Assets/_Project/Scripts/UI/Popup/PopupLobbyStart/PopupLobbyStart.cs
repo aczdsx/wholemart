@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using Cysharp.Text;
 using RabbitDog.UIManagements;
+using RabbitDog.Utility;
 using TMPro;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using WholeMart.Common;
+using WholeMart.InGame;
 
 namespace WholeMart.UI
 {
@@ -35,8 +37,6 @@ namespace WholeMart.UI
         [SerializeField] private PreBoosterNode[] preBoosterNodes;
         [SerializeField] private List<GameObject> goMultMileStones;
         [SerializeField] private TMP_Text txtMileStoneBoostTime;
-
-        public static List<AssetType> BoostList = new List<AssetType>();
 
         public Transform TrButtonRoot => trButtonRoot;
         public Transform TrButtonHard => titleInfoDict[Difficulty.Hard].panel.transform;
@@ -94,7 +94,7 @@ namespace WholeMart.UI
 
             for (int iter = 0; iter < goMultMileStones.Count; iter++)
             {
-                // goMultMileStones[iter].SetActive(TimeContentManager.Inst.HasTimeBoost(eTimeBoostType.MULT_MILESTONE));
+                goMultMileStones[iter].SetActive(TimerManager.Instance.IsRunning(TimerType.MultiplierMilestone));
             }
 
             // UpdateTimer();
@@ -108,88 +108,70 @@ namespace WholeMart.UI
             // adRemainText.SetTextFormat("{0}/{1}", adRemainCount, (int) SpecCall.Option(eOption.AD_BOOSTER_DAILY_COUNT));
         }
         
-//         public static bool StartGame(Action successAction = null, Action failAction = null)
-//         {
-//             if (ItemSystem.GetAmount(eItem.HEART) <= 0 && !TimeContentManager.Inst.HasTimeBoost(eTimeBoostType.INF_HEART))
-//             {
-//                 PopupManager.Show(ePopupType.LOBBY_HEART_BUY);
-//                 return false;
-//             }
-//
-//             Facade.CurrentBoostList.Clear();
-//             Facade.CurrentBoostList.AddRange(BoostList);
-//             BoostList.Clear();
-//
-//             if (InGameManager.CheckStartConsumedItems())
-//             {
-// #if WHOLE_MART
-//             WholeMart.InGame.InGameManager.Inst.StartScene().ContinueWith(complete =>
-//             {
-//                 if (!complete)
-//                 {
-//                     failAction?.Invoke();
-//                 }
-//                 else
-//                 {
-//                     successAction?.Invoke();
-//                 }
-//             });
-// #else
-//                 InGameManager.Inst.StartBattle();
-// #endif
-//                 return true;
-//             }
-//
-//             return false;
-//         }
-//
-//         public void OnClickStart()
-//         {
-//             if (!StartGame(Hide, () => graphicRaycaster.enabled = true))
-//                 graphicRaycaster.enabled = true;
-//         }
-//
-//         public void OnClickAdStart()
-//         {
-//             if (ItemSystem.GetAmount(eItem.HEART) <= 0 && !TimeContentManager.Inst.HasTimeBoost(eTimeBoostType.INF_HEART))
-//             {
-//                 PopupManager.Show(ePopupType.LOBBY_HEART_BUY);
-//                 return;
-//             }
-//
-//             var isFree = !PDManager.Data.Tutorial.HasId(eTutorialType.BOOSTER_AD_ROCKET);
-//             if (isFree)
-//             {
-//                 Facade.IsAdBoost = true;
-//                 OnClickStart();
-//                 return;
-//             }
-//
-//             AdNetworkManager.Inst.ShowRewardAd("LobbyStart_AdStart", (success) =>
-//             {
-//                 if (success)
-//                 {
-//                     PeriodicHelper.AddCount(ePeriodicId.AdRocket);
-//                     PDManager.SaveImmediately();
-//                     LogManager.AD_REWARD("RewardedAd", "LobbyStart_AdStart", "Ad_RocketBooster", "1");
-//                     Facade.IsAdBoost = true;
-//                     OnClickStart();
-//                 }
-//             });
-//         }
-//
-//         public void OnClickGuide()
-//         {
-//             
-//             PopupManager.Show(ePopupType.LOBBY_START_INTRO).ContinueWith(p =>
-//             {
-//                 if (TutorialManager.Inst.IsPlaying && TutorialManager.Inst.CurPlayingTutorial.tutorialType == eTutorialType.WINNING_STREAK)
-//                 {
-//                     TutorialManager.Inst.PlayNextStep();
-//                 }
-//
-//                 p.CastObj<PopupLobbyStartIntro>().SetStartCallback(OnClickStart);
-//             });
-//         }
+        public void OnClickStart()
+        {
+            var boosterDict = new Dictionary<AssetType, bool>();
+            foreach (var node in preBoosterNodes)
+            {
+                if (node.isSelected)
+                {
+                    boosterDict.Add(node.AssetType, node.IsInfinite);
+                }
+            }
+            var result = InGameStarter.MakeInGameEnterInfo(boosterDict, out var enterInfo);
+            if (result is InGameStarter.MakeResult.NotEnoughPreBooster1 or InGameStarter.MakeResult.NotEnoughPreBooster2)
+                return;
+
+            if (result == InGameStarter.MakeResult.NotEnoughHeart)
+            {
+                // SceneUILayerManager.Instance.PushUILayerAsync<>()
+                return;
+            }
+
+            InGameStarter.StartScene(enterInfo);
+        }
+
+        public void OnClickAdStart()
+        {
+            // if (ItemSystem.GetAmount(eItem.HEART) <= 0 && !TimeContentManager.Inst.HasTimeBoost(eTimeBoostType.INF_HEART))
+            // {
+            //     PopupManager.Show(ePopupType.LOBBY_HEART_BUY);
+            //     return;
+            // }
+            //
+            // var isFree = !PDManager.Data.Tutorial.HasId(eTutorialType.BOOSTER_AD_ROCKET);
+            // if (isFree)
+            // {
+            //     Facade.IsAdBoost = true;
+            //     OnClickStart();
+            //     return;
+            // }
+            //
+            // AdNetworkManager.Inst.ShowRewardAd("LobbyStart_AdStart", (success) =>
+            // {
+            //     if (success)
+            //     {
+            //         PeriodicHelper.AddCount(ePeriodicId.AdRocket);
+            //         PDManager.SaveImmediately();
+            //         LogManager.AD_REWARD("RewardedAd", "LobbyStart_AdStart", "Ad_RocketBooster", "1");
+            //         Facade.IsAdBoost = true;
+            //         OnClickStart();
+            //     }
+            // });
+        }
+
+        public void OnClickGuide()
+        {
+            SceneUILayerManager.Instance.PushUILayerAsync<PopupWinningStreakInfo>().Forget();
+            // PopupManager.Show(ePopupType.LOBBY_START_INTRO).ContinueWith(p =>
+            // {
+            //     if (TutorialManager.Inst.IsPlaying && TutorialManager.Inst.CurPlayingTutorial.tutorialType == eTutorialType.WINNING_STREAK)
+            //     {
+            //         TutorialManager.Inst.PlayNextStep();
+            //     }
+            //
+            //     p.CastObj<PopupWinningStreakInfo>().SetStartCallback(OnClickStart);
+            // });
+        }
     }
 }

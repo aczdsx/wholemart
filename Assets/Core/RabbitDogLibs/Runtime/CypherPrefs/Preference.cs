@@ -111,6 +111,8 @@ namespace RabbitDog.CypherPrefs
                 return false;
             }
 
+            if (data == null)
+                data = new ();
             return true;
         }
 

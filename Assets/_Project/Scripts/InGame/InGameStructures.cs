@@ -49,15 +49,15 @@ namespace WholeMart.InGame
     public class InGameEnterInfo
     {
         public IStageInfo StageInfo;
-        public Dictionary<AssetType, int> Boosters;
+        public Dictionary<AssetType, bool> Boosters;
         public bool IsAdBoost;
         public int CurrentStreakCount;
         public InGameChallengeInfo CurrentChallengeInfo;
         public bool IsInfHeart;
         public int FailCount;
 
-        public bool IsUseReadyRocket => Boosters.ContainsKey(AssetType.PreBooster1);
-        public bool IsUseReadySandglass => Boosters.ContainsKey(AssetType.PreBooster2);
+        public bool IsUseReadyRocket => Boosters?.ContainsKey(AssetType.PreBooster1) ?? false;
+        public bool IsUseReadySandglass => Boosters?.ContainsKey(AssetType.PreBooster2) ?? false;
     }
 
     public class ComboStatus

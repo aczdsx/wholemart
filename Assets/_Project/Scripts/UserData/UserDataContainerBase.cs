@@ -72,6 +72,8 @@ namespace WholeMart
                 return false;
             }
 
+            if (data == null)
+                data = new ();
             return true;
         }
 

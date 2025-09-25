@@ -84,19 +84,16 @@ namespace WholeMart.InGame
 
         public void Update()
         {
-            if (flowState == null)
-                return;
-
-            flowState.StateRunning(Time.deltaTime);
-
             if (nextStates.Count > 0)
             {
                 var nextState = nextStates.Dequeue();
-                flowState.StateEnd(false);
+                flowState?.StateEnd(false);
                 flowState = nextState;
                 flowState.StateInit(context);
                 flowState.StateStart();
             }
+            
+            flowState?.StateRunning(Time.deltaTime);
         }
 
         #region IStateMachine

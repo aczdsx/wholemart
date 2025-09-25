@@ -1,9 +1,8 @@
-using System.Collections;
-using System.Collections.Generic;
-using Cysharp.Threading.Tasks;
 using RabbitDog.UIManagements;
+using RabbitDog.Utility;
 using TMPro;
 using UnityEngine;
+using WholeMart.InGame;
 
 namespace WholeMart.UI
 {
@@ -31,26 +30,34 @@ namespace WholeMart.UI
 
         public void OnClickPlay()
         {
-            // bool canPlay = ItemSystem.GetAmount(eItem.HEART) > 0 || TimeContentManager.Inst.HasTimeBoost(eTimeBoostType.INF_HEART);
-            //
-            // if (!canPlay)
-            // {
-            //     PopupManager.Show(ePopupType.LOBBY_HEART_BUY);
-            //     return;
-            // }
-
             var nextStage = UserDataManager.Instance.GetStageData().NextStage;
             var minStage = Mathf.Min(SpecOptionDict.LockBoostSizeUp, SpecOptionDict.LockBoostTimeUp);
             if (nextStage < minStage)
             {
-                // PopupLobbyStart.StartGame();
+                var result = InGameStarter.MakeInGameEnterInfo(null, out var enterInfo);
+                if (result == InGameStarter.MakeResult.NotEnoughHeart)
+                {
+                    SceneUILayerManager.Instance.PushUILayerAsync<PopupLobbyHeartBuy>().Forget();
+                    return;
+                }
+
+                InGameStarter.StartScene(enterInfo);
             }
             else
             {
-                SceneUILayerManager.Instance.PushUILayerAsync<PopupLobbyStart>();
+                SceneUILayerManager.Instance.PushUILayerAsync<PopupLobbyStart>().Forget();
             }
         }
 
+         public void OnClickSetting()
+         {
+             SceneUILayerManager.Instance.PushUILayerAsync<PopupSetting>();
+         }
+         
+         public void OnCartTouched()
+         {
+             cart.OnCartTouched();
+         }
     }
 }
 // public class UILobbyHome : MonoBehaviour
@@ -61,10 +68,6 @@ namespace WholeMart.UI
 //     {
 //     }
 //
-//     public void GoToSetting()
-//     {
-//         PopupManager.Show(ePopupType.SETTING);
-//     }
 //
 //     public IEnumerator StartNextStageCoroutine()
 //     {

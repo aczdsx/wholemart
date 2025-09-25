@@ -3,7 +3,6 @@ using Cysharp.Text;
 using UnityEngine;
 using R3;
 using RabbitDog.UIManagements;
-using RabbitDog.Utility;
 using TMPro;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -12,7 +11,7 @@ using WholeMart.InGame.Tutorial;
 
 namespace WholeMart.InGame.UI
 {
-    [RegisterUILayer(UILayerType.Cover, "Prefabs/UI/,InGame/InGameMain.prefab")]
+    [RegisterUILayer(UILayerType.Cover, "Prefabs/UI/InGame/InGameMain.prefab")]
     [RegisterScene("InGame", "Scenes/InGame.unity", typeof(InGameMain))]
     public class InGameMain : UILayer
     {
