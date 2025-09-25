@@ -36,6 +36,7 @@ namespace WholeMart.InGame.Tutorial
             public GameObject canvasRoot;
             public Image dimmedImage;
             public TutorialDialog Dialog;
+            public Button continueButton;
         }
 
         [Serializable] public class ObjectiveTutorialTargetsBundle
@@ -99,6 +100,7 @@ namespace WholeMart.InGame.Tutorial
             uiTextDialog = uiTextDialogBundle;
             objectiveTutorialTargets = objectiveTutorialTargetsBundle;
             timerTutorialTargets = timerTutorialTargetsBundle;
+            uiTextDialog.continueButton.onClick.AddListener(OnClickContinue);
         }
 
         private void Awake()

@@ -106,6 +106,7 @@ namespace WholeMart.InGame.UI
             timerNode.Reset();
             TicketNode.SetCount(0);
             gameObject.SetActive(false);
+            uiTextDialogBundle.continueButton.onClick.RemoveAllListeners();
         }
 
         private void UpdateMission((InGameMission mission, int delta) data)

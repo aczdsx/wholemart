@@ -100,7 +100,7 @@ namespace WholeMart.InGame.Touch
             layerMask |= 1 << LayerMask.NameToLayer("InGameBoosterNode");
             layerMask |= 1 << LayerMask.NameToLayer("Ground");
             layerMask |= 1 << LayerMask.NameToLayer("TutorialObject");
-            rayCamera = null;
+            rayCamera = InGameManager.MainCamera;
         }
 
         public static void AddTouchable(ITouchListener target)
