@@ -137,14 +137,14 @@ namespace WholeMart
         {
             return propType switch
             {
-                PropType.Booster_Rocket => "Item/Booster_rocket.prefab",
-                PropType.Booster_Rocket_AD => "Item/Booster_rocket_AD.prefab",
-                PropType.Booster_Time => "Item/Booster_time_new.prefab",
-                PropType.Ticket_3 => "Item/Collection_blue.prefab",
-                PropType.Ticket_2 => "Item/Collection_green.prefab",
-                PropType.Ticket_4 => "Item/Collection_purple.prefab",
-                PropType.Ticket_1 => "Item/Collection_red.prefab",
-                _ => ZString.Format("Props/{0}.prefab", propType),
+                PropType.Booster_Rocket => "Prefabs/Prop_Special/Booster_rocket.prefab",
+                PropType.Booster_Rocket_AD => "Prefabs/Prop_Special/Booster_rocket_AD.prefab",
+                PropType.Booster_Time => "Prefabs/Prop_Special/Booster_time_new.prefab",
+                PropType.Ticket_3 => "Prefabs/Prop_Special/Collection_blue.prefab",
+                PropType.Ticket_2 => "Prefabs/Prop_Special/Collection_green.prefab",
+                PropType.Ticket_4 => "Prefabs/Prop_Special/Collection_purple.prefab",
+                PropType.Ticket_1 => "Prefabs/Prop_Special/Collection_red.prefab",
+                _ => ZString.Format("Prefabs/Prop_Normal/{0}.prefab", propType),
             };
         }
 
