@@ -572,10 +572,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 08d5a640300a94349b97f6e7b3bf0d74, type: 2}
     - target: {fileID: 8971273185066664730, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 304865212756466741}
-    - target: {fileID: 8971273185066664730, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: OnClick
       objectReference: {fileID: 0}
@@ -600,17 +596,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 991232329423639683, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
   m_PrefabInstance: {fileID: 1128374050744702090}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &304865212756466741 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 834242847720933567, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
-  m_PrefabInstance: {fileID: 1128374050744702090}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78f6872dfc2748a58bd30157d153646e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &5397867561716204311 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4990509324865034141, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
@@ -660,7 +645,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 304865212756466741}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: UIConditionalButton, Assembly-CSharp
         m_MethodName: OnClick
         m_Mode: 1
@@ -1202,6 +1187,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5471501244404705001, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: 'materials.m_values.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 798bad4e21a47d4498bf6ec21ff16ca3, type: 2}
+    - target: {fileID: 5783213705922864887, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: 'sprites.m_values.Array.data[0]'
+      value: 
+      objectReference: {fileID: 21300000, guid: ea84335b58f482f4f8b9aa8581d78616, type: 3}
     - target: {fileID: 5950951891483532503, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -1279,7 +1272,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 9103101253285412429}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: UIConditionalButton, Assembly-CSharp
         m_MethodName: OnClick
         m_Mode: 1
@@ -1416,17 +1409,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 991232329423639683, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
   m_PrefabInstance: {fileID: 8486863276392347378}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &9103101253285412429 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 834242847720933567, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
-  m_PrefabInstance: {fileID: 8486863276392347378}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78f6872dfc2748a58bd30157d153646e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &8877930904962427895
 PrefabInstance:
   m_ObjectHideFlags: 0
