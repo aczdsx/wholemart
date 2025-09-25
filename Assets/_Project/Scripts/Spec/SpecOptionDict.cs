@@ -69,6 +69,15 @@ namespace WholeMart
         private static int? startCoin;
         public static int StartCoin => startCoin ??= GetOptionFromSpec_Int("START_COIN", 500);
 
+        private static int? lockBoostSizeUp;
+        public static int LockBoostSizeUp => lockBoostSizeUp ??= GetOptionFromSpec_Int("LOCK_BOOST_SIZEUP", 5);
+
+        private static int? lockBoostTimeUp;
+        public static int LockBoostTimeUp => lockBoostTimeUp ??= GetOptionFromSpec_Int("LOCK_BOOST_TIMEUP", 5);
+
+        private static int? lockStageWinningStreak;
+        public static int LockStageWinningStreak => lockStageWinningStreak ??= GetOptionFromSpec_Int("LOCK_STAGE_WINNING_STREAK", 3);
+
         #region GetMethods
         
         private static string GetOptionFromSpec_String(string optionName, string defaultData)

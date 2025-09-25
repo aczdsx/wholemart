@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using CookApps.BM.Utility;
 using WholeMart;
 using WholeMart.InGame;
 
@@ -167,6 +168,27 @@ namespace WholeMart
         public static string GetSpriteName(this PropType propType)
         {
             return $"1_{propType.ToString()}";
+        }
+        
+        public static string GetLocalizedName(this AssetType assetType)
+        {
+            return LocalizationManager.Instance.GetString(ZString.Format("AssetName_{0}", assetType));
+        }
+        
+        public static string GetSpriteName(this AssetType assetType)
+        {
+            var all = SpecDataManager.Instance.SpecAssetInfo.All;
+            SpecAssetInfo spec = null;
+            for (var i = 0; i < all.Count; i++)
+            {
+                var s = all[i];
+                if (s.asset_type == assetType)
+                {
+                    spec = s;
+                    break;
+                }
+            }
+            return spec?.sprite_name ?? string.Empty;
         }
     }
 
