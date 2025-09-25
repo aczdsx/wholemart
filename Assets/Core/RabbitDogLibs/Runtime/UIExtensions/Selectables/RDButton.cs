@@ -23,8 +23,17 @@ namespace RabbitDog.UIExtensions
         [SerializeField] private DefaultClickSoundType defaultClickSoundType;
         public static event Action<DefaultClickSoundType> OnPlayDefaultClickSound;
 
+        protected bool clickDisabled;
+        public virtual void SetClickDisabled(bool disabled)
+        {
+            clickDisabled = disabled;
+        }
+
         public override void OnPointerClick(PointerEventData eventData)
         {
+            if (clickDisabled)
+                return;
+            
             if (!SelectableBlockerManager.Instance.IsAllowSelectable(name))
             {
                 return;
@@ -41,6 +50,9 @@ namespace RabbitDog.UIExtensions
 
         public override void OnSubmit(BaseEventData eventData)
         {
+            if (clickDisabled)
+                return;
+
             if (!SelectableBlockerManager.Instance.IsAllowSelectable(name))
             {
                 return;

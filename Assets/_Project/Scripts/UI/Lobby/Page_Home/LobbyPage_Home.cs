@@ -25,8 +25,6 @@ namespace WholeMart.UI
             UpdateView(lobbyMain.LobbyEnterInfo, UserDataManager.Instance.GetStageData().NextStage);
         }
         
-        
-        
         public void UpdateView(LobbyEnterInfo enterInfo, int stage)
         {
             cart.SetLevel(stage);
@@ -35,7 +33,7 @@ namespace WholeMart.UI
                 // goMileStoneBoosts[iter].SetActiveGo(TimeContentManager.Inst.HasTimeBoost(eTimeBoostType.MULT_MILESTONE));
             }
         }
-                
+
         public void OnClickPlay()
         {
             // bool canPlay = ItemSystem.GetAmount(eItem.HEART) > 0 || TimeContentManager.Inst.HasTimeBoost(eTimeBoostType.INF_HEART);
