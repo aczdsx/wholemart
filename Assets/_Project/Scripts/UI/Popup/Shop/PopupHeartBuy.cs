@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 
 [RegisterUILayer(UILayerType.Popup, "Prefabs/UI/Popup/PopupLobbyHeartBuy.prefab")]
-public class PopupLobbyHeartBuy : UILayer
+public class PopupHeartBuy : UILayer
 {
     [SerializeField] private TMP_Text txtAmount;
     [SerializeField] private UIConditionalButton btnBuy;

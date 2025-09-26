@@ -37,7 +37,7 @@ namespace WholeMart.UI
                 var result = InGameStarter.MakeInGameEnterInfo(null, out var enterInfo);
                 if (result == InGameStarter.MakeResult.NotEnoughHeart)
                 {
-                    SceneUILayerManager.Instance.PushUILayerAsync<PopupLobbyHeartBuy>().Forget();
+                    SceneUILayerManager.Instance.PushUILayerAsync<PopupHeartBuy>().Forget();
                     return;
                 }
 
