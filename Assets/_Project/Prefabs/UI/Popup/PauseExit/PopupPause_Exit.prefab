@@ -499,6 +499,7 @@ GameObject:
   - component: {fileID: 982721793679851339}
   - component: {fileID: 8036263884908913634}
   - component: {fileID: 712437813374113698}
+  - component: {fileID: 2484116816440157317}
   m_Layer: 5
   m_Name: PopupPause_Exit
   m_TagString: Untagged
@@ -623,6 +624,36 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2484116816440157317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2312610262597299367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c33414115d0d4510adf668b3f06d908c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseAnimator: {fileID: 712437813374113698}
+  goHeartIcon: {fileID: 2069722931859262403}
+  goWinningStreak: {fileID: 475809407417247517}
+  goWinningStreakBoxs:
+  - {fileID: 5928460218360184280}
+  - {fileID: 1805999175545558804}
+  - {fileID: 1541153955102733327}
+  - {fileID: 4594882789988752368}
+  - {fileID: 5058085404151280935}
+  goCompetitionIcon: {fileID: 3220636058150041558}
+  goJetpackIcon: {fileID: 3969978780860511188}
+  goMileStone: {fileID: 6986155679172225172}
+  goMileStoneTickets:
+  - {fileID: 4154855622560246608}
+  - {fileID: 4198919248129714927}
+  - {fileID: 5979197684378044902}
+  - {fileID: 6318804285048941693}
+  txtMileStoneTicketCount: {fileID: 9089599515969257612}
 --- !u!1 &3220636058150041558
 GameObject:
   m_ObjectHideFlags: 0
@@ -1353,7 +1384,6 @@ GameObject:
   - component: {fileID: 6753200190194485656}
   - component: {fileID: 7466529081417143162}
   - component: {fileID: 9089599515969257612}
-  - component: {fileID: 5757403775674472319}
   m_Layer: 5
   m_Name: TXT_
   m_TagString: Untagged
@@ -1479,19 +1509,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &5757403775674472319
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5581496139157641776}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0e1283fab7998342be84f6d4b621c6f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  key: PopupBattleFail_Title
 --- !u!1 &5979197684378044902
 GameObject:
   m_ObjectHideFlags: 0
@@ -2499,6 +2516,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 781278c8d905e2e45b19cea71c0e5453, type: 3}
+--- !u!1 &5058085404151280935 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5043869965844093134, guid: 781278c8d905e2e45b19cea71c0e5453, type: 3}
+  m_PrefabInstance: {fileID: 274298339382554089}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &7298884001648389604 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7387126831367372813, guid: 781278c8d905e2e45b19cea71c0e5453, type: 3}
@@ -2876,6 +2898,11 @@ PrefabInstance:
 --- !u!224 &228574902051359953 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3270647519737392557, guid: 2983196f3155eb2478d3e7ed33e145e3, type: 3}
+  m_PrefabInstance: {fileID: 3337065338778083708}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5928460218360184280 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8937881739146452132, guid: 2983196f3155eb2478d3e7ed33e145e3, type: 3}
   m_PrefabInstance: {fileID: 3337065338778083708}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3787009293734258245
@@ -3382,6 +3409,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 7749474735994254774, guid: a048c67fdbdee454faa02f1b9ae7006f, type: 3}
   m_PrefabInstance: {fileID: 5268278948985932837}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &4594882789988752368 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8563843486588884949, guid: a048c67fdbdee454faa02f1b9ae7006f, type: 3}
+  m_PrefabInstance: {fileID: 5268278948985932837}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8141555087429118805
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3491,6 +3523,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 045dc95bf546b8146b77ddd6582a3731, type: 3}
+--- !u!1 &1805999175545558804 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7632668540729179201, guid: 045dc95bf546b8146b77ddd6582a3731, type: 3}
+  m_PrefabInstance: {fileID: 8141555087429118805}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &2657825862826816474 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6061532549474146447, guid: 045dc95bf546b8146b77ddd6582a3731, type: 3}
@@ -3605,6 +3642,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 528a9c73c6e807a47a716cdbc486ff62, type: 3}
+--- !u!1 &1541153955102733327 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6976491527519546231, guid: 528a9c73c6e807a47a716cdbc486ff62, type: 3}
+  m_PrefabInstance: {fileID: 8480908460391997304}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &5045950647067843182 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3725862476653561110, guid: 528a9c73c6e807a47a716cdbc486ff62, type: 3}
