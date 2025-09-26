@@ -8,6 +8,7 @@ namespace WholeMart.UI
         {
             base.OnEnter();
             lobbyMain.TopPanelBar.AttachTo(CachedTr);
+            TopPanelSingleUseHelper.Instance.GetPanel(TopPanelType.Heart).gameObject.SetActive(false);
         }
     }
 }

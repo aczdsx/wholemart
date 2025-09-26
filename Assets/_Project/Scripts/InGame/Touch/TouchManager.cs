@@ -78,6 +78,15 @@ namespace WholeMart.InGame.Touch
         protected override void OnDestroy()
         {
             base.OnDestroy();
+            
+            // clear all listeners
+            _blockers.Clear();
+            managedListeners.Clear();
+            willAddListeners.Clear();
+            willRemoveListeners.Clear();
+            
+            CancelAllTouches();
+
             EnhancedTouchSupport.Disable();
             instance = null;
             cylinderPool.Dispose();

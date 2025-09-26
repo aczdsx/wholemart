@@ -39,13 +39,24 @@ namespace WholeMart.InGame.UI
         private AsyncOperationHandle<GameObject>[] preloadedEffects;
         CancellationTokenSource cts;
 
+        private void Awake()
+        {
+            TouchManager.AddTouchable(this);
+            animationEventHandler.OnEvent += AnimationCallback;
+            PreloadEffect().Forget();
+        }
+
+        private void OnDestroy()
+        {
+            TouchManager.RemoveTouchable(this);
+            animationEventHandler.OnEvent -= AnimationCallback;
+            UnloadPreloadEffect();
+        }
+
         public void Initialize(InGameContext context)
         {
             this.context = context;
-            TouchManager.AddTouchable(this);
-            animationEventHandler.OnEvent += AnimationCallback;
             cts = new CancellationTokenSource();
-            PreloadEffect().Forget();
             UpdateView();
         }
 
@@ -90,15 +101,10 @@ namespace WholeMart.InGame.UI
 
         public void Reset()
         {
-            if (assetType == AssetType.InGameItem4)
-                context.StopFreezeTimer();
             context = null;
             isEffectRunning = false;
             isAnimationRunning = false;
-            TouchManager.RemoveTouchable(this);
-            animationEventHandler.OnEvent -= AnimationCallback;
             cts.Cancel();
-            UnloadPreloadEffect();
         }
 
         private async Awaitable PreloadEffect()

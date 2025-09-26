@@ -28,7 +28,7 @@ namespace WholeMart.InGame
 
         private void OnDestroy()
         {
-            Reset(false);
+            Reset(true);
             EventPublisher.Dispose();
             EventPublisher = null;
             Events = null;

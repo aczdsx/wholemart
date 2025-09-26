@@ -23,7 +23,7 @@ namespace RabbitDog.UIExtensions
         [SerializeField] private DefaultClickSoundType defaultClickSoundType;
         public static event Action<DefaultClickSoundType> OnPlayDefaultClickSound;
 
-        protected bool isClickable;
+        protected bool isClickable = true;
         public virtual void SetClickableState(bool enabled)
         {
             isClickable = enabled;
