@@ -783,13 +783,6 @@ namespace WholeMart.InGame
         }
         #endregion
 
-        public void OnClickPause()
-        {
-            if (InGameManager.Instance.CurrentFlowState?.GetType() != typeof(FlowStateInGamePlay))
-                return;
-            // PopupManager.Show(ePopupType.PAUSE);
-        }
-
         public int GetCurrentStarCount()
         {
             if (EnterInfo == null || EnterInfo.StageInfo == null)

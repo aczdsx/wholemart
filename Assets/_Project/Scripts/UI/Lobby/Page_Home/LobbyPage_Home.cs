@@ -34,14 +34,14 @@ namespace WholeMart.UI
             var minStage = Mathf.Min(SpecOptionDict.LockBoostSizeUp, SpecOptionDict.LockBoostTimeUp);
             if (nextStage < minStage)
             {
-                var result = InGameStarter.MakeInGameEnterInfo(null, out var enterInfo);
-                if (result == InGameStarter.MakeResult.NotEnoughHeart)
+                var result = InGameSession.MakeInGameEnterInfo(null, out var enterInfo);
+                if (result == InGameSession.MakeResult.NotEnoughHeart)
                 {
                     SceneUILayerManager.Instance.PushUILayerAsync<PopupHeartBuy>().Forget();
                     return;
                 }
 
-                InGameStarter.StartScene(enterInfo);
+                InGameSession.StartScene(enterInfo);
             }
             else
             {

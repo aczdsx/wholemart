@@ -13,14 +13,14 @@ using WholeMart.UI;
 
 namespace WholeMart.InGame
 {
-    public static class InGameStarter
+    public static class InGameSession
     {
         public static bool StartScene(InGameEnterInfo enterInfo)
         {
             if (enterInfo == null)
                 return false;
 
-            InGameStarter.enterInfo = enterInfo;
+            InGameSession.enterInfo = enterInfo;
             StartSceneInternal().Forget();
             return true;
         }
@@ -156,6 +156,37 @@ namespace WholeMart.InGame
         //     return true;
         // }
 
+        public static void InGameClearProcess(InGameContext context)
+        {
+            var stageData = UserDataManager.Instance.GetStageData();
+            stageData.TrySetClearedStage(context.EnterInfo.StageInfo.StageId);
+            var milestoneData = UserDataManager.Instance.GetMileStoneData();
+            milestoneData.AddPoint(context.TicketGatheredCount);
+            var basicData = UserDataManager.Instance.GetBasicData();
+            basicData.AddWinStreak();
+            var stageId = context.EnterInfo.StageInfo.StageId;
+            if (stageId >= SpecOptionDict.LockStageWinningStreak)
+            {
+                basicData.AddWinStreak();
+            }
+        }
+        
+        public static void InGameFailProcess(InGameContext context)
+        {
+            var stageData = UserDataManager.Instance.GetStageData();
+            stageData.FailStage();
+            var milestoneData = UserDataManager.Instance.GetMileStoneData();
+            milestoneData.AddPoint(context.TicketGatheredCount);
+            var basicData = UserDataManager.Instance.GetBasicData();
+            basicData.AddWinStreak();
+            var stageId = context.EnterInfo.StageInfo.StageId;
+            if (stageId >= SpecOptionDict.LockStageWinningStreak)
+            {
+                basicData.AddWinStreak();
+            }
+            
+        }
+        
         public static async Awaitable EndScene(LobbyEnterInfo lobbyEnterInfo)
         {
             GameObjectPoolManager.Clear();
@@ -200,7 +231,7 @@ namespace WholeMart.InGame
         public static async Awaitable RestartScene(InGameEnterInfo enterInfo)
         {
             GameObjectPoolManager.Clear();
-            InGameStarter.enterInfo = enterInfo;
+            InGameSession.enterInfo = enterInfo;
             StartSceneInternal().Forget();
         }
 

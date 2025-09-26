@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using RabbitDog.UIManagements;
 using UnityEngine;
+using WholeMart.Common;
 
 [RegisterUILayer(UILayerType.Popup, "Prefabs/UI/Popup/PopupDeleteAccount.prefab")]
 public class PopupDeleteAccount : UILayer
 {
     [SerializeField] private List<GameObject> goSteps;
-    [SerializeField] private List<UIConditionalButton> btns;
+    [SerializeField] private List<BMButton> btns;
 
     private int _step = 0;
     
@@ -40,7 +41,7 @@ public class PopupDeleteAccount : UILayer
 
         foreach (var btn in btns)
         {
-            btn.SetState(true);
+            btn.SetClickDisabled(false);
         }
     }
 }

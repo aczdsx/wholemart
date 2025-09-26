@@ -2,13 +2,14 @@
 using RabbitDog.UIManagements;
 using TMPro;
 using UnityEngine;
+using WholeMart.Common;
 
 [RegisterUILayer(UILayerType.Popup, "Prefabs/UI/Popup/PopupLobbyHeartBuy.prefab")]
 public class PopupHeartBuy : UILayer
 {
     [SerializeField] private TMP_Text txtAmount;
-    [SerializeField] private UIConditionalButton btnBuy;
-    [SerializeField] private UIConditionalButton btnHeartRecieve;
+    [SerializeField] private BMButton btnBuy;
+    [SerializeField] private BMButton btnHeartRecieve;
     [SerializeField] private GameObject goHeartNormal;
     [SerializeField] private GameObject goHeartBoost;
     [SerializeField] private GameObject goHeartDefaultTimer;

@@ -3,10 +3,12 @@ using Cysharp.Text;
 using UnityEngine;
 using R3;
 using RabbitDog.UIManagements;
+using RabbitDog.Utility;
 using TMPro;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 using WholeMart.Common;
+using WholeMart.InGame.State;
 using WholeMart.InGame.Tutorial;
 
 namespace WholeMart.InGame.UI
@@ -143,5 +145,25 @@ namespace WholeMart.InGame.UI
             fakeTicketNode.position = worldPos;
         }
 
+        protected void OnApplicationPause(bool pauseStatus)
+        {
+            if (pauseStatus)
+            {
+                OnClickPause();
+            }
+        }
+
+        protected override void OnBackButton(ref bool offPrevUI)
+        {
+            OnClickPause();
+        }
+        
+        public void OnClickPause()
+        {
+            if (InGameManager.Instance.CurrentFlowState is FlowStateInGamePlay)
+            {
+                SceneUILayerManager.Instance.PushUILayerAsync<PopupPause>().Forget();
+            }
+        }
     }
 }

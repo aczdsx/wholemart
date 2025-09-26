@@ -74,14 +74,6 @@ namespace WholeMart.InGame
             SelectableBlockerManager.Instance.RemoveBlocker(this);
         }
 
-        protected void OnApplicationPause(bool pauseStatus)
-        {
-            if (pauseStatus)
-            {
-                context.OnClickPause();
-            }
-        }
-
         public void Update()
         {
             if (nextStates.Count > 0)

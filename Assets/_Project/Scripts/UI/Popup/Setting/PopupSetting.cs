@@ -67,14 +67,14 @@ public static class SettingOptions
 [RegisterUILayer(UILayerType.Popup, "Prefabs/UI/Popup/PopupSetting.prefab")]
 public class PopupSetting : UILayer
 {
-    [SerializeField] private UIConditionalButton btnBGM;
-    [SerializeField] private UIConditionalButton btnSFX;
-    [SerializeField] private UIConditionalButton btnVibrate;
-    [SerializeField] private UIConditionalButton btnAlarm;
-    [SerializeField] private UIConditionalButton btnHint;
-    [SerializeField] private UIConditionalButton btnHelp;
-    [SerializeField] private UIConditionalButton btnPrivacy;
-    [SerializeField] private UIConditionalButton btnDelete;
+    [SerializeField] private BMButton btnBGM;
+    [SerializeField] private BMButton btnSFX;
+    [SerializeField] private BMButton btnVibrate;
+    [SerializeField] private BMButton btnAlarm;
+    [SerializeField] private BMButton btnHint;
+    [SerializeField] private BMButton btnHelp;
+    [SerializeField] private BMButton btnPrivacy;
+    [SerializeField] private BMButton btnDelete;
 
     protected override void OnPreEnter(object param)
     {
@@ -139,16 +139,11 @@ public class PopupSetting : UILayer
     private void UpdateView()
     {
         //컨디션 체크
-        btnBGM.SetState(SettingOptions.IsBGM);
-        btnSFX.SetState(SettingOptions.IsSFX);
-        btnVibrate.SetState(SettingOptions.IsVibrate);
-        btnAlarm.SetState(SettingOptions.IsAlarm);
-        btnHint.SetState(SettingOptions.IsHint);
-
-        //아직은 항상 On
-        btnHelp.SetState(true);
-        btnPrivacy.SetState(true);
-        btnDelete.SetState(true);
+        btnBGM.SetClickDisabled(!SettingOptions.IsBGM);
+        btnSFX.SetClickDisabled(!SettingOptions.IsSFX);
+        btnVibrate.SetClickDisabled(!SettingOptions.IsVibrate);
+        btnAlarm.SetClickDisabled(!SettingOptions.IsAlarm);
+        btnHint.SetClickDisabled(!SettingOptions.IsHint);
 
         // txtUID.text = string.Empty;// $"UID : {.Uid}";
 

@@ -118,17 +118,17 @@ namespace WholeMart.UI
                     boosterDict.Add(node.AssetType, node.IsInfinite);
                 }
             }
-            var result = InGameStarter.MakeInGameEnterInfo(boosterDict, out var enterInfo);
-            if (result is InGameStarter.MakeResult.NotEnoughPreBooster1 or InGameStarter.MakeResult.NotEnoughPreBooster2)
+            var result = InGameSession.MakeInGameEnterInfo(boosterDict, out var enterInfo);
+            if (result is InGameSession.MakeResult.NotEnoughPreBooster1 or InGameSession.MakeResult.NotEnoughPreBooster2)
                 return;
 
-            if (result == InGameStarter.MakeResult.NotEnoughHeart)
+            if (result == InGameSession.MakeResult.NotEnoughHeart)
             {
                 // SceneUILayerManager.Instance.PushUILayerAsync<>()
                 return;
             }
 
-            InGameStarter.StartScene(enterInfo);
+            InGameSession.StartScene(enterInfo);
         }
 
         public void OnClickAdStart()
