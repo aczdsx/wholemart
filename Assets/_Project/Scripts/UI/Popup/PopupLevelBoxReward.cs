@@ -30,8 +30,8 @@ public class PopupLevelBoxReward : UILayer
     //     isTouchable = true;
     // }
     //
-    // public void OnClickClaim()
-    // {
+    public void OnClickClaim()
+    {
     //     if (!isTouchable)
     //         return;
     //     isTouchable = false;
@@ -42,10 +42,10 @@ public class PopupLevelBoxReward : UILayer
     //     var serverShop = Facade.Spec.ServerShop.Get(levelBoxSpec.ItemId);
     //     GrpcManager.Instance.Shop.PurchaseAsync(serverShop, "LevelBoxReward", "LevelBoxReward").Forget();
     //     NextStep(false, serverShop);
-    // }
-    //
-    // public void OnClickClaimWithAd()
-    // {
+    }
+
+    public void OnClickClaimWithAd()
+    {
     //     if (!isTouchable)
     //         return;
     //     isTouchable = false;
@@ -67,10 +67,10 @@ public class PopupLevelBoxReward : UILayer
     //         GrpcManager.Instance.Shop.PurchaseAsync(serverShop, "LevelBoxReward_WithAds", "LevelBoxReward_WithAds").Forget();
     //         NextStep(true, serverShop);
     //     });
-    // }
-    //
-    // private void NextStep(bool isAd, ServerShop serverShop)
-    // {
+    }
+    
+    private void NextStep(bool isAd, RewardBundle serverShop)
+    {
     //     var hud = LobbyUI.Inst.Hud.GetHud<UIHudLevelBox>();
     //     hud.UpdateHud();
     //     PDManager.SaveImmediately();
@@ -113,10 +113,10 @@ public class PopupLevelBoxReward : UILayer
     //     var animKey = isAd ? $"Open_StarChest_{rewardCount}_AD" : $"Open_StarChest_{rewardCount}";
     //     levelBoxAnimator.Play(animKey);
     //     SoundManager.PlaySFX("sfx_rewards");
-    // }
-    //
-    // public void OnClickClose()
-    // {
+    }
+    
+    public void OnClickClose()
+    {
     //     Hide();
     //
     //     var rewardBundle = new RewardBundle(true);
@@ -128,5 +128,5 @@ public class PopupLevelBoxReward : UILayer
     //
     //     UICurrencyView.Lock();
     //     ItemSystem.ShowLobbyDropReward(rewardBundle).Forget();
-    // }
+    }
 }
