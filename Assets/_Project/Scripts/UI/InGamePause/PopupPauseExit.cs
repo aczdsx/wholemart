@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using RabbitDog.UIManagements;
+using RabbitDog.Utility;
 using TMPro;
 using UnityEngine;
 using WholeMart;
 using WholeMart.InGame;
+using WholeMart.UI;
 
 public enum InGameLoseItemType
 {
@@ -110,16 +112,13 @@ public class PopupPauseExit : UILayer
         bool isUseHeart = context.EnterInfo.IsInfHeart;
         
         
-        // await BattleDataBase.DoAfaterFailStage(false);
-        //
-        // CompetitionManager.Inst.TryShowCompetitionPopup();
-        //
-        // await UniTask.WaitUntil(() => !PopupManager.IsOpened(ePopupType.COMPETITION) && !PopupManager.IsOpened(ePopupType.COMPETITION_REWARD));
-        //
-        // OnGoToLobby.Dispatch();
-        // Hide();
-        //
-        // WholeMart.InGame.InGameManager.Inst.Context.SendAppEventStageEnd("exit", eFailType.QUIT);
-        // WholeMart.InGame.InGameManager.Inst.EndScene();
+        InGameSession.InGameFailProcess(context);
+        
+        context.SendAppEventStageEnd("exit", InGameFailType.UserQuit);
+
+        InGameSession.EndScene(new LobbyEnterInfo()
+        {
+            enterState = LobbyEnterInfo.EnterState.Fail
+        }).Forget();
     }
 }

@@ -6,11 +6,6 @@ using System.Linq;
 using System.Reflection;
 using WholeMart.InGame;
 
-public enum FailType
-{
-    
-}
-
 namespace WholeMart
 {
     public static class SpecEnumExtensions

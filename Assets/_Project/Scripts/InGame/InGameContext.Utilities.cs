@@ -295,7 +295,7 @@ namespace WholeMart.InGame
             // LogManager.STAGE_START(difficulty, totalBoosterCount, 0, booster1State, booster2State, totalTryCount, tryCountInSession, streakBonus, streakBonusGrade, userCoinBalance, string.Empty, string.Empty);
         }
 
-        public void SendAppEventStageEnd(string result, FailType failType)
+        public void SendAppEventStageEnd(string result, InGameFailType failType)
         {
             // var resultGrade = failType == eFailType.NONE ? GetCurrentStarCount() : 0;
             // var failTypeString = AppEventHelper.GetFailTypeAppEventString(failType);
@@ -342,7 +342,7 @@ namespace WholeMart.InGame
             //   boosterGoodsEarnedString, coinEarned, userCoinBalance);
         }
 
-        internal void SendAppEventContinue(FailType failType, int continueCost)
+        internal void SendAppEventContinue(InGameFailType failType, int continueCost)
         {
             // var difficulty = AppEventHelper.GetDifficultyAppEventString(EnterInfo.StageInfo.Difficulty);
             // var failTypeString = AppEventHelper.GetFailTypeAppEventString(failType);
