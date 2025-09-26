@@ -29,6 +29,7 @@ public class SplashMain : UILayer
         SpecDataManager.Instance.LoadFromResource();
         UserDataManager.Instance.Initialize();
         TimerManager.Instance.Initialize(new TimerDataSourceImpl());
+        await TopPanelSingleUseHelper.Instance.Initialize("Prefabs/UI/Common/TopPanelBar/TopPanelContainer.prefab");
         
         SceneTransition.Create<SceneTransition_FadeInOut>();
         await SceneTransition.FadeInAsync();

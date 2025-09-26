@@ -2,6 +2,7 @@ using System;
 using PrimeTween;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 using WholeMart.InGame.UI;
 
@@ -111,6 +112,13 @@ namespace WholeMart.InGame.Tutorial
 
         public void RunTutorial(InGameContext context, int tutorialId)
         {
+            // Base 카메라에서 UniversalAdditionalCameraData 가져오기
+            var mainCamData = InGameManager.MainCamera.GetUniversalAdditionalCameraData();
+            var stack = mainCamData.cameraStack;
+            if (!stack.Contains(tutorialCamera))
+            {
+                stack.Add(tutorialCamera);
+            }
             var tutorialType = (TutorialType)tutorialId;
             currentTutorial = tutorialType switch
             {

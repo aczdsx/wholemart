@@ -80,6 +80,7 @@ namespace WholeMart.UI
         {
             base.OnPreEnter(param);
             EnterAsync(param).Forget();
+            TopPanelBar.AddToUILayer(this, TopPanelType.Coin, TopPanelType.Heart);
         }
         
         private async Awaitable EnterAsync(object param)
