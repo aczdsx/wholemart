@@ -1,19 +1,20 @@
 using RabbitDog.UIManagements;
 using UnityEngine;
+using WholeMart.Common;
 
 [RegisterUILayer(UILayerType.Popup, "")]
 public class PopupTutorialOrder : UILayer
 {
     [SerializeField] private Animator tutorialAnimator;
     [SerializeField] private AnimationEventHandler animationEventHandler;
-    [SerializeField] private UIConditionalButton continueButton;
+    [SerializeField] private BMButton continueButton;
 
     protected override void OnPreEnter(object param)
     {
         base.OnPreEnter(param);
         animationEventHandler.OnEvent += AnimationCallback;
         tutorialAnimator.Play("Ingame_Order 0");
-        continueButton.SetState(false);
+        continueButton.SetClickDisabled(true);
     }
 
     protected override void OnPreExit()
@@ -24,6 +25,6 @@ public class PopupTutorialOrder : UILayer
 
     private void AnimationCallback(string eventName)
     {
-        continueButton.SetState(true);
+        continueButton.SetClickDisabled(false);
     }
 }
