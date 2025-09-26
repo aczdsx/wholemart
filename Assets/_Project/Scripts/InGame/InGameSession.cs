@@ -3,7 +3,6 @@ using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
-using UnityEngine.Pool;
 using WholeMart.InGame.Effect;
 using WholeMart.InGame.Prop;
 using WholeMart.InGame.State;
@@ -13,6 +12,14 @@ using WholeMart.UI;
 
 namespace WholeMart.InGame
 {
+    public enum InGameFailType
+    {
+        None,
+        UserQuit,
+        FullOfSlot,
+        TimeOver,
+    }
+
     public static class InGameSession
     {
         public static bool StartScene(InGameEnterInfo enterInfo)
@@ -158,12 +165,15 @@ namespace WholeMart.InGame
 
         public static void InGameClearProcess(InGameContext context)
         {
+            if (!context.EnterInfo.IsInfHeart)
+            {
+                UserDataManager.Instance.GetAssetData().AddAsset(AssetType.Heart, 1);
+            }
             var stageData = UserDataManager.Instance.GetStageData();
             stageData.TrySetClearedStage(context.EnterInfo.StageInfo.StageId);
             var milestoneData = UserDataManager.Instance.GetMileStoneData();
             milestoneData.AddPoint(context.TicketGatheredCount);
             var basicData = UserDataManager.Instance.GetBasicData();
-            basicData.AddWinStreak();
             var stageId = context.EnterInfo.StageInfo.StageId;
             if (stageId >= SpecOptionDict.LockStageWinningStreak)
             {
@@ -175,10 +185,8 @@ namespace WholeMart.InGame
         {
             var stageData = UserDataManager.Instance.GetStageData();
             stageData.FailStage();
-            var milestoneData = UserDataManager.Instance.GetMileStoneData();
-            milestoneData.AddPoint(context.TicketGatheredCount);
             var basicData = UserDataManager.Instance.GetBasicData();
-            basicData.AddWinStreak();
+            basicData.ResetWinStreak();
             var stageId = context.EnterInfo.StageInfo.StageId;
             if (stageId >= SpecOptionDict.LockStageWinningStreak)
             {
@@ -278,6 +286,11 @@ namespace WholeMart.InGame
             if (!isInfHeart)
             {
                 assetData.UseAsset(AssetType.Heart, 1);
+                // var heart = assetData.GetAssetAmount(AssetType.Heart);
+                // if (heart < TimeContentManager.Instance.GetHeartMaxAmount())
+                // {
+                //     TimerManager.Instance.StartTimer(TimerType.HeartTimer, TimeContentManager.Instance.GetHeartRegenTime());
+                // }
             }
             
             InGameChallengeInfo challengeInfo = default;

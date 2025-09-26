@@ -81,6 +81,13 @@ namespace WholeMart
             return GetAssetInternal(assetType).Extra;
         }
         
+        public void SetExtra(AssetType assetType, int extra)
+        {
+            var asset = GetAssetInternal(assetType);
+            asset.Extra = extra;
+            isDirty = true;
+        }
+        
         public bool CanUseAsset(AssetType assetType, int amount)
         {
             var asset = GetAssetInternal(assetType);
@@ -97,8 +104,18 @@ namespace WholeMart
                 return false;
             
             asset.Amount -= amount;
-            Save();
+            isDirty = true;
             return true;
+        }
+        
+        public void AddAsset(AssetType assetType, int amount)
+        {
+            if (amount <= 0)
+                return;
+            
+            var asset = GetAssetInternal(assetType);
+            asset.Amount += amount;
+            isDirty = true;
         }
     }
 }
