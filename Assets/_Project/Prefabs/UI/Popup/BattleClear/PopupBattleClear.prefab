@@ -30164,6 +30164,7 @@ GameObject:
   - component: {fileID: 5546985923036255042}
   - component: {fileID: 2326564894992738731}
   - component: {fileID: 4018375524142700048}
+  - component: {fileID: 6814231997503097761}
   m_Layer: 0
   m_Name: LevelClear_Logo
   m_TagString: Untagged
@@ -30244,6 +30245,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &6814231997503097761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 810108441611584587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756ed27320834df8b7fec93efcd79946, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &841614334720915356
 GameObject:
   m_ObjectHideFlags: 0
@@ -75346,6 +75359,7 @@ GameObject:
   - component: {fileID: 1751456824845524093}
   - component: {fileID: 982721793679851339}
   - component: {fileID: 8036263884908913634}
+  - component: {fileID: 1142479581469549487}
   m_Layer: 5
   m_Name: PopupBattleClear
   m_TagString: Untagged
@@ -75448,6 +75462,29 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &1142479581469549487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2312610262597299367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a25a9720f9649febe69aa2ad3b912d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseAnimator: {fileID: 0}
+  LogoPanel: {fileID: 810108441611584587}
+  starPanel: {fileID: 8886387190334628956}
+  praiseText: {fileID: 790313133100671574}
+  remainTimeText: {fileID: 3611004436939331156}
+  starAnimator: {fileID: 4522868174195842913}
+  buttons: {fileID: 6131175520088082770}
+  animationEventHandlers:
+  - {fileID: 6814231997503097761}
+  - {fileID: 2629768955159065493}
+  bunnyRacePanel: {fileID: 0}
 --- !u!1 &2381744803229938879
 GameObject:
   m_ObjectHideFlags: 0
@@ -200941,6 +200978,7 @@ GameObject:
   - component: {fileID: 3575713549018824790}
   - component: {fileID: 4522868174195842913}
   - component: {fileID: 2225322292772072470}
+  - component: {fileID: 2629768955159065493}
   m_Layer: 5
   m_Name: LevelClear_Star
   m_TagString: Untagged
@@ -201034,6 +201072,18 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &2629768955159065493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8886387190334628956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 756ed27320834df8b7fec93efcd79946, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8907448194965283333
 GameObject:
   m_ObjectHideFlags: 0
