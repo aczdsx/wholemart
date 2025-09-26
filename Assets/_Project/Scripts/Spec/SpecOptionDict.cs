@@ -94,6 +94,16 @@ namespace WholeMart
         private static int? challengeStartDate;
         public static DateTime ChallengeStartDate => (challengeStartDate ??= GetOptionFromSpec_Int("CHALLENGE_START_DATE", 0)).ToDateTime();
 
+        private static int? heartRecoverTime;
+        public static int HeartRecoverTime => heartRecoverTime ??= GetOptionFromSpec_Int("HEART_RECOVER_TIME", 1800);
+
+        private static int? maxHeart;
+        public static int MaxHeart => maxHeart ??= GetOptionFromSpec_Int("HEART_MAX_COUNT", 5);
+
+        private static int? additionalMaxHeart;
+        public static int AdditionalMaxHeart => additionalMaxHeart ??= GetOptionFromSpec_Int("ADDITIONAL_HEART_MAX_COUNT", 3);
+        
+
         #region GetMethods
         
         private static string GetOptionFromSpec_String(string optionName, string defaultData)

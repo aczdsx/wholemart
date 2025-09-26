@@ -1,5 +1,4 @@
 using RabbitDog.UIManagements;
-using RabbitDog.Utility;
 using UnityEngine;
 using WholeMart;
 
@@ -8,9 +7,9 @@ public class TopPanelBar : UILayer
 {
     private static int inc;
 
-    public static void AddToUILayer(UILayer targetUI, params TopPanelType[] ownPanelTypes)
+    public static async Awaitable<TopPanelBar> AddToUILayer(UILayer targetUI, params TopPanelType[] ownPanelTypes)
     {
-        SceneUILayerManager.Instance.PushUILayerAsync<TopPanelBar>($"TopPanelBar_{inc++}", (targetUI, ownPanelTypes)).Forget();
+        return await SceneUILayerManager.Instance.PushUILayerAsync<TopPanelBar>($"TopPanelBar_{inc++}", (targetUI, ownPanelTypes));
     }
 
     [SerializeField] private RectTransform panelParent;
@@ -53,5 +52,10 @@ public class TopPanelBar : UILayer
     {
         panel.SetParent(panelParent, false);
         TopPanelSingleUseHelper.Instance.ApplyLayout(type, panel);
+    }
+    
+    public void AttachTo(Transform parent)
+    {
+        panelParent.SetParent(parent, false);
     }
 }

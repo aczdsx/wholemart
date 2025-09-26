@@ -1,7 +1,10 @@
+using System;
 using System.Collections.Generic;
 using MemoryPack;
 using RabbitDog.CypherPrefs;
 using UnityEditor.VersionControl;
+using UnityEngine;
+using WholeMart.Common;
 
 namespace WholeMart
 {
@@ -23,7 +26,7 @@ namespace WholeMart
     {
         public override string PreferenceKey => "UserAssetData";
 
-        public long Coin => GetAssetInternal(AssetType.Coin).Amount;
+        public long Coin => GetAsset(AssetType.Coin).Amount;
 
         public override void InitData()
         {
@@ -40,6 +43,8 @@ namespace WholeMart
             CreateNewAsset(AssetType.InGameItem4, 3);
             CreateNewAsset(AssetType.LevelBoxPoint, 1);
         }
+        
+        public static event Action<UserAsset> OnAssetDataChanged;
 
         private UserAsset CreateNewAsset(AssetType assetType, int amount = 0, int extra = 0)
         {
@@ -59,7 +64,7 @@ namespace WholeMart
             return asset;
         }
 
-        private UserAsset GetAssetInternal(AssetType assetType)
+        public UserAsset GetAsset(AssetType assetType)
         {
             for (var i = 0; i < data.assets.Count; i++)
             {
@@ -73,24 +78,33 @@ namespace WholeMart
         
         public int GetAssetAmount(AssetType assetType)
         {
-            return GetAssetInternal(assetType).Amount;
+            return GetAsset(assetType).Amount;
         }
         
         public int GetAssetExtra(AssetType assetType)
         {
-            return GetAssetInternal(assetType).Extra;
+            return GetAsset(assetType).Extra;
         }
         
         public void SetExtra(AssetType assetType, int extra)
         {
-            var asset = GetAssetInternal(assetType);
+            var asset = GetAsset(assetType);
             asset.Extra = extra;
             isDirty = true;
+            OnAssetDataChanged?.Invoke(asset);
         }
-        
+
+        public void DecreaseExtra(AssetType assetType, int amount)
+        {
+            var asset = GetAsset(assetType);
+            asset.Extra = amount;
+            isDirty = true;
+            OnAssetDataChanged?.Invoke(asset);
+        }
+
         public bool CanUseAsset(AssetType assetType, int amount)
         {
-            var asset = GetAssetInternal(assetType);
+            var asset = GetAsset(assetType);
             return asset.Amount >= amount;
         }
 
@@ -99,11 +113,18 @@ namespace WholeMart
             if (amount <= 0)
                 return false;
             
-            var asset = GetAssetInternal(assetType);
+            var asset = GetAsset(assetType);
             if (asset.Amount < amount)
                 return false;
             
+            if (asset.AssetType == AssetType.Heart && asset.Amount == GetMaxHeart())
+            {
+                // 하트 사용시 타이머 시작
+                asset.Extra = ServerTime.GetServerTime().ToIntTimestamp();
+            }
+
             asset.Amount -= amount;
+            OnAssetDataChanged?.Invoke(asset);
             isDirty = true;
             return true;
         }
@@ -113,9 +134,69 @@ namespace WholeMart
             if (amount <= 0)
                 return;
             
-            var asset = GetAssetInternal(assetType);
+            var asset = GetAsset(assetType);
             asset.Amount += amount;
+            if (asset.AssetType == AssetType.Coin)
+            {
+                asset.Extra += amount; // 누적 코인 수익
+            }
+            OnAssetDataChanged?.Invoke(asset);
             isDirty = true;
+        }
+        
+        public void CheckHeartTime()
+        {
+            var heartAsset = GetAsset(AssetType.Heart);
+            var maxHeart = GetMaxHeart();
+            if (heartAsset.Amount >= maxHeart)
+            {
+                return;
+            }
+
+            if (GetRemainHeartRecoverSeconds() > 0)
+            {
+                return;
+            }
+
+            int nowTimestamp = ServerTime.GetServerTime().ToIntTimestamp();
+            int diff = nowTimestamp - GetHeartUseTimestamp();
+            int lifeRecover = diff / SpecOptionDict.HeartRecoverTime;
+            int rechargeableLifeCount = maxHeart - heartAsset.Amount;
+            lifeRecover = Mathf.Min(rechargeableLifeCount, lifeRecover);
+            if (heartAsset.Amount < maxHeart)
+            {
+                AddAsset(AssetType.Heart, lifeRecover);
+            }
+
+            if (heartAsset.Amount < maxHeart)
+            {
+                heartAsset.Extra = nowTimestamp - (diff % SpecOptionDict.HeartRecoverTime);
+                isDirty = true;
+            }
+        }
+
+        public int GetRemainHeartRecoverSeconds()
+        {
+            int nowTimestamp = ServerTime.GetServerTime().ToIntTimestamp();
+            int diff = nowTimestamp - GetHeartUseTimestamp();
+            return Mathf.Max(0, SpecOptionDict.HeartRecoverTime - diff);
+        }
+
+        public int GetHeartUseTimestamp()
+        {
+            var heartAsset = GetAsset(AssetType.Heart);
+            return heartAsset.Extra;
+        }
+        
+        public int GetMaxHeart()
+        {
+            var maxHeart = SpecOptionDict.MaxHeart;
+            if (TimerManager.Instance.IsRunning(TimerType.IncrementHeart))
+            {
+                maxHeart += SpecOptionDict.AdditionalMaxHeart;
+            }
+            
+            return maxHeart;
         }
     }
 }

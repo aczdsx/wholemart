@@ -1,5 +1,11 @@
+using System;
+using System.Collections.Generic;
+using RabbitDog.UIManagements;
+using RabbitDog.Utility;
 using TMPro;
 using UnityEngine;
+using WholeMart;
+using WholeMart.Common;
 
 public class TopPanel_Heart : TopPanelBase
 {
@@ -7,26 +13,73 @@ public class TopPanel_Heart : TopPanelBase
     [SerializeField] private GameObject plusBtn;
     
     public override TopPanelType PanelType => TopPanelType.Heart;
+    private List<(TimerType type, int id)> timerListenerInfos = new();
+    
+    private HeartNode heartNode;
+
+    private void Awake()
+    {
+        heartNode = new HeartNode();
+        heartNode.SetComponents(currencyText, timerText);
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        heartNode = null;
+    }
 
     private void OnEnable()
     {
-        // UserDataManager.OnJewelChanged += JewelChanged;
-
-        // JewelChanged(UserDataManager.Instance.UserWallet.Jewel);
+        UserAssetDataContainer.OnAssetDataChanged += HeartChanged;
+        timerListenerInfos.Add((TimerType.InfiniteHeartTimer, TimerManager.Instance.AddListener(TimerType.InfiniteHeartTimer, TimerEventType.TimerAdded, HeartTimerChanged)));
+        timerListenerInfos.Add((TimerType.InfiniteHeartTimer, TimerManager.Instance.AddListener(TimerType.InfiniteHeartTimer, TimerEventType.TimerEnd, HeartTimerChanged)));
+        timerListenerInfos.Add((TimerType.IncrementHeart, TimerManager.Instance.AddListener(TimerType.IncrementHeart, TimerEventType.TimerAdded, HeartTimerChanged)));
+        timerListenerInfos.Add((TimerType.IncrementHeart, TimerManager.Instance.AddListener(TimerType.IncrementHeart, TimerEventType.TimerEnd, HeartTimerChanged)));
+        Refresh();
     }
 
     private void OnDisable()
     {
-        // UserDataManager.OnJewelChanged -= JewelChanged;∞
+        UserAssetDataContainer.OnAssetDataChanged -= HeartChanged;
+        foreach (var info in timerListenerInfos)
+            TimerManager.Instance.RemoveListener(info.type, info.id);
+        timerListenerInfos.Clear();
     }
 
-    private void JewelChanged(int jewel)
+    private void HeartTimerChanged(DateTime startTime, DateTime endTime)
     {
-        currencyText.text = $"{jewel:N0}";
+        Refresh();
+    }
+
+    private void HeartChanged(UserAsset asset)
+    {
+        if (asset.AssetType != AssetType.Heart)
+            return;
+        Refresh();
     }
     
     public void OnClick()
     {
-        
+        if (!plusBtn.activeSelf)
+            return;
+
+        SceneUILayerManager.Instance.PushUILayerAsync<PopupHeartBuy>().Forget();
+    }
+    
+    private float elapsedTime = 0f;
+    private void Update()
+    {
+        elapsedTime += Time.deltaTime;
+        if (elapsedTime < 0.3333333f)
+            return;
+        elapsedTime = 0f;
+        Refresh();
+    }
+    
+    private void Refresh()
+    {
+        var res = heartNode.Refresh();
+        plusBtn.SetActive(res == CurrentHeartState.Normal);
     }
 }

@@ -71,5 +71,15 @@ namespace WholeMart
             }
             throw new Exception($"No UserDataContainer of type UserMileStoneDataContainer found.");
         }
+
+        private float elapsedTime = 0f;
+        private void Update()
+        {
+            elapsedTime += Time.deltaTime;
+            if (elapsedTime >= 0.33333f)
+            {
+                GetAssetData().CheckHeartTime();
+            }
+        }
     }
 }

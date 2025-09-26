@@ -52,7 +52,9 @@ namespace WholeMart.UI
         public LobbyEnterInfo LobbyEnterInfo => lobbyEnterInfo;
 
         public LobbyEnvironmentRoot LobbyEnvironmentRoot { get; private set; }
-        
+
+        public TopPanelBar TopPanelBar { get; private set; }
+
         public void ClearLobbyEnterData()
         {
             lobbyEnterInfo = null;
@@ -80,7 +82,6 @@ namespace WholeMart.UI
         {
             base.OnPreEnter(param);
             EnterAsync(param).Forget();
-            TopPanelBar.AddToUILayer(this, TopPanelType.Coin, TopPanelType.Heart);
         }
         
         private async Awaitable EnterAsync(object param)
@@ -91,6 +92,8 @@ namespace WholeMart.UI
                 await handle.WaitUntilDone();
                 LobbyEnvironmentRoot = handle.Result.GetComponent<LobbyEnvironmentRoot>();
             }
+            
+            TopPanelBar = await TopPanelBar.AddToUILayer(this, TopPanelType.Coin, TopPanelType.Heart);
 
             pointerId = -1;
             InitializePages();

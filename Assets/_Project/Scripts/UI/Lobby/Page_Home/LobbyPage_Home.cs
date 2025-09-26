@@ -17,9 +17,15 @@ namespace WholeMart.UI
         public override void OnEnter()
         {
             base.OnEnter();
-            cart = lobbyMain.LobbyEnvironmentRoot.Cart;
-            preview.SetCamera(lobbyMain.LobbyEnvironmentRoot.CartCamera);
+            if (cart == null)
+            {
+                cart = lobbyMain.LobbyEnvironmentRoot.Cart;
+                preview.SetCamera(lobbyMain.LobbyEnvironmentRoot.CartCamera);
+            }
             UpdateView(lobbyMain.LobbyEnterInfo, UserDataManager.Instance.GetStageData().NextStage);
+
+            lobbyMain.TopPanelBar.AttachTo(CachedTr);
+            TopPanelSingleUseHelper.Instance.GetPanel(TopPanelType.Heart).gameObject.SetActive(true);
         }
         
         public void UpdateView(LobbyEnterInfo enterInfo, int stage)

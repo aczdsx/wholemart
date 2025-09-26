@@ -17,7 +17,7 @@ namespace RabbitDog.Utility
             var canvasScaler = GetComponentInParent<CanvasScaler>();
             var canvasScalerRectTr = canvasScaler.GetComponent<RectTransform>();
 
-            if (marginTop == 0)
+            if (marginTop == null)
             {
                 var safeArea = Screen.safeArea;
                 var resolution = Screen.fullScreen ? new Vector2(Screen.currentResolution.width, Screen.currentResolution.height) : new Vector2(Screen.width, Screen.height);

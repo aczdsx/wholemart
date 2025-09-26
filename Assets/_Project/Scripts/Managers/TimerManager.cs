@@ -16,6 +16,7 @@ public enum TimerType {
     InfiniteReadyRocketTimer,
     InfiniteReadySandglassTimer,
     MultiplierMilestone,
+    IncrementHeart,
 }
 
 public enum TimerEventType {
