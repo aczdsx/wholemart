@@ -238,6 +238,17 @@ namespace WholeMart
         {
             _localizedPriceFromMarket = localizedPrice;
         }
+        
+        public bool CanPurchase()
+        {
+            if (purchase_count == 0)
+            {
+                return true;
+            }
+            var userShopData = UserDataManager.Instance.GetShopData();
+            var currentPurchaseCount = userShopData.GetPurchaseCount(product_id);
+            return currentPurchaseCount < purchase_count;
+        }
     }
 
     public interface IInAppPurchase
@@ -458,20 +469,6 @@ namespace WholeMart
     }
 
     public partial class SpecLevelBox
-    {
-        public IReward[] RewardGroups => SpecDataManager.Instance.SpecRewardGroup.All
-            .Where(s => s.reward_group_id == reward_group_id)
-            .ToArray<IReward>();
-    }
-
-    public partial class SpecColorBox
-    {
-        public IReward[] RewardGroups => SpecDataManager.Instance.SpecRewardGroup.All
-            .Where(s => s.reward_group_id == reward_group_id)
-            .ToArray<IReward>();
-    }
-
-    public partial class SpecDecorate
     {
         public IReward[] RewardGroups => SpecDataManager.Instance.SpecRewardGroup.All
             .Where(s => s.reward_group_id == reward_group_id)

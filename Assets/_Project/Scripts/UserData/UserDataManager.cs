@@ -72,6 +72,15 @@ namespace WholeMart
             throw new Exception($"No UserDataContainer of type UserMileStoneDataContainer found.");
         }
 
+        public UserShopDataContainer GetShopData()
+        {
+            if (_userDataMap.TryGetValue(typeof(UserShopDataContainer), out var container))
+            {
+                return container as UserShopDataContainer;
+            }
+            throw new Exception($"No UserDataContainer of type UserShopDataContainer found.");
+        }
+
         private float elapsedTime = 0f;
         private void Update()
         {

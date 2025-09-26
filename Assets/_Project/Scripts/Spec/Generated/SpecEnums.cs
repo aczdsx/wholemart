@@ -909,4 +909,16 @@ namespace WholeMart
         Default = 1,
         League = 2,
     }
+
+    public enum PackTheme
+    {
+        Default = 1,
+        WholeFood = 1001,
+        SweetHome = 1002,
+        ToyCastle = 1003,
+        SportsActivity = 1004,
+        FashionNBeauty = 1005,
+        Electronics = 1006,
+        AnimalFreinds = 1007,
+    }
 }

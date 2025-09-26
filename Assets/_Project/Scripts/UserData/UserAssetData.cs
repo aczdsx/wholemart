@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using MemoryPack;
-using RabbitDog.CypherPrefs;
-using UnityEditor.VersionControl;
 using UnityEngine;
 using WholeMart.Common;
 
@@ -25,8 +23,6 @@ namespace WholeMart
     public sealed class UserAssetDataContainer : UserDataContainerBase<UserAssetData>
     {
         public override string PreferenceKey => "UserAssetData";
-
-        public long Coin => GetAsset(AssetType.Coin).Amount;
 
         public override void InitData()
         {

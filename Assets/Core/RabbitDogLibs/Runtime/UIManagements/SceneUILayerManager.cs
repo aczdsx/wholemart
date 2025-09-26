@@ -581,15 +581,17 @@ namespace RabbitDog.UIManagements
 
         private void PoolingUILayer(UILayer ui)
         {
-            ui.CachedGo.SetActive(false);
-            ui.CachedRectTr.SetParent(recycles, false);
-            Type type = ui.GetType();
-            if (!uiLayerPool.ContainsKey(type))
-            {
-                uiLayerPool.Add(type, new Queue<GameObject>());
-            }
-
-            uiLayerPool[type].Enqueue(ui.CachedGo);
+            Addressables.ReleaseInstance(ui.CachedGo);
+            Destroy(ui.CachedGo);
+            // ui.CachedGo.SetActive(false);
+            // ui.CachedRectTr.SetParent(recycles, false);
+            // Type type = ui.GetType();
+            // if (!uiLayerPool.ContainsKey(type))
+            // {
+            //     uiLayerPool.Add(type, new Queue<GameObject>());
+            // }
+            //
+            // uiLayerPool[type].Enqueue(ui.CachedGo);
         }
 
         public UILayer GetUILayer(string uiKey)

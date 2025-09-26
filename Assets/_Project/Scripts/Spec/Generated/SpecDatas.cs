@@ -19,6 +19,18 @@ namespace WholeMart
     }
 
     [GeneratorSpecData]
+    public partial class SpecPack
+    {
+        /// #SheetIndex
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public global::WholeMart.PackTheme theme;
+        public int coming_soon;
+        public int stage_start;
+        public int stage_end;
+    }
+
+    [GeneratorSpecData]
     public partial class SpecRewardGroup
     {
         [GeneratorId(nameof(id), typeof(int))]
@@ -171,18 +183,6 @@ namespace WholeMart
     }
 
     [GeneratorSpecData]
-    public partial class SpecColorBox
-    {
-        /// #Menu
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public int box_step;
-        public int next_step;
-        public int need_asset_value;
-        public int reward_group_id;
-    }
-
-    [GeneratorSpecData]
     public partial class SpecDailyGift
     {
         /// #Menu
@@ -244,19 +244,6 @@ namespace WholeMart
         public int rank;
         public string user_id;
         public int score;
-    }
-
-    [GeneratorSpecData]
-    public partial class SpecDecorate
-    {
-        /// #Menu
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public int level;
-        public string local_type_1;
-        public string local_type_2;
-        public string local_type_3;
-        public int reward_group_id;
     }
 
     [GeneratorSpecData]
