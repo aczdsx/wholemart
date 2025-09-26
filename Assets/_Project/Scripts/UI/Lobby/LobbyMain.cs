@@ -114,20 +114,6 @@ namespace WholeMart.UI
 
         protected override void OnBackButton(ref bool offPrevUI)
         {
-            // string[] args =
-            // {
-            //     "Quit Game?",
-            //     "Are you really want to\nquit the game?",
-            //     "Continue\nPlaying",
-            //     "Quit",
-            // };
-            // SceneUILayerManager.Instance.PushUILayer("PopupAsk", args, btnIdx =>
-            // {
-            //     if ((int) btnIdx == 2)
-            //     {
-            //         Application.Quit();
-            //     }
-            // });
         }
 
         private void InitializePages()
