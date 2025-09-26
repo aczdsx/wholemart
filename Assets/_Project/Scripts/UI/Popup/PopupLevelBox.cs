@@ -4,7 +4,7 @@ using UnityEngine;
 using WholeMart;
 using WholeMart.Common;
 
-[RegisterUILayer(UILayerType.Popup, "Prefabs/UI/Popup/Lobby_LevelChest/PopupLevelChest.prefab")]
+[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupLevelBox)]
 public class PopupLevelBox : UILayer
 {
     [SerializeField] private BMSlider slider;

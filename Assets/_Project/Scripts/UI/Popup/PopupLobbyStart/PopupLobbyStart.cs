@@ -13,7 +13,7 @@ using WholeMart.InGame;
 
 namespace WholeMart.UI
 {
-    [RegisterUILayer(UILayerType.Popup, "Prefabs/UI/Popup/PopupLobbyStart.prefab")]
+    [RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupLobbyStart)]
     public class PopupLobbyStart : UILayer
     {
         [Serializable]

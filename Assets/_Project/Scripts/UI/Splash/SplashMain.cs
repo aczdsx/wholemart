@@ -5,7 +5,7 @@ using UnityEngine.AddressableAssets;
 using WholeMart;
 using WholeMart.UI;
 
-[RegisterUILayer(UILayerType.Cover, "Prefabs/UI/Splash/SplashMain.prefab")]
+[RegisterUILayer(UILayerType.Cover, UILayerAddressConstants.SplashMain)]
 [RegisterScene("Splash", "Scenes/Splash.unity", typeof(SplashMain))]
 public class SplashMain : UILayer
 {

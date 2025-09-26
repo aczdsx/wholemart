@@ -7,7 +7,7 @@ using UnityEngine.UI;
 using WholeMart;
 using WholeMart.Common;
 
-[RegisterUILayer(UILayerType.Modal, "Prefabs/UI/Popup/PopupBoosterBuy.prefab")]
+[RegisterUILayer(UILayerType.Modal, UILayerAddressConstants.PopupBoosterBuy)]
 public class PopupBoosterBuy : UILayer
 {
     [SerializeField] private TMP_Text txtName;

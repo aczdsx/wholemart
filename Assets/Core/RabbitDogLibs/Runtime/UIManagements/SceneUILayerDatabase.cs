@@ -15,8 +15,6 @@ namespace RabbitDog.UIManagements
         
         protected Dictionary<Type, UILayerData> uiLayerDataDict;
         public Dictionary<Type, UILayerData> UILayerDataDict => uiLayerDataDict;
-        
-        private Dictionary<Type, List<AsyncOperationHandle>> preloadAddressablesDict = new ();
 
         public abstract Sprite GetDimLayerSprite();
         
@@ -34,32 +32,17 @@ namespace RabbitDog.UIManagements
         {
             if (transition == UILayerTransition.EnterFinished)
             {
-                // Retain preload addressables
-                if (!preloadAddressablesDict.ContainsKey(uiLayer.GetType()) &&
-                    uiLayerDataDict.TryGetValue(uiLayer.GetType(), out var data))
+                for (var i = 0; i < uiLayer.PreloadAddressables.Length; i++)
                 {
-                    if (data.PreloadAddressableNames == null)
-                        return;
-
-                    var handles = ListPool<AsyncOperationHandle>.Get();
-                    foreach (var addressableName in data.PreloadAddressableNames)
-                    {
-                        var handle = Addressables.LoadAssetAsync<GameObject>(addressableName);
-                        handles.Add(handle);
-                        preloadAddressablesDict.Add(uiLayer.GetType(), handles);
-                    }
+                    uiLayer.PreloadAddressables[i].LoadAssetAsync();
                 }
             }
             
             if (transition == UILayerTransition.ExitFinished)
             {
-                // Release preload addressables
-                if (preloadAddressablesDict.Remove(uiLayer.GetType(), out var handles))
+                for (var i = 0; i < uiLayer.PreloadAddressables.Length; i++)
                 {
-                    foreach (var handle in handles)
-                    {
-                        handle.Release();
-                    }
+                    uiLayer.PreloadAddressables[i].ReleaseAsset();
                 }
             }
         }

@@ -1,8 +1,9 @@
 using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using UnityEngine;
+using WholeMart;
 
-[RegisterUILayer(UILayerType.Overlay, "Prefabs/UI/Common/TopPanelBar/TopPanelBar.prefab")]
+[RegisterUILayer(UILayerType.Overlay, UILayerAddressConstants.TopPanelBar)]
 public class TopPanelBar : UILayer
 {
     private static int inc;

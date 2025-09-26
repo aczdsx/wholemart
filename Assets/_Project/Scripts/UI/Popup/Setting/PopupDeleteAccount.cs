@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using RabbitDog.UIManagements;
 using UnityEngine;
+using WholeMart;
 using WholeMart.Common;
 
-[RegisterUILayer(UILayerType.Popup, "Prefabs/UI/Popup/PopupDeleteAccount.prefab")]
+[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupDeleteAccount)]
 public class PopupDeleteAccount : UILayer
 {
     [SerializeField] private List<GameObject> goSteps;

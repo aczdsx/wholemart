@@ -4,9 +4,10 @@ using UnityEngine.Events;
 using TMPro;
 using CookApps.Iap;
 using RabbitDog.UIManagements;
+using WholeMart;
 using WholeMart.Common;
 
-[RegisterUILayer(UILayerType.Popup, "Prefabs/UI/Popup/Common/PopupPurchageResult.prefab")]
+[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupPurchaseResult)]
 public class PopupPurchaseResult : UILayer
 {
     [SerializeField] private GameObject goSuccess;

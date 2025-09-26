@@ -2,9 +2,10 @@
 using RabbitDog.UIManagements;
 using TMPro;
 using UnityEngine;
+using WholeMart;
 using WholeMart.Common;
 
-[RegisterUILayer(UILayerType.Popup, "Prefabs/UI/Popup/PopupLobbyHeartBuy.prefab")]
+[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupHeartBuy)]
 public class PopupHeartBuy : UILayer
 {
     [SerializeField] private TMP_Text txtAmount;

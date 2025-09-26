@@ -1,13 +1,17 @@
 using System;
 using RabbitDog.Utility;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 
 namespace RabbitDog.UIManagements
 {
     public abstract class UILayer : CachedMonoBehaviour
     {
         [SerializeField] protected Animator baseAnimator;
-
+        [SerializeField] private AssetReferenceGameObject[] preloadAddressables;
+        
+        public AssetReferenceGameObject[] PreloadAddressables => preloadAddressables;
+        
         protected event Action<UILayer> EnterEndCallback;
         protected internal event Action<UILayer> ExitEndCallback;
 

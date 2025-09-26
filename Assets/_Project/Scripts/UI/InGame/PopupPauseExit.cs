@@ -48,7 +48,7 @@ public struct InGameLoseItem
     }
 }
 
-[RegisterUILayer(UILayerType.Popup, "")]
+[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupPauseExit)]
 public class PopupPauseExit : UILayer
 {
 

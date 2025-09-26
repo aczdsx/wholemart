@@ -4,11 +4,12 @@ using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using TMPro;
 using UnityEngine;
+using WholeMart;
 using WholeMart.Common;
 using WholeMart.InGame;
 using WholeMart.UI;
 
-[RegisterUILayer(UILayerType.Cover, "")]
+[RegisterUILayer(UILayerType.Cover, UILayerAddressConstants.PopupLevelClear)]
 public class PopupLevelClear : UILayer
 {
     [SerializeField] private GameObject LogoPanel;

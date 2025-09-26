@@ -1,5 +1,3 @@
-#if UNITY_EDITOR
-using System.IO;
 using UnityEditor;
 using UnityEngine;
 using UnityEditor.AddressableAssets;
@@ -12,42 +10,41 @@ namespace RabbitDog.Editor
     [InitializeOnLoad]
     internal static class SafeAreaSettingsInstaller
     {
-        private const string DefaultAssetPath = "Assets/_Project/Data/SafeAreaSettings.asset";
         private const string DefaultGroupName = "Data";
 
         static SafeAreaSettingsInstaller()
         {
-            EditorApplication.update += TryInstallOnce; 
+            EditorApplication.update += TryInstallOnce;
         }
 
         private static void TryInstallOnce()
         {
             EditorApplication.update -= TryInstallOnce;
 
-            var so = AssetDatabase.LoadAssetAtPath<SafeAreaSettings>(DefaultAssetPath);
+            var projectFolders = ProjectFolderSettingsProvider.GetOrCreateSettings();
+            var assetPath = ProjectFolderSettingsProvider.BuildChildPath(projectFolders.DataFolderPath, "SafeAreaSettings.asset");
+
+            var so = AssetDatabase.LoadAssetAtPath<SafeAreaSettings>(assetPath);
             if (so == null)
             {
-                EnsureFolders();
+                EnsureFolders(projectFolders);
                 so = ScriptableObject.CreateInstance<SafeAreaSettings>();
-                so.left = 1f; so.right = 1f; so.top = 1f; so.bottom = 1f;
-                AssetDatabase.CreateAsset(so, DefaultAssetPath);
+                so.left = 1f;
+                so.right = 1f;
+                so.top = 1f;
+                so.bottom = 1f;
+                AssetDatabase.CreateAsset(so, assetPath);
                 AssetDatabase.SaveAssets();
-                Debug.Log("RabbitDog: Created default SafeAreaSettings asset.");
+                Debug.Log($"RabbitDog: Created default SafeAreaSettings asset at '{assetPath}'.");
             }
 
             TryMarkAddressable(so);
         }
 
-        private static void EnsureFolders()
+        private static void EnsureFolders(ProjectFolderSettings settings)
         {
-            if (!AssetDatabase.IsValidFolder("Assets/_Project"))
-            {
-                AssetDatabase.CreateFolder("Assets", "_Project");
-            }
-            if (!AssetDatabase.IsValidFolder("Assets/_Project/Data"))
-            {
-                AssetDatabase.CreateFolder("Assets/_Project", "Data");
-            }
+            ProjectFolderSettingsProvider.EnsureFolderHierarchy(settings.RootFolder);
+            ProjectFolderSettingsProvider.EnsureFolderHierarchy(settings.DataFolderPath);
         }
 
         private static void TryMarkAddressable(SafeAreaSettings so)
@@ -91,5 +88,4 @@ namespace RabbitDog.Editor
         }
     }
 }
-#endif
 

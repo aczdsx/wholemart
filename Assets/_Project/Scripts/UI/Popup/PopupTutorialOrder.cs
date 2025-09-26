@@ -1,8 +1,9 @@
 using RabbitDog.UIManagements;
 using UnityEngine;
+using WholeMart;
 using WholeMart.Common;
 
-[RegisterUILayer(UILayerType.Popup, "")]
+[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupTutorialOrder)]
 public class PopupTutorialOrder : UILayer
 {
     [SerializeField] private Animator tutorialAnimator;

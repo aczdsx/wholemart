@@ -3,8 +3,9 @@ using Cysharp.Text;
 using RabbitDog.UIManagements;
 using TMPro;
 using UnityEngine;
+using WholeMart;
 
-[RegisterUILayer(UILayerType.Popup, "Prefabs/UI/Popup/LevelChest/PopupLevelChestOpen.prefab")]
+[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupLevelBoxReward)]
 public class PopupLevelBoxReward : UILayer
 {
     [SerializeField] private Animator levelBoxAnimator;

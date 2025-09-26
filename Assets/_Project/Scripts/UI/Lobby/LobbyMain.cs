@@ -30,7 +30,7 @@ namespace WholeMart.UI
         public int starCount;
     }
     
-    [RegisterUILayer(UILayerType.Cover, "Prefabs/UI/Lobby/LobbyMain.prefab")]
+    [RegisterUILayer(UILayerType.Cover, UILayerAddressConstants.LobbyMain)]
     [RegisterScene("Lobby", "Scenes/Lobby.unity", typeof(LobbyMain))]
     public class LobbyMain : UILayer, IBeginDragHandler, IDragHandler, IEndDragHandler
     {

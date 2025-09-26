@@ -1,4 +1,3 @@
-#if UNITY_EDITOR
 using RabbitDog.Utility;
 using UnityEditor;
 using UnityEngine;
@@ -43,27 +42,31 @@ public static class AddressableAssetMonitor
 
 public class AtlasManagerImportProcessor : AssetPostprocessor
 {
-    static AtlasManagerScriptableObject cachedAtlasManager;
-    static AtlasManagerScriptableObject CachedAtlasManager
+    private static AtlasManagerScriptableObject cachedAtlasManager;
+    private static ProjectFolderSettings projectFolderSettings;
+
+    private static ProjectFolderSettings ProjectFolders => projectFolderSettings ??= ProjectFolderSettingsProvider.GetOrCreateSettings();
+
+    private static string AtlasManagerAssetPath => ProjectFolderSettingsProvider.BuildChildPath(ProjectFolders.DataFolderPath, "AtlasManager.asset");
+
+    private static AtlasManagerScriptableObject CachedAtlasManager
     {
         get
         {
-            cachedAtlasManager ??= AssetDatabase.LoadAssetAtPath<AtlasManagerScriptableObject>("Assets/_Project/Data/AtlasManager.asset");
+            cachedAtlasManager ??= AssetDatabase.LoadAssetAtPath<AtlasManagerScriptableObject>(AtlasManagerAssetPath);
             if (cachedAtlasManager == null)
             {
-                // 폴더 경로 없으면 생성
-                if (!AssetDatabase.IsValidFolder("Assets/_Project"))
-                {
-                    AssetDatabase.CreateFolder("Assets", "_Project");
-                }
-                
-                if (!AssetDatabase.IsValidFolder("Assets/_Project/Data"))
-                {
-                    AssetDatabase.CreateFolder("Assets/_Project", "Data");
-                }
-                AssetDatabase.CreateAsset(AtlasManagerScriptableObject.CreateInstance<AtlasManagerScriptableObject>(), "Assets/_Project/Data/AtlasManager.asset");
+                ProjectFolderSettingsProvider.EnsureFolderHierarchy(ProjectFolders.RootFolder);
+                ProjectFolderSettingsProvider.EnsureFolderHierarchy(ProjectFolders.DataFolderPath);
+
+                cachedAtlasManager = ScriptableObject.CreateInstance<AtlasManagerScriptableObject>();
+                AssetDatabase.CreateAsset(cachedAtlasManager, AtlasManagerAssetPath);
+                AssetDatabase.SaveAssets();
+                Debug.Log($"RabbitDog: Created default AtlasManager asset at '{AtlasManagerAssetPath}'.");
             }
-            return cachedAtlasManager ??= AssetDatabase.LoadAssetAtPath<AtlasManagerScriptableObject>("Assets/_Project/Data/AtlasManager.asset");
+
+            cachedAtlasManager = AssetDatabase.LoadAssetAtPath<AtlasManagerScriptableObject>(AtlasManagerAssetPath);
+            return cachedAtlasManager;
         }
     }
 
@@ -187,4 +190,3 @@ public class AtlasManagerImportProcessor : AssetPostprocessor
     }
 }
 }
-#endif

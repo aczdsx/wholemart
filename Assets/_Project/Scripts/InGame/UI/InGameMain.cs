@@ -13,7 +13,7 @@ using WholeMart.InGame.Tutorial;
 
 namespace WholeMart.InGame.UI
 {
-    [RegisterUILayer(UILayerType.Cover, "Prefabs/UI/InGame/InGameMain.prefab")]
+    [RegisterUILayer(UILayerType.Cover, UILayerAddressConstants.InGameMain)]
     [RegisterScene("InGame", "Scenes/InGame.unity", typeof(InGameMain))]
     public class InGameMain : UILayer
     {

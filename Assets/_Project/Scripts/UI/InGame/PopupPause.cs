@@ -1,9 +1,10 @@
 using RabbitDog.UIManagements;
 using RabbitDog.Utility;
+using WholeMart;
 using WholeMart.InGame;
 using WholeMart.UI;
 
-[RegisterUILayer(UILayerType.Popup, "")]
+[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupPause)]
 public class PopupPause : UILayer
 {
     private InGameContext context;

@@ -2,6 +2,7 @@
 using RabbitDog.UIManagements;
 using TMPro;
 using UnityEngine;
+using WholeMart;
 using WholeMart.Common;
 
 public static class SettingOptions
@@ -64,7 +65,7 @@ public static class SettingOptions
     }
 }
 
-[RegisterUILayer(UILayerType.Popup, "Prefabs/UI/Popup/PopupSetting.prefab")]
+[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupSetting)]
 public class PopupSetting : UILayer
 {
     [SerializeField] private BMButton btnBGM;

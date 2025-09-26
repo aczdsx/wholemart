@@ -1,5 +1,4 @@
 using System.Linq;
-using RabbitDog.UIExtensions;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;

@@ -3,9 +3,10 @@ using RabbitDog.UIManagements;
 using UnityEngine;
 using UnityEngine.Events;
 using TMPro;
+using WholeMart;
 using WholeMart.Common;
 
-[RegisterUILayer(UILayerType.Modal, "Prefabs/UI/Popup/Common/PopupCommon.prefab")]
+[RegisterUILayer(UILayerType.Modal, "")]
 public class PopupCommon : UILayer
 {
     private class PopupCommonParam
