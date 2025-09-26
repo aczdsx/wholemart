@@ -1,3 +1,4 @@
+using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using UnityEngine;
 using WholeMart.StateMachine;
@@ -19,14 +20,10 @@ namespace WholeMart.InGame.State
         }
 
         public async Awaitable StateStartAsync()
-        {
-            // var awaitable = _context.BattleData.ClearStage();
+        { 
             await Awaitable.WaitForSecondsAsync(1.5f);
-            // await awaitable;
-
             InGameSnapshotStorage.Delete(_context.CurrentLevel);
-
-            // PopupManager.Show(ePopupType.BATTLE_CLEAR).ContinueWith((p, self) => p.CastObj<PopupBattleClear_WholeMart>().SetData(self._context), this);
+            SceneUILayerManager.Instance.PushUILayerAsync<PopupLevelClear>(_context).Forget();
         }
 
         public override void StateRunning(float dt)

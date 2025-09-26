@@ -179,6 +179,7 @@ namespace WholeMart.InGame
             {
                 basicData.AddWinStreak();
             }
+            basicData.AddLevelBoxCount(1);
         }
         
         public static void InGameFailProcess(InGameContext context)

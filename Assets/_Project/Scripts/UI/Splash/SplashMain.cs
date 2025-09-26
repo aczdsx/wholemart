@@ -34,5 +34,7 @@ public class SplashMain : UILayer
         await SceneTransition.FadeInAsync();
         SceneLoading.GoToNextScene("Lobby");
     }
+
+    protected override void OnBackButton(ref bool offPrevUI) { }
 }
 
