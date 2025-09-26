@@ -41,7 +41,7 @@ public class PopupDeleteAccount : UILayer
 
         foreach (var btn in btns)
         {
-            btn.SetClickDisabled(false);
+            btn.SetClickableState(true);
         }
     }
 }

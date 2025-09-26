@@ -13,12 +13,12 @@ namespace WholeMart.Common
             _swappers.AddRange(GetComponentsInChildren<SimpleSwapper>(true));
         }
 
-        public override void SetClickDisabled(bool disabled)
+        public override void SetClickableState(bool enabled)
         {
-            base.SetClickDisabled(disabled);
+            base.SetClickableState(enabled);
             foreach (var swapper in _swappers)
             {
-                swapper.Swap(disabled ? SimpleSwapType.Disabled : SimpleSwapType.Normal);
+                swapper.Swap(enabled ? SimpleSwapType.Normal : SimpleSwapType.Disabled);
             }
         }
     }

@@ -61,3 +61,4 @@ namespace RabbitDog.CypherPrefs
         }
     }
 }
+

@@ -14,7 +14,7 @@ public class PopupTutorialOrder : UILayer
         base.OnPreEnter(param);
         animationEventHandler.OnEvent += AnimationCallback;
         tutorialAnimator.Play("Ingame_Order 0");
-        continueButton.SetClickDisabled(true);
+        continueButton.SetClickableState(false);
     }
 
     protected override void OnPreExit()
@@ -25,6 +25,6 @@ public class PopupTutorialOrder : UILayer
 
     private void AnimationCallback(string eventName)
     {
-        continueButton.SetClickDisabled(false);
+        continueButton.SetClickableState(true);
     }
 }

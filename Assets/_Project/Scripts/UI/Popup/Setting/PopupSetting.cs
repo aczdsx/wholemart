@@ -139,11 +139,11 @@ public class PopupSetting : UILayer
     private void UpdateView()
     {
         //컨디션 체크
-        btnBGM.SetClickDisabled(!SettingOptions.IsBGM);
-        btnSFX.SetClickDisabled(!SettingOptions.IsSFX);
-        btnVibrate.SetClickDisabled(!SettingOptions.IsVibrate);
-        btnAlarm.SetClickDisabled(!SettingOptions.IsAlarm);
-        btnHint.SetClickDisabled(!SettingOptions.IsHint);
+        btnBGM.SetClickableState(SettingOptions.IsBGM);
+        btnSFX.SetClickableState(SettingOptions.IsSFX);
+        btnVibrate.SetClickableState(SettingOptions.IsVibrate);
+        btnAlarm.SetClickableState(SettingOptions.IsAlarm);
+        btnHint.SetClickableState(SettingOptions.IsHint);
 
         // txtUID.text = string.Empty;// $"UID : {.Uid}";
 

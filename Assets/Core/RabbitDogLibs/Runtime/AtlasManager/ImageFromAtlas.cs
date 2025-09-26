@@ -4,18 +4,11 @@ using UnityEngine.UI;
 
 namespace RabbitDog
 {
-    public class ImageFromAtlas : CachedMonoBehaviour
+    public class ImageFromAtlas : Image
     {
-        [SerializeField] private Image image;
         private CancellationTokenSource cts;
         private string spriteName;
-
-        private void Awake()
-        {
-            if (image == null)
-                image = GetComponent<Image>();
-        }
-
+        
         protected override void OnDestroy()
         {
             base.OnDestroy();
@@ -26,7 +19,7 @@ namespace RabbitDog
             if (string.IsNullOrEmpty(spriteName))
                 return;
             AtlasManager.Instance.UnloadSprite(spriteName);
-            spriteName = null;
+            this.spriteName = null;
         }
 
         public async Awaitable SetSprite(string spriteName)
@@ -52,7 +45,7 @@ namespace RabbitDog
             }
 
             this.spriteName = spriteName;
-            image.sprite = sprite;
+            this.sprite = sprite;
         }
     }
 }
