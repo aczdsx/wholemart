@@ -9,7 +9,13 @@ namespace RabbitDog
         [SerializeField] private Image image;
         private CancellationTokenSource cts;
         private string spriteName;
-        
+
+        private void Awake()
+        {
+            if (image == null)
+                image = GetComponent<Image>();
+        }
+
         protected override void OnDestroy()
         {
             base.OnDestroy();

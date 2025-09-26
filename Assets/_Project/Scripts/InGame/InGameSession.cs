@@ -35,7 +35,7 @@ namespace WholeMart.InGame
         private static InGameEnterInfo enterInfo;
         private static async Awaitable StartSceneInternal()
         {
-            SceneTransition.Create<SceneTransition_FadeInOut>();
+            SceneTransition.Create<SceneTransition_Image>(SceneTransition_Image.LoadingImagePath);
             await SceneTransition.FadeInAsync();
             SceneLoading.GoToNextScene("InGame", new SceneLoadingEventReceiver(OnLoading, OnNextSceneLoaded), enterInfo);
         }
@@ -199,7 +199,7 @@ namespace WholeMart.InGame
         public static async Awaitable EndScene(LobbyEnterInfo lobbyEnterInfo)
         {
             GameObjectPoolManager.Clear();
-            SceneTransition.Create<SceneTransition_FadeInOut>();
+            SceneTransition.Create<SceneTransition_Image>(SceneTransition_Image.LoadingImagePath);
             await SceneTransition.FadeInAsync();
             
             

@@ -3,6 +3,7 @@ using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using UnityEngine.AddressableAssets;
 using WholeMart;
+using WholeMart.UI;
 
 [RegisterUILayer(UILayerType.Cover, "Prefabs/UI/Splash/SplashMain.prefab")]
 [RegisterScene("Splash", "Scenes/Splash.unity", typeof(SplashMain))]
@@ -31,7 +32,7 @@ public class SplashMain : UILayer
         TimerManager.Instance.Initialize(new TimerDataSourceImpl());
         await TopPanelSingleUseHelper.Instance.Initialize("Prefabs/UI/Common/TopPanelBar/TopPanelContainer.prefab");
         
-        SceneTransition.Create<SceneTransition_FadeInOut>();
+        SceneTransition.Create<SceneTransition_Image>(SceneTransition_Image.TitleImagePath);
         await SceneTransition.FadeInAsync();
         SceneLoading.GoToNextScene("Lobby");
     }
