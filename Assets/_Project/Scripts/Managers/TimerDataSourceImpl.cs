@@ -1,6 +1,7 @@
 using System;
 using MemoryPack;
 using RabbitDog.CypherPrefs;
+using WholeMart.Common;
 
 [MemoryPackable]
 public partial class TimerData
@@ -23,8 +24,8 @@ public class TimerDataSourceImpl : Preference<TimerType, TimerData>, ITimerDataS
             return true;
         }
         
-        startTime = timerData.StartTimeUnix.ToDate();
-        endTime = timerData.EndTimeUnix.ToDate();
+        startTime = timerData.StartTimeUnix.ToDateTime();
+        endTime = timerData.EndTimeUnix.ToDateTime();
         return false;
     }
 
@@ -34,16 +35,16 @@ public class TimerDataSourceImpl : Preference<TimerType, TimerData>, ITimerDataS
     
         if (timerData != null)
         {
-            timerData.StartTimeUnix = startTime.ToUnixTimestamp();
-            timerData.EndTimeUnix = endTime.ToUnixTimestamp();
+            timerData.StartTimeUnix = startTime.ToLongTimestamp();
+            timerData.EndTimeUnix = endTime.ToLongTimestamp();
             isDirty = true;
         }
         else
         {
             SetData(type, new TimerData
             {
-                StartTimeUnix = startTime.ToUnixTimestamp(),
-                EndTimeUnix = endTime.ToUnixTimestamp()
+                StartTimeUnix = startTime.ToLongTimestamp(),
+                EndTimeUnix = endTime.ToLongTimestamp()
             });
         }
         Save();

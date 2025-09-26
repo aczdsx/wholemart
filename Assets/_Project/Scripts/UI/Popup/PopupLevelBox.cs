@@ -1,19 +1,21 @@
-// using System.Collections.Generic;
-// using System.Linq;
-// using UnityEngine;
-// using WholeMart.Common;
-//
-// public class PopupLevelBox : PopupBase
-// {
-//     [SerializeField] private UICustomSlider slider;
-//
-//     public override void Show()
-//     {
-//         base.Show();
-//
-//         int levelBoxStep = PDManager.Data.Info.LevelBoxStep;
-//         var levelBoxSpec = Facade.Spec.LevelBox.All.First(x => !x.is_ad && x.box_step == levelBoxStep);
-//         var count = PDManager.Data.Info.LevelBoxCount;
-//         slider.SetValue(count, levelBoxSpec.need_asset_value);
-//     }
-// }
+using System.Linq;
+using RabbitDog.UIManagements;
+using UnityEngine;
+using WholeMart;
+using WholeMart.Common;
+
+[RegisterUILayer(UILayerType.Popup, "Prefabs/UI/Popup/Lobby_LevelChest/PopupLevelChest.prefab")]
+public class PopupLevelBox : UILayer
+{
+    [SerializeField] private BMSlider slider;
+
+    protected override void OnPreEnter(object param)
+    {
+        base.OnPreEnter(param);
+        var basicData = UserDataManager.Instance.GetBasicData();
+        int levelBoxStep = basicData.LevelBoxStep;
+        var levelBoxSpec = SpecDataManager.Instance.SpecLevelBox.All.First(x => x.box_step == levelBoxStep);
+        var count = basicData.LevelBoxCount;
+        slider.SetValue(count, levelBoxSpec.need_asset_value);
+    }
+}

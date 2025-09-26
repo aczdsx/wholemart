@@ -259,6 +259,24 @@ namespace WholeMart
         public RewardType RewardType { get; }
         public int RewardId { get; }
         public long RewardAmount { get; }
+        string SpriteName 
+        {
+            get
+            {
+                if (RewardType == RewardType.Asset)
+                {
+                    return ((AssetType)RewardId).GetSpriteName();
+                }
+                
+                if (RewardType == RewardType.Buff)
+                {
+                    var buff = SpecDataManager.Instance.SpecBuff.Get(RewardId);
+                    return buff.asset_type.GetSpriteName();
+                }
+
+                return null;
+            }
+        }
     }
 
     public interface IAsset

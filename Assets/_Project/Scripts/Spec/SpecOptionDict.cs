@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using UnityEngine;
+using WholeMart.Common;
 
 namespace WholeMart
 {
@@ -91,7 +92,7 @@ namespace WholeMart
         public static int ChallengePeriodDay => challengePeriodDay ??= GetOptionFromSpec_Int("CHALLENGE_PERIOD_DAY", 3);
 
         private static int? challengeStartDate;
-        public static DateTime ChallengeStartDate => (challengeStartDate ??= GetOptionFromSpec_Int("CHALLENGE_START_DATE", 0)).ToDate();
+        public static DateTime ChallengeStartDate => (challengeStartDate ??= GetOptionFromSpec_Int("CHALLENGE_START_DATE", 0)).ToDateTime();
 
         #region GetMethods
         

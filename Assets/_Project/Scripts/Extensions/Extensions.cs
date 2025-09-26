@@ -40,11 +40,6 @@ namespace WholeMart.Common
             return Epoch.AddSeconds(value);
         }
 
-        // public static DateTime ToDateTime(this ObfuscatorInt value)
-        // {
-        //     return Epoch.AddSeconds(value);
-        // }
-
         public static long ToLongTimestamp(this DateTime value)
         {
             TimeSpan elapsedTime = value - Epoch;
@@ -56,11 +51,6 @@ namespace WholeMart.Common
             return Epoch.AddMilliseconds(value);
         }
 
-        // public static DateTime ToDateTime(this ObfuscatorLong value)
-        // {
-        //     return Epoch.AddMilliseconds(value);
-        // }
-    
         public static string RemainingTime(this DateTime value)
         {
             var timeSpan = value - ServerTime.GetServerTime();
@@ -70,6 +60,96 @@ namespace WholeMart.Common
                 return ZString.Format("{0}h", timeSpan.Hours);
             return ZString.Format("{0}m", timeSpan.Minutes);
         }
+        
+    /// <summary>
+    /// 초 혹은 TimeSpan을 남은 시간 디스플레이용 시간으로 바꿔줌
+    /// </summary>
+    /// <param name="unixSeconds"></param>
+    /// <returns></returns>
+    public static string ToLeftTimeStringCommon(this long unixSeconds, bool useShort = true)
+    {
+        return TimeSpan.FromSeconds(unixSeconds).ToLeftTimeStringCommon(useShort);
+    }
+
+    public static string ToLeftTimeStringCommon(this TimeSpan leftTimeSpan, bool useShort = true)
+    {
+        string result;
+        if (leftTimeSpan.Days > 0)
+        {
+            var daysString = useShort ? "LeftTime_Days_Short".Localize(leftTimeSpan.Days) : "LeftTime_Days_Long".Localize(leftTimeSpan.Days);
+            var hoursString = useShort ? "LeftTime_Hours_Short".Localize(leftTimeSpan.Hours) : "LeftTime_Hours_Long".Localize(leftTimeSpan.Hours);
+            result = ZString.Format("{0} {1}", daysString, hoursString);
+        }
+        else if (leftTimeSpan.Days > 0 && leftTimeSpan.Hours == 0)
+        {
+            var daysString = useShort ? "LeftTime_Days_Short".Localize(leftTimeSpan.Days) : "LeftTime_Days_Long".Localize(leftTimeSpan.Days);
+            result = ZString.Format("{0}", daysString);
+        }
+        else
+        {
+            result = ToLeftTimeStringHHMMSS(leftTimeSpan);
+        }
+
+        return result;
+    }
+
+    public static string ToLeftTimeStringForItem(this int seconds, bool useShort = true)
+    {
+        return TimeSpan.FromSeconds(seconds).ToLeftTimeStringForItem(useShort);
+    }
+
+    public static string ToLeftTimeStringForItem(this TimeSpan leftTimeSpan, bool useShort = true)
+    {
+        string result;
+        var totalHours = (int) leftTimeSpan.TotalHours;
+        if (totalHours > 0 && leftTimeSpan.Minutes == 0)
+        {
+            var hourString = useShort ? "LeftTime_Hours_Short".Localize(totalHours) : "LeftTime_Hours_Long".Localize(totalHours);
+            result = ZString.Format("{0}", hourString);
+        }
+        else if (totalHours > 0)
+        {
+            var hourString = useShort ? "LeftTime_Hours_Short".Localize(totalHours) : "LeftTime_Hours_Long".Localize(totalHours);
+            var minuteString = useShort ? "LeftTime_Minutes_Short".Localize(leftTimeSpan.Minutes) : "LeftTime_Minutes_Long".Localize(leftTimeSpan.Minutes);
+            result = ZString.Format("{0} {1}", hourString, minuteString);
+        }
+        else if (leftTimeSpan.Minutes == 0)
+        {
+            var secondString = useShort ? "LeftTime_Seconds_Short".Localize(leftTimeSpan.Seconds) : "LeftTime_Seconds_Long".Localize(leftTimeSpan.Seconds);
+            result = ZString.Format("{0}", secondString);
+        }
+        else if (leftTimeSpan.Seconds == 0)
+        {
+            var minuteString = useShort ? "LeftTime_Minutes_Short".Localize(leftTimeSpan.Minutes) : "LeftTime_Minutes_Long".Localize(leftTimeSpan.Minutes);
+            result = ZString.Format("{0}", minuteString);
+        }
+        else
+        {
+            var minuteString = useShort ? "LeftTime_Minutes_Short".Localize(leftTimeSpan.Minutes) : "LeftTime_Minutes_Long".Localize(leftTimeSpan.Minutes);
+            var secondString = useShort ? "LeftTime_Seconds_Short".Localize(leftTimeSpan.Seconds) : "LeftTime_Seconds_Long".Localize(leftTimeSpan.Seconds);
+            result = ZString.Format("{0} {1}", minuteString, secondString);
+        }
+
+        return result;
+    }
+
+    public static string ToLeftTimeStringHHMMSS(this long unixSeconds)
+    {
+        return TimeSpan.FromSeconds(unixSeconds).ToLeftTimeStringHHMMSS();
+    }
+
+    public static string ToLeftTimeStringHHMMSS(this TimeSpan leftTimeSpan)
+    {
+        if (leftTimeSpan.TotalHours > 1)
+        {
+            return $"{(int) leftTimeSpan.TotalHours:00}:{leftTimeSpan.Minutes:00}:{leftTimeSpan.Seconds:00}";
+        }
+        else
+        {
+            return $"{(int) leftTimeSpan.TotalMinutes:#00}:{leftTimeSpan.Seconds:00}";
+        }
+    }
+
     }
 
     public static class EnumExtensions
@@ -102,6 +182,11 @@ namespace WholeMart.Common
         public static string Localize(this string key)
         {
             return key;
+        }
+        
+        public static string Localize<T>(this string key, T arg1)
+        {
+            return ZString.Format(key.Localize(), arg1);
         }
     }
 }

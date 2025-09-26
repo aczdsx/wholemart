@@ -4,8 +4,9 @@ using UnityEngine.UI;
 
 namespace RabbitDog
 {
-    public class ImageFromAtlas : Image
+    public class ImageFromAtlas : CachedMonoBehaviour
     {
+        [SerializeField] private Image image;
         private CancellationTokenSource cts;
         private string spriteName;
         
@@ -19,7 +20,7 @@ namespace RabbitDog
             if (string.IsNullOrEmpty(spriteName))
                 return;
             AtlasManager.Instance.UnloadSprite(spriteName);
-            this.spriteName = null;
+            spriteName = null;
         }
 
         public async Awaitable SetSprite(string spriteName)
@@ -45,7 +46,7 @@ namespace RabbitDog
             }
 
             this.spriteName = spriteName;
-            this.sprite = sprite;
+            image.sprite = sprite;
         }
     }
 }

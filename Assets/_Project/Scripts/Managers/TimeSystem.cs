@@ -12,6 +12,7 @@ using UnityEngine;
 using CookApps.Obfuscator;
 using RabbitDog;
 using R3;
+using WholeMart.Common;
 
 public sealed class TimeSystem : Singleton<TimeSystem>
 {
@@ -40,7 +41,7 @@ public sealed class TimeSystem : Singleton<TimeSystem>
     /// <summary>
     /// UTC+10 기준 파라미터
     /// </summary>
-    internal long CurrentUnixTimestampUtc10 => CurrentTimeUtc10.ToUnixTimestamp();
+    internal long CurrentUnixTimestampUtc10 => CurrentTimeUtc10.ToLongTimestamp();
     internal DateTime TodayUtc10 => CurrentTimeUtc10.Date;
     internal DateTime NextDayUtc10 => TodayUtc10.AddDays(1).Date;
     internal TimeSpan RemainTimeToNextDayUtc10 => NextDayUtc10 - CurrentTimeUtc10; // UTC+10기준, 다음날까지 남은 시간
@@ -64,7 +65,7 @@ public sealed class TimeSystem : Singleton<TimeSystem>
     /// <summary>
     /// UTC 기준 파라미터
     /// </summary>
-    internal long CurrentUnixTimestamp => CurrentTime.ToUnixTimestamp();
+    internal long CurrentUnixTimestamp => CurrentTime.ToLongTimestamp();
     internal DateTime Today => CurrentTime.Date;
     //internal DateTime NextDay => Today.AddDays(1).Date;
     //internal TimeSpan RemainTimeToNextDay => NextDay - CurrentTime; // 다음날까지 남은 시간
