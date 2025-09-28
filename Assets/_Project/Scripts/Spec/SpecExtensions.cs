@@ -106,6 +106,42 @@ namespace WholeMart
             };
         }
         
+        public static bool IsBuffType(this AssetType assetType)
+        {
+            return assetType switch
+            {
+                AssetType.MaxHeart => true,
+                AssetType.InfiniteHeart => true,
+                AssetType.InfinitePreBooster1 => true,
+                AssetType.InfinitePreBooster2 => true,
+                _ => false,
+            };
+        }
+
+        public static AssetType GetBuffTargetType(this AssetType assetType)
+        {
+            return assetType switch
+            {
+                AssetType.MaxHeart => AssetType.Heart,
+                AssetType.InfiniteHeart => AssetType.Heart,
+                AssetType.InfinitePreBooster1 => AssetType.PreBooster1,
+                AssetType.InfinitePreBooster2 => AssetType.PreBooster2,
+                _ => AssetType.None,
+            };
+        }
+
+        public static TimerType GetBuffTimerType(this AssetType assetType)
+        {
+            return assetType switch
+            {
+                AssetType.MaxHeart => TimerType.IncrementHeart,
+                AssetType.InfiniteHeart => TimerType.InfiniteHeartTimer,
+                AssetType.InfinitePreBooster1 => TimerType.InfiniteReadyRocketTimer,
+                AssetType.InfinitePreBooster2 => TimerType.InfiniteReadySandglassTimer,
+                _ => TimerType.None,
+            };
+        }
+
         public static bool IsBoosterType(this AssetType assetType)
         {
             return assetType switch
@@ -115,7 +151,7 @@ namespace WholeMart
                 _ => false,
             };
         }
-        
+
         public static bool IsInGameItemType(this AssetType assetType)
         {
             return assetType switch
@@ -170,6 +206,10 @@ namespace WholeMart
         
         public static string GetSpriteName(this AssetType assetType)
         {
+            if (assetType.IsBuffType())
+            {
+                assetType = assetType.GetBuffTargetType();
+            }
             var all = SpecDataManager.Instance.SpecAssetInfo.All;
             SpecAssetInfo spec = null;
             for (var i = 0; i < all.Count; i++)
@@ -273,13 +313,6 @@ namespace WholeMart
                 {
                     return ((AssetType)RewardId).GetSpriteName();
                 }
-                
-                if (RewardType == RewardType.Buff)
-                {
-                    var buff = SpecDataManager.Instance.SpecBuff.Get(RewardId);
-                    return buff.asset_type.GetSpriteName();
-                }
-
                 return null;
             }
         }

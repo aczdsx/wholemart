@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using RabbitDog.UIExtensions;
+using RabbitDog.UIManagements;
 using UnityEngine;
 using UnityEngine.Pool;
 using WholeMart;
@@ -18,12 +19,12 @@ public class ShopView : MonoBehaviour
 
     private void OnEnable()
     {
-        // IAPManager.Inst.OnProcessDone.AddListener(InitView);
+        CookAppsIapWrapper.OnPurchaseSuccess += OnAfterPurchase;
     }
 
     private void OnDisable()
     {
-        // IAPManager.Inst.OnProcessDone.RemoveListener(InitView);
+        CookAppsIapWrapper.OnPurchaseSuccess -= OnAfterPurchase;
     }
 
     private ObjectPool<GameObject> tableViewPool;
@@ -113,7 +114,7 @@ public class ShopView : MonoBehaviour
 
         if (_isFolded)
         {
-            _specs = SpecDataManager.Instance.SpecShop.All.Where(x => x.CanPurchase() && x.sort_order % 10 < 2).OrderBy(x => x.sort_order).ToList();
+            _specs = SpecDataManager.Instance.SpecShop.All.Where(x => x.CanPurchase() && x.sort_order % 10 < 3).OrderBy(x => x.sort_order).ToList();
         }
         else
         {
@@ -121,39 +122,33 @@ public class ShopView : MonoBehaviour
         }
     }
 
-    private void OnBuyDone(SpecShop shopInfo)
+    private void OnAfterPurchase(string productId)
     {
-        // var rewardBundle = new RewardBundle();
-        //
-        // foreach (var (spec, amount) in ShopManager.Inst.GetReward(shopInfo.shop_id))
-        // {
-        //     rewardBundle.Add((eItem) spec.ItemId, amount);
-        // }
-        //
-        // InitView();
-        //
-        // if (_isShowSequence)
-        // {
-        //     if (shopInfo.purchase_type is eShopPurchaseType.FREE or eShopPurchaseType.AD)
-        //     {
-        //         var droppedItems = DroppedItemManager.Inst.CreateFloatingLightSmall(eItem.GOLD, 20, true, trShopCenter, trGold, onComplete: () =>
-        //         {
-        //             //커런시 뷰 언락
-        //             UICurrencyView.Unlock();
-        //             FeedBackManager.HapticLobbyClick();
-        //         });
-        //     }
-        //     else
-        //     {
-        //         ItemSystem.ShowLobbyDropReward(rewardBundle).Forget();
-        //     }
-        // }
-        // else
-        // {
-        //     PopupManager.Show(ePopupType.SHOP_REWARD).ContinueWith(p => p.CastObj<PopupShopReward>().SetData(rewardBundle));
-        //     UICurrencyView.Unlock();
-        //
-        //     PopupManager.Hide(ePopupType.SHOP);
-        // }
+        var shopInfo = SpecDataManager.Instance.GetSpecShopByProductId(productId);
+        var rewardBundle = new RewardBundle();
+        var rewards = shopInfo.RewardGroups;
+        for (var i = 0; i < rewards.Count; i++)
+        {
+            rewardBundle.Add(rewards[i], rewards[i].RewardAmount);
+        }
+
+        InitView();
+        
+        // 연출
+        if (_isShowSequence)
+        {
+            if (shopInfo.group is ShopGroupType.CoinPack)
+            {
+                // 코인팩은 바로 보여주기
+            }
+            else
+            {
+                // 그 외에는 로비로 가서 띄우기
+            }
+        }
+        else
+        {
+            // SceneUILayerManager.Instance.PushUILayerAsync<PopupShopReward>(rewardBundle);
+        }
     }
 }

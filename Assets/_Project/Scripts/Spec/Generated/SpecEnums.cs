@@ -20,8 +20,7 @@ namespace WholeMart
     {
         None = 0,
         Asset = 1,
-        Buff = 2,
-        Booster = 3,
+        Booster = 2,
     }
 
     public enum AssetType
@@ -44,6 +43,10 @@ namespace WholeMart
         Paint = 15,
         LevelBoxPoint = 16,
         ColorBoxPoint = 17,
+        MaxHeart = 18,
+        InfiniteHeart = 19,
+        InfinitePreBooster1 = 20,
+        InfinitePreBooster2 = 21,
         GameClear = 99,
     }
 

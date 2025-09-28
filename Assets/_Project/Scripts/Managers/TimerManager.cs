@@ -12,6 +12,7 @@ public interface ITimerDataSource {
 }
 
 public enum TimerType {
+    None,
     InfiniteHeartTimer,
     InfiniteReadyRocketTimer,
     InfiniteReadySandglassTimer,

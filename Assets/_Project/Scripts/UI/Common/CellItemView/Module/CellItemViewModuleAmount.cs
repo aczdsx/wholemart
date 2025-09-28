@@ -17,39 +17,35 @@ public class CellItemViewModuleAmount : CellItemViewModuleBase
     {
         base.Init(data);
 
-        switch (data.Reward.RewardType)
+        if (data.Reward.RewardType == RewardType.Asset && 
+            (data.Reward.RewardId is (int)AssetType.InfiniteHeart or (int)AssetType.InfinitePreBooster1 or (int)AssetType.InfinitePreBooster2))
         {
-            case RewardType.Buff:
-                {
-                    var amount = (int)data.Amount;
-                    if (goTime != null)
-                    {
-                        txtAmount.gameObject.SetActive(false);
-                        goTime.SetActive(true);
+            var amount = (int)data.Amount;
+            if (goTime != null)
+            {
+                txtAmount.gameObject.SetActive(false);
+                goTime.SetActive(true);
 
-                        txtTime.text = amount.ToLeftTimeStringForItem();
-                    }
-                    else
-                    {
-                        txtAmount.gameObject.SetActive(true);
-                        txtAmount.text = amount.ToLeftTimeStringForItem();
-                    }
-                    break;
-                }
-            default:
-                {
-                    txtAmount.gameObject.SetActive(true);
-                    if (goTime != null) goTime.SetActive(false);
+                txtTime.text = amount.ToLeftTimeStringForItem();
+            }
+            else
+            {
+                txtAmount.gameObject.SetActive(true);
+                txtAmount.text = amount.ToLeftTimeStringForItem();
+            }
 
-                    txtAmount.gameObject.SetActive(true);
-                    if (data.Reward.RewardType == RewardType.Asset && data.Reward.RewardId == (int)AssetType.Coin)
-                        txtAmount.SetText(data.Amount);
-                    else if (data.Amount > 1)
-                        txtAmount.SetTextFormat("x{0}", data.Amount);
-                    else
-                        txtAmount.gameObject.SetActive(false);
-                    break;
-                }
+            return;
         }
+
+        txtAmount.gameObject.SetActive(true);
+        if (goTime != null) goTime.SetActive(false);
+
+        txtAmount.gameObject.SetActive(true);
+        if (data.Reward.RewardType == RewardType.Asset && data.Reward.RewardId == (int)AssetType.Coin)
+            txtAmount.SetText(data.Amount);
+        else if (data.Amount > 1)
+            txtAmount.SetTextFormat("x{0}", data.Amount);
+        else
+            txtAmount.gameObject.SetActive(false);
     }
 }

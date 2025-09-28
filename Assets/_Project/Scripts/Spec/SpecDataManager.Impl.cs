@@ -62,5 +62,18 @@ namespace WholeMart
             Check_Challenge();
             return _dataDicByChallengeId.Count;
         }
+        
+        public SpecShop GetSpecShopByProductId(string productId)
+        {
+            for (var i = 0; i < SpecShop.All.Count; i++)
+            {
+                if (SpecShop.All[i].product_id == productId)
+                {
+                    return SpecShop.All[i];
+                }
+            }
+
+            return null;
+        }
     }
 }

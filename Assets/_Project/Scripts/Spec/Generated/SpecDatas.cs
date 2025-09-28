@@ -115,16 +115,6 @@ namespace WholeMart
     }
 
     [GeneratorSpecData]
-    public partial class SpecBuff
-    {
-        /// #Menu
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public global::WholeMart.AssetType asset_type;
-        public int buff_value;
-    }
-
-    [GeneratorSpecData]
     public partial class SpecInstantShop
     {
         /// #Menu

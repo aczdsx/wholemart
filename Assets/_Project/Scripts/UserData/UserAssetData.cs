@@ -125,16 +125,38 @@ namespace WholeMart
             return true;
         }
         
+        public void AddReward(IReward reward)
+        {
+            if (reward.RewardType == RewardType.Asset)
+            {
+                var assetType = (AssetType)reward.RewardId;
+                AddAsset(assetType, (int)reward.RewardAmount);
+            }
+        }
+        
         public void AddAsset(AssetType assetType, int amount)
         {
             if (amount <= 0)
                 return;
             
-            var asset = GetAsset(assetType);
-            asset.Amount += amount;
-            if (asset.AssetType == AssetType.Coin)
+            UserAsset asset = null;
+            if (assetType.IsBuffType())
             {
-                asset.Extra += amount; // 누적 코인 수익
+                asset = GetAsset(assetType.GetBuffTargetType());
+                var timerType = assetType.GetBuffTimerType();
+                if (timerType != TimerType.None)
+                {
+                    TimerManager.Instance.AddTimer(timerType, amount);
+                }
+            }
+            else
+            {
+                asset = GetAsset(assetType);
+                asset.Amount += amount;
+                if (asset.AssetType == AssetType.Coin)
+                {
+                    asset.Extra += amount; // 누적 코인 수익
+                }
             }
             OnAssetDataChanged?.Invoke(asset);
             isDirty = true;

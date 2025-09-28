@@ -23,19 +23,14 @@ public class ShopProduct : CachedMonoBehaviour
 
     private async UniTask Purchase()
     {
-        SpecShop specShop = SpecDataManager.Instance.SpecShop.Get(spec.ShopId);
-        (bool isSuccess, PurchaseResult result) = await CookAppsIapWrapper.Instance.PurchaseProduct(specShop.product_id, specShop.price);
+        (bool isSuccess, PurchaseResult result) = await CookAppsIapWrapper.Instance.PurchaseProduct(spec.product_id, spec.price);
         if (isSuccess)
         {
-            // var rewards = new (RewardType, int)[specShop.RewardGroups.Count];
-            // for (var i = 0; i < specShop.ShopRewards.Count; i++)
-            // {
-            //     SpecShop.ShopReward reward = specShop.ShopRewards[i];
-            //     UserDataManager.UserWallet.AddItem(reward.item, reward.count);
-            //     rewards[i] = ((RewardType) (int) reward.item, reward.count);
-            // }
-
-            // UpdateUI();
+            for (var i = 0; i < spec.RewardGroups.Count; i++)
+            {
+                var assetData = UserDataManager.Instance.GetAssetData();
+                assetData.AddReward(spec.RewardGroups[i]);
+            }
         }
     }
 }
