@@ -18,7 +18,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &6425687835537183110
 RectTransform:
   m_ObjectHideFlags: 0
@@ -245,7 +245,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2132871722462282167
 RectTransform:
   m_ObjectHideFlags: 0
@@ -696,7 +696,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4035316850673890487
 RectTransform:
   m_ObjectHideFlags: 0
@@ -735,7 +735,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7246398051458353939
 RectTransform:
   m_ObjectHideFlags: 0
@@ -959,7 +959,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &918493792642582676
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1271,7 +1271,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &8408819828826041794
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1757,6 +1757,7 @@ GameObject:
   - component: {fileID: 3021307540526305436}
   - component: {fileID: 7384911343436970566}
   - component: {fileID: 4331594578623768588}
+  - component: {fileID: 4805883569329984181}
   m_Layer: 5
   m_Name: UI_Pack_Default
   m_TagString: Untagged
@@ -1820,6 +1821,40 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &4805883569329984181
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5818257212535605948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc95049f32d8408ea50b38c962d52659, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  images:
+  - {fileID: 6292852542714803398}
+  - {fileID: 6799439047414865296}
+  - {fileID: 1038482446146724563}
+  - {fileID: 6537804814693761258}
+  - {fileID: 5837678692903883837}
+  - {fileID: 3623837616765753417}
+  - {fileID: 1752486194394234407}
+  - {fileID: 572322955711071520}
+  uiEffects:
+  - {fileID: 7913983222493223200}
+  - {fileID: 3684067207026396670}
+  - {fileID: 6777372335662225347}
+  - {fileID: 132920896315167137}
+  - {fileID: 8554250287348127370}
+  - {fileID: 2442611830835376512}
+  - {fileID: 3402786509290992162}
+  - {fileID: 398419302885208386}
+  - {fileID: 6704376534688675847}
+  - {fileID: 3638540730142806458}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  dimmedColor: {r: 0.6745098, g: 0.80784315, b: 1, a: 1}
 --- !u!1 &6349809998909434924
 GameObject:
   m_ObjectHideFlags: 0
@@ -2292,7 +2327,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &57926640860692256
 RectTransform:
   m_ObjectHideFlags: 0

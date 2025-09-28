@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using RabbitDog;
 using RabbitDog.Utility;
@@ -14,23 +13,14 @@ namespace WholeMart.UI
     {
         public enum PackStatus
         {
-            DONE,
-            ACTIVE,
+            DONE = 0,
             LOCK,
             COMING_SOON
         }
 
-        [Serializable]
-        public class TargetGameObject
-        {
-            public PackStatus status;
-            public GameObject root;
-            public Transform imageRoot;
-        }
-
-        [SerializeField] private TargetGameObject[] gameObjects;
-        [SerializeField] private List<TMP_Text> txtTitle;
-        [SerializeField] private BMSlider sliderGauge;
+        [SerializeField] private SimpleSwapper[] swappers;
+        [SerializeField] private Transform prefabRoot;
+        [SerializeField] private TMP_Text txtTitle;
         [SerializeField] private TMP_Text txtStartStage;
         [SerializeField] private BMButton button;
         [SerializeField] private bool needToPlayOpenAnimation = false;
@@ -44,7 +34,7 @@ namespace WholeMart.UI
         public void SetData(SpecPack spec)
         {
             Spec = spec;
-
+            CachedGo.SetActive(false);
             UpdateView();
         }
 
@@ -62,39 +52,20 @@ namespace WholeMart.UI
 
             bool isComingSoon = Spec.coming_soon == 1;
             bool isDone = clearedNextStage > Spec.stage_end;
-            bool isActive = Spec.stage_start <= clearedNextStage && clearedNextStage <= Spec.stage_end;
-            bool isLock = clearedNextStage < Spec.stage_start;
 
             PackStatus status;
             if (isComingSoon) status = PackStatus.COMING_SOON;
             else if (isDone) status = PackStatus.DONE;
-            else if (isActive) status = PackStatus.LOCK;
             else status = PackStatus.LOCK;
 
+            swappers.Swap(SimpleSwapType.Custom_0 + (int)status);
             button.interactable = status == PackStatus.DONE;
-
-            for (int i = 0; i < gameObjects.Length; i++)
-            {
-                var go = gameObjects[i];
-                bool isActiveGo = go.status == status;
-                go.root.SetActive(isActiveGo);
-            }
 
             var theme = Spec.theme;
             LoadPackPrefab(theme, status).Forget();
 
-            var txt = $"PropTheme_{Spec.theme}".Localize();
-            for (int i = 0; i < txtTitle.Count; i++)
-            {
-                txtTitle[i].text = txt;
-            }
-
+            txtTitle.text = $"PropTheme_{Spec.theme}".Localize();
             txtStartStage.text = "LobbyPack_Level".Localize(Spec.stage_end + 1);
-
-            if (isActive)
-            {
-                sliderGauge.SetValue(clearedNextStage - Spec.stage_start, Spec.stage_end - Spec.stage_start + 1);
-            }
         }
 
         private async Awaitable LoadPackPrefab(PackTheme theme, PackStatus status)
@@ -104,19 +75,17 @@ namespace WholeMart.UI
                 loadedHandle.Release();
             }
 
-            TargetGameObject target = null;
-            for (var i = 0; i < gameObjects.Length; i++)
+            string address;
+            if (status == PackStatus.COMING_SOON)
             {
-                if (target == null && gameObjects[i].status == status)
-                {
-                    target = gameObjects[i];
-                }
+                address = $"Prefabs/UI/Lobby/Pack/UI_Pack_Default.prefab";
+            }
+            else
+            {
+                address = $"Prefabs/UI/Lobby/Pack/UI_Pack_{theme}.prefab";
             }
 
-            if (status == PackStatus.COMING_SOON)
-                return;
-
-            var handle = Addressables.InstantiateAsync($"Prefabs/UI/Lobby/Pack/UI_Pack_{theme}.prefab", target.imageRoot);
+            var handle = Addressables.InstantiateAsync(address, prefabRoot);
             loadedHandle = handle;
             await handle.WaitUntilDone();
 
@@ -147,16 +116,9 @@ namespace WholeMart.UI
 
         private void OnDisable()
         {
-            for (var i = 0; i < gameObjects.Length; i++)
+            if (loadedHandle.IsValid())
             {
-                if (gameObjects[i].imageRoot == null)
-                    continue;
-
-                var child = gameObjects[i].imageRoot.childCount > 0 ? gameObjects[i].imageRoot.GetChild(0) : null;
-                if (child != null)
-                {
-                    Destroy(child.gameObject);
-                }
+                loadedHandle.Release();
             }
         }
     }
