@@ -35,7 +35,7 @@ public class ShopProductNode : CachedMonoBehaviour
             loadedHandle.Release();
         }
         
-        var handle = Addressables.InstantiateAsync($"Prefabs/UI/Shop/Products/ShopProduct_{spec.id}.prefab", CachedTr);
+        var handle = Addressables.InstantiateAsync($"Prefabs/UI/Pool/Shop/ShopProduct_{spec.id}.prefab", CachedTr);
         loadedHandle = handle;
         await handle.WaitUntilDone();
 

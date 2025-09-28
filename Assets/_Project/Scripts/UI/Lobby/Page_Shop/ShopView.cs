@@ -46,9 +46,9 @@ public class ShopView : MonoBehaviour
     {
         if (_specs[idx].group == ShopGroupType.CoinPack)
         {
-            return new Vector2(400, 200);
+            return new Vector2(1000, 200);
         }
-        return new Vector2(200, 400);
+        return new Vector2(1000, 534);
     }
 
     private int OnGetTotalTableViewCellItemCount()
