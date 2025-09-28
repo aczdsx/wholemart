@@ -34,7 +34,6 @@ namespace WholeMart.UI
         public void SetData(SpecPack spec)
         {
             Spec = spec;
-            CachedGo.SetActive(false);
             UpdateView();
         }
 

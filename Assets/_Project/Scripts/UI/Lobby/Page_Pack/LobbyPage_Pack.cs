@@ -82,7 +82,7 @@ namespace WholeMart.UI
             var clearedNextStage = clearedStage + 1;
 
             var idx = _listData.FindIndex(x => x.stage_start <= clearedNextStage && clearedNextStage <= x.stage_end);
-            tableView.RefreshAll(true, idx);
+            tableView.RefreshAll(true, idx, 0.5f);
         }
 
         private void LateUpdate()
