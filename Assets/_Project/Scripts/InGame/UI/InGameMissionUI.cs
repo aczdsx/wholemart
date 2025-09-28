@@ -1,9 +1,13 @@
+using System;
 using Cysharp.Text;
 using PrimeTween;
 using RabbitDog;
+using RabbitDog.Utility;
 using TMPro;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.UI;
 using WholeMart.Common;
 
@@ -11,7 +15,7 @@ namespace WholeMart.InGame.UI
 {
     public class InGameMissionUI : MonoBehaviour
     {
-        [SerializeField] private ImageFromAtlas icon;
+        [SerializeField] private Image icon;
         [SerializeField] private TMP_Text count;
         [SerializeField] private GameObject completedIcon;
         [SerializeField] private ParticleSystem achieveEffect;
@@ -19,10 +23,20 @@ namespace WholeMart.InGame.UI
 
         public PropType MissionPropType { get; private set; }
 
+        private AsyncOperationHandle<Sprite> handle;
+
+        private void OnDestroy()
+        {
+            if (handle.IsValid())
+            {
+                Addressables.Release(handle);
+            }
+        }
+
         public void Initialize(InGameMission mission)
         {
             MissionPropType = mission.PropType;
-            SetThumbnailAsync(mission);
+            SetThumbnailAsync(mission).Forget();
             count.SetTextFormat("{0}", mission.MissionCount - mission.CurrentCount);
             completedIcon.SetActive(false);
         }
@@ -30,7 +44,14 @@ namespace WholeMart.InGame.UI
         private async Awaitable SetThumbnailAsync(InGameMission mission)
         {
             icon.enabled = false;
-            await icon.SetSprite(mission.PropType.GetThumbnailPath());
+            if (handle.IsValid())
+            {
+                Addressables.Release(handle);
+            }
+
+            handle = Addressables.LoadAssetAsync<Sprite>(mission.PropType.GetThumbnailPath());
+            await handle.WaitUntilDone();
+            icon.sprite = handle.Result;
             icon.enabled = true;
         }
 

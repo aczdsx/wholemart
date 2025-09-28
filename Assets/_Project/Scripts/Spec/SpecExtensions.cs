@@ -168,6 +168,7 @@ namespace WholeMart
         {
             return propType switch
             {
+                PropType.None => string.Empty,
                 PropType.Booster_Rocket => "Prefabs/Prop_Special/Booster_rocket.prefab",
                 PropType.Booster_Rocket_AD => "Prefabs/Prop_Special/Booster_rocket_AD.prefab",
                 PropType.Booster_Time => "Prefabs/Prop_Special/Booster_time_new.prefab",
@@ -183,14 +184,11 @@ namespace WholeMart
         {
             return propType switch
             {
-                PropType.Booster_Rocket => "Item/thumbnail_booster_rocket.png",
-                PropType.Booster_Rocket_AD => "Item/thumbnail_booster_rocket_ad.png",
-                PropType.Booster_Time => "Item/thumbnail_booster_time.png",
-                PropType.Ticket_3 => "Item/thumbnail_collection_blue.png",
-                PropType.Ticket_2 => "Item/thumbnail_collection_green.png",
-                PropType.Ticket_4 => "Item/thumbnail_collection_purple.png",
-                PropType.Ticket_1 => "Item/thumbnail_collection_red.png",
-                _ => ZString.Format("Props/thumbnail_{0}.png", propType.ToString().ToLower()),
+                PropType.None => string.Empty,
+                PropType.Booster_Rocket => string.Empty,
+                PropType.Booster_Rocket_AD => string.Empty,
+                PropType.Booster_Time => string.Empty,
+                _ => ZString.Format("Textures/NonAtlas/PropIcon/{0}.png", propType.ToString().ToLower()),
             };
         }
         

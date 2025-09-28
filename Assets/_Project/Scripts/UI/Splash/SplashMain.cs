@@ -32,6 +32,7 @@ public class SplashMain : UILayer
         DontDestroyOnLoad(audioController);
         SpecDataManager.Instance.LoadFromResource();
         UserDataManager.Instance.Initialize();
+        LocalizationManager.Instance.Initialize("DefaultSet");
         TimerManager.Instance.Initialize(new TimerDataSourceImpl());
         
         var items = new List<ProductCatalogItem>();

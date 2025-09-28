@@ -44,9 +44,15 @@ namespace WholeMart.InGame
         {
             PropLoader.Instance.UnloadAllProps();
             var awaitable1 = PropLoader.Instance.LoadProps(enterInfo.StageInfo);
-            var awaitable2 = GameObjectPoolManager.PreloadPool<InGamePropMerger>(EffectAddress.InGamePropMerger);
-            var awaitable3 = GameObjectPoolManager.PreloadPool<Transform>(EffectAddress.InGameWindBlower);
-            var awaitable4 = GameObjectPoolManager.PreloadPool<UIEffectMoverFromWorld>(EffectAddress.InGameTimeObject);
+            var specialProps = new[]
+            {
+                PropType.Booster_Rocket, PropType.Booster_Time, PropType.Booster_Rocket_AD,
+                PropType.Ticket_1, PropType.Ticket_2, PropType.Ticket_3, PropType.Ticket_4
+            };
+            var awaitable2 = PropLoader.Instance.LoadProps(specialProps);
+            var awaitable3 = GameObjectPoolManager.PreloadPool<InGamePropMerger>(EffectAddress.InGamePropMerger);
+            var awaitable4 = GameObjectPoolManager.PreloadPool<Transform>(EffectAddress.InGameWindBlower);
+            var awaitable5 = GameObjectPoolManager.PreloadPool<UIEffectMoverFromWorld>(EffectAddress.InGameTimeObject);
 
             // 0.5초 고정대기
             await Awaitable.WaitForSecondsAsync(0.5f);
@@ -55,6 +61,7 @@ namespace WholeMart.InGame
             await awaitable2;
             await awaitable3;
             await awaitable4;
+            await awaitable5;
 
             if (AdNetworkManager.Instance.IsUnlockInterstitialAd())
             {

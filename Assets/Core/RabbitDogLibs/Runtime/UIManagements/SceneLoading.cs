@@ -62,6 +62,9 @@ namespace RabbitDog.UIManagements
                     await sceneLoadingData.SceneLoadingEventReceiver.OnLoading();
                 }
             }
+
+            Resources.UnloadUnusedAssets();
+
             var wrapper = SceneUILayerManager.Instance.ChangeScene(sceneLoadingData.NextSceneName, sceneLoadingData.NextSceneData);
             wrapper.Completed += OneTimeCheckSceneLoaded;
         }
