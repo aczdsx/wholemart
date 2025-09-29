@@ -55,10 +55,8 @@ public class PopupPauseExit : UILayer
     [SerializeField] private GameObject goHeartIcon;
     [SerializeField] private GameObject goWinningStreak;
     [SerializeField] private List<GameObject> goWinningStreakBoxs;
-    [SerializeField] private GameObject goCompetitionIcon;
-    [SerializeField] private GameObject goJetpackIcon;
     [SerializeField] private GameObject goMileStone;
-    [SerializeField] private GameObject[] goMileStoneTickets;
+    [SerializeField] private SimpleSwapper goMileStoneTicket;
     [SerializeField] private TMP_Text txtMileStoneTicketCount;
 
     private InGameContext context;
@@ -77,11 +75,7 @@ public class PopupPauseExit : UILayer
         goMileStone.SetActive(context.TicketGatheredCount > 0);
         if (context.TicketGatheredCount > 0)
         {
-            for (int i = 0; i < goMileStoneTickets.Length; i++)
-            {
-                var go = goMileStoneTickets[i];
-                go.SetActive(i == context.EnterInfo.CurrentChallengeInfo.PropType - PropType.Ticket_1);
-            }
+            goMileStoneTicket.Swap(SimpleSwapType.Custom_0 + (context.EnterInfo.CurrentChallengeInfo.PropType - PropType.Ticket_1));
             txtMileStoneTicketCount.text = $"{context.TicketGatheredCount}";
         }
 
