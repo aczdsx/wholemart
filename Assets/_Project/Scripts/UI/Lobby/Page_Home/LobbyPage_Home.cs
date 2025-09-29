@@ -21,7 +21,7 @@ namespace WholeMart.UI
 
         private void Awake()
         {
-            goPlayPointer.SetActive(false);
+            // goPlayPointer.SetActive(false);
         }
 
         public override void OnEnter()

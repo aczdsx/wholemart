@@ -363,12 +363,22 @@ namespace WholeMart
     {
         public abstract int ConsumeGroupId { get; }
         
-        public List<SpecConsumeGroup> ConsumeGroups { get; private set; }
-
-        public void PostProcess()
+        private List<SpecConsumeGroup> consumeGroups;
+        public List<SpecConsumeGroup> ConsumeGroups
         {
+            get
+            {
+                CheckConsumeGroups();
+                return consumeGroups;
+            }
+        }
+
+        public void CheckConsumeGroups()
+        {
+            if (consumeGroups != null)
+                return;
             var consumes = SpecDataManager.Instance.SpecConsumeGroup.All.Where(s => s.consume_group_id == ConsumeGroupId);
-            ConsumeGroups = consumes.ToList();
+            consumeGroups = consumes.ToList();
         }
     }
 

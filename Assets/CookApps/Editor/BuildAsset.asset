@@ -22,14 +22,16 @@ MonoBehaviour:
       data:
         Name: android-google-dev
         Target: 13
-        Identifier: 
-        Version: 1.0.0
+        Identifier: com.cookapps.wholemart3d
+        Version: 0.9.0
         UseAutoVersionCode: 1
         BaseVersionCode: 0
-        VersionCode: 67
+        VersionCode: 171
         Scenes:
         - Guid: 99c9720ab356a0642a771bea13969a05
-        AddDefine: []
+        AddDefine:
+        - __DEV
+        - __SRD
         RemoveDefine: []
         Parameters: []
         EnableCodeObfuscator: 0
@@ -45,10 +47,10 @@ MonoBehaviour:
         CodeGeneration: 0
         ManagedStrippingLevel: 4
         KeyStore:
-          keystoreName: 
-          keystorePass: 
-          keyaliasName: 
-          keyaliasPass: 
-        AppIcon: 
+          keystoreName: ca-bm-wm3d.keystore
+          keystorePass: cookapps
+          keyaliasName: cookapps
+          keyaliasPass: cookapps
+        AppIcon: 86fd07c69460440bab37ee1de5d1e0e2
         AppIconForeground: 
         AppIconBackground: 
