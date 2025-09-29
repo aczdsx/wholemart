@@ -3356,8 +3356,8 @@ GameObject:
   - component: {fileID: 4072490900177190454}
   - component: {fileID: 608617007672098577}
   - component: {fileID: 4158657443164237351}
-  - component: {fileID: 5251386746047596285}
   - component: {fileID: 7339664361402889203}
+  - component: {fileID: 8970766117185146787}
   m_Layer: 5
   m_Name: TXT_
   m_TagString: Untagged
@@ -3484,19 +3484,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &5251386746047596285
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2465520602262134123}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0e1283fab7998342be84f6d4b621c6f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  key: PopupBattleFail_Title
 --- !u!114 &7339664361402889203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3511,6 +3498,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HorizontalFit: 2
   m_VerticalFit: 0
+--- !u!114 &8970766117185146787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2465520602262134123}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:3f0785eba528e9a44a897fdf7b9e4f11
+    m_TableEntryReference:
+      m_KeyId: 330866700038144
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4158657443164237351}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &2486873441258427402
 GameObject:
   m_ObjectHideFlags: 0
@@ -36285,19 +36312,30 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8218588502034012449, guid: 9ced5fa6176d53e49a111268ca8f832a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7369410017677201789}
+      addedObject: {fileID: 3624852708275391656}
   m_SourcePrefab: {fileID: 100100000, guid: 9ced5fa6176d53e49a111268ca8f832a, type: 3}
 --- !u!224 &3106420656376742210 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2423288040394636798, guid: 9ced5fa6176d53e49a111268ca8f832a, type: 3}
   m_PrefabInstance: {fileID: 773781869990329532}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6288719739054297486 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6772010632078732594, guid: 9ced5fa6176d53e49a111268ca8f832a, type: 3}
+  m_PrefabInstance: {fileID: 773781869990329532}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8697379074637686173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8697379074637686173 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8218588502034012449, guid: 9ced5fa6176d53e49a111268ca8f832a, type: 3}
   m_PrefabInstance: {fileID: 773781869990329532}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7369410017677201789
+--- !u!114 &3624852708275391656
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -36306,10 +36344,37 @@ MonoBehaviour:
   m_GameObject: {fileID: 8697379074637686173}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0e1283fab7998342be84f6d4b621c6f, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Difficulty_SUPER_HARD
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:3f0785eba528e9a44a897fdf7b9e4f11
+    m_TableEntryReference:
+      m_KeyId: 767413140303872
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6288719739054297486}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &776735949106335013
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41009,7 +41074,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 4238599982683056863, guid: cb46871ec7207394f96097b0fa197656, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 7938533313506105745}
+      addedObject: {fileID: 5233298642691333488}
   m_SourcePrefab: {fileID: 100100000, guid: cb46871ec7207394f96097b0fa197656, type: 3}
 --- !u!224 &1451888740747774489 stripped
 RectTransform:
@@ -41021,7 +41086,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4238599982683056863, guid: cb46871ec7207394f96097b0fa197656, type: 3}
   m_PrefabInstance: {fileID: 9033051198752654361}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &7938533313506105745
+--- !u!114 &5233298642691333488
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41030,10 +41095,48 @@ MonoBehaviour:
   m_GameObject: {fileID: 5154739273510776518}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0e1283fab7998342be84f6d4b621c6f, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Difficulty_HARD
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:3f0785eba528e9a44a897fdf7b9e4f11
+    m_TableEntryReference:
+      m_KeyId: 767490449715200
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7528920673763007189}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
+  references:
+    version: 2
+    RefIds: []
+--- !u!114 &7528920673763007189 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1524399491290799820, guid: cb46871ec7207394f96097b0fa197656, type: 3}
+  m_PrefabInstance: {fileID: 9033051198752654361}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5154739273510776518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &9111286965196387598
 PrefabInstance:
   m_ObjectHideFlags: 0
