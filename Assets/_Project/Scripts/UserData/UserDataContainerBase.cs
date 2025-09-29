@@ -21,13 +21,15 @@ namespace WholeMart
         bool GetIsUnlocked();
     }
 
-    public abstract class UserDataContainerBase : Preference
+    public abstract class UserDataContainerBase : Preference, IDisposable
     {
         protected UserDataContainerBase(IPreferenceGetterSetter getterSetter) : base(getterSetter)
         {
         }
 
         public virtual void InitData() => Load();
+
+        public virtual void Dispose() { }
     }
     
     public abstract class UserDataContainerBase<T> : UserDataContainerBase where T : class, new()

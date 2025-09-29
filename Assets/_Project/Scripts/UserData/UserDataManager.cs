@@ -15,12 +15,23 @@ namespace WholeMart
             LoadAllDatas().Forget();
         }
         
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            foreach (var container in _userDataMap.Values)
+            {
+                container.Dispose();
+            }
+            _userDataMap.Clear();
+        }
+        
         private async Awaitable LoadAllDatas()
         {
             _userDataMap.Add(typeof(UserBasicDataContainer), new UserBasicDataContainer());
             _userDataMap.Add(typeof(UserAssetDataContainer), new UserAssetDataContainer());
             _userDataMap.Add(typeof(UserStageDataContainer), new UserStageDataContainer());
             _userDataMap.Add(typeof(UserMileStoneDataContainer), new UserMileStoneDataContainer());
+            _userDataMap.Add(typeof(UserShopDataContainer), new UserShopDataContainer());
             foreach (var container in _userDataMap.Values)
             {
                 container.InitData();

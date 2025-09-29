@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.Localization.Plugins.XLIFF.V20;
 using WholeMart;
 
 /// <summary>
@@ -9,25 +10,25 @@ public class RewardBundle
     public bool Empty => rewards.Count == 0;
     public List<RewardData> rewards = new();
 
-    public void Add(IReward type, long amount)
+    public void Add(IReward reward, long amount)
     {
-        RewardData reward = null;
+        RewardData target = null;
         for (var i = 0; i < rewards.Count; i++)
         {
-            if (reward.Reward.RewardType == rewards[i].Reward.RewardType && reward.Reward.RewardId == rewards[i].Reward.RewardId)
+            if (reward.RewardType == rewards[i].Reward.RewardType && reward.RewardId == rewards[i].Reward.RewardId)
             {
-                reward = rewards[i];
+                target = rewards[i];
                 break;
             }
         }
-        if (reward == null)
+        if (target == null)
         {
-            reward = new RewardData(type, amount);
-            rewards.Add(reward);
+            target = new RewardData(reward, amount);
+            rewards.Add(target);
         }
         else
         {
-            reward.AddAmount(amount);
+            target.AddAmount(amount);
         }
     }
 

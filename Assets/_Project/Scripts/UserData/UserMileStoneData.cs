@@ -61,10 +61,6 @@ namespace WholeMart
             UpdateMetaData();
         }
 
-        public void CreateData()
-        {
-        }
-
         internal void TryAddMileStoneData(List<SpecChallenge> specs)
         {
             foreach (var spec in specs)

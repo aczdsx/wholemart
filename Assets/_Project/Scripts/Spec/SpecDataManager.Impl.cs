@@ -38,7 +38,6 @@ namespace WholeMart
             for (var i = 0; i < SpecChallenge.All.Count; i++)
             {
                 var spec = SpecChallenge.All[i];
-                spec.PostProcess();
                 if (!_dataDicByChallengeId.TryGetValue(spec.challenge_id, out var list))
                 {
                     list = new List<SpecChallenge>();

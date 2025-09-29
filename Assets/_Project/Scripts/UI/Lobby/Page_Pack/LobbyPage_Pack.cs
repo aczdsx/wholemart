@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using System.Linq;
 using RabbitDog.UIExtensions;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.Pool;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace WholeMart.UI
 {
@@ -16,6 +18,8 @@ namespace WholeMart.UI
         private readonly List<SpecPack> _listData = new();
 
         private ObjectPool<GameObject> tableViewPool;
+        
+        private List<AsyncOperationHandle> handles = new ();
 
         private GameObject OnGetTableViewCellItem(int idx)
         {
@@ -81,8 +85,32 @@ namespace WholeMart.UI
             var clearedStage = UserDataManager.Instance.GetStageData().ClearedStage;
             var clearedNextStage = clearedStage + 1;
 
-            var idx = _listData.FindIndex(x => x.stage_start <= clearedNextStage && clearedNextStage <= x.stage_end);
-            tableView.RefreshAll(true, idx, 0.5f);
+            var idx = 0;
+            for (var i = 0; i < _listData.Count; i++)
+            {
+                var spec = _listData[i];
+                handles.Add(Addressables.LoadAssetAsync<GameObject>($"Prefabs/UI/Lobby/Pack/UI_Pack_{spec.theme}.prefab"));
+                if (spec.stage_start <= clearedNextStage && clearedNextStage <= spec.stage_end)
+                {
+                    idx = i;
+                }
+            }
+
+            tableView.RefreshAll(true, idx, 1f);
+        }
+
+        public override void OnExit()
+        {
+            base.OnExit();
+            for (var i = 0; i < handles.Count; i++)
+            {
+                var handle = handles[i];
+                if (handle.IsValid())
+                {
+                    Addressables.Release(handle);
+                }
+            }
+            handles.Clear();
         }
 
         private void LateUpdate()

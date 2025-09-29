@@ -331,13 +331,31 @@ namespace WholeMart
     public abstract class WithSpecReward
     {
         public abstract int RewardGroupId { get; }
-        
-        public List<SpecRewardGroup> RewardGroups { get; private set; }
 
-        public void PostProcess()
+        private List<SpecRewardGroup> rewardGroups;
+        public List<SpecRewardGroup> RewardGroups
         {
-            var rewards = SpecDataManager.Instance.SpecRewardGroup.All.Where(s => s.reward_group_id == RewardGroupId);
-            RewardGroups = rewards.ToList();
+            get
+            {
+                CheckRewardGroups();
+                return rewardGroups;
+            }
+        }
+
+        private void CheckRewardGroups()
+        {
+            if (rewardGroups != null)
+                return;
+            
+            rewardGroups = new List<SpecRewardGroup>();
+            for (var i = 0; i < SpecDataManager.Instance.SpecRewardGroup.All.Count; i++)
+            {
+                var reward = SpecDataManager.Instance.SpecRewardGroup.All[i];
+                if (reward.reward_group_id == RewardGroupId)
+                {
+                    rewardGroups.Add(reward);
+                }
+            }
         }
     }
 

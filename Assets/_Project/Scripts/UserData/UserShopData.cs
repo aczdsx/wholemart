@@ -26,6 +26,12 @@ namespace WholeMart
         public override void InitData()
         {
             base.InitData();
+            CookAppsIapWrapper.OnPurchaseSuccess += RecordPurchase;
+        }
+        
+        public override void Dispose()
+        {
+            CookAppsIapWrapper.OnPurchaseSuccess -= RecordPurchase;
         }
         
         public void RecordPurchase(string productId)

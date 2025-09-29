@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using RabbitDog.UIExtensions;
-using RabbitDog.UIManagements;
 using UnityEngine;
 using UnityEngine.Pool;
 using WholeMart;
@@ -12,7 +11,6 @@ public class ShopView : MonoBehaviour
     [SerializeField] private GameObject goFoldBtn;
     
     private List<SpecShop> _specs = new();
-    private Dictionary<int, ShopProductNode> _dicCells = new();
 
     private bool _isFolded = true;
     private bool _isShowSequence = false;
@@ -66,8 +64,10 @@ public class ShopView : MonoBehaviour
         tableViewPool = new ObjectPool<GameObject>(
             () =>
             {
-                var go = new GameObject("ShopProductNode", typeof(ShopProductNode));
-                go.transform.SetParent(tableView.content);
+                var go = new GameObject("ShopProductNode", typeof(ShopProductNode), typeof(RectTransform));
+                var rectTr = go.GetComponent<RectTransform>();
+                rectTr.sizeDelta = new Vector2(1000, 200);
+                go.transform.SetParent(tableView.content, false);
                 return go;
             },
             obj => obj.SetActive(true),
@@ -103,8 +103,11 @@ public class ShopView : MonoBehaviour
     private void InitView()
     {
         InitData();
-        goFoldBtn.SetActive(_isFolded);
-        goFoldBtn.transform.SetAsLastSibling();
+        if (goFoldBtn != null)
+        {
+            goFoldBtn.SetActive(_isFolded);
+            goFoldBtn.transform.SetAsLastSibling();
+        }
         tableView.RefreshAll();
     }
 

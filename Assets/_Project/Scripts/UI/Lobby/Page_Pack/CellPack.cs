@@ -74,17 +74,7 @@ namespace WholeMart.UI
                 loadedHandle.Release();
             }
 
-            string address;
-            if (status == PackStatus.COMING_SOON)
-            {
-                address = $"Prefabs/UI/Lobby/Pack/UI_Pack_Default.prefab";
-            }
-            else
-            {
-                address = $"Prefabs/UI/Lobby/Pack/UI_Pack_{theme}.prefab";
-            }
-
-            var handle = Addressables.InstantiateAsync(address, prefabRoot);
+            var handle = Addressables.InstantiateAsync($"Prefabs/UI/Lobby/Pack/UI_Pack_{theme}.prefab", prefabRoot);
             loadedHandle = handle;
             await handle.WaitUntilDone();
 
