@@ -144,7 +144,11 @@ namespace WholeMart
             {
                 asset = GetAsset(assetType.GetBuffTargetType());
                 var timerType = assetType.GetBuffTimerType();
-                if (timerType != TimerType.None)
+                if (assetType == AssetType.MaxHeart)
+                {
+                    // TODO: 최대 하트 증가 버프를 시즌이 끝날때까지로 설정
+                }
+                else if (timerType != TimerType.None)
                 {
                     TimerManager.Instance.AddTimer(timerType, amount);
                 }

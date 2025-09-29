@@ -19,7 +19,6 @@ public class PopupLevelClear : UILayer
     [SerializeField] private Animator starAnimator;
     [SerializeField] private GameObject buttons;
     [SerializeField] private AnimationEventHandler[] animationEventHandlers;
-    [SerializeField] private GameObject bunnyRacePanel;
 
     private InGameContext _context;
 
@@ -47,7 +46,6 @@ public class PopupLevelClear : UILayer
         LogoPanel.SetActive(false);
         starPanel.SetActive(false);
         buttons.SetActive(false);
-        bunnyRacePanel.SetActive(false);
         SoundManager.StopBGM();
         SoundManager.PlayBGM("bgm_clear");
         SoundManager.PlaySFX("sfx_ingame_clear");

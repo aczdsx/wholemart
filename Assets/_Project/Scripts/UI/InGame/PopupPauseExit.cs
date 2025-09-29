@@ -104,19 +104,16 @@ public class PopupPauseExit : UILayer
         }
     }
 
-    public async void OnClickGoToLobby()
+    public void OnClickGoToLobby()
     {
         var stageData = UserDataManager.Instance.GetStageData();
         stageData.FailStage();
         
         bool isUseHeart = context.EnterInfo.IsInfHeart;
-        
-        
         InGameSession.InGameFailProcess(context);
-        
         context.SendAppEventStageEnd("exit", InGameFailType.UserQuit);
 
-        InGameSession.EndScene(new LobbyEnterInfo()
+        InGameSession.EndScene(new LobbyEnterInfo
         {
             enterState = LobbyEnterInfo.EnterState.Fail
         }).Forget();

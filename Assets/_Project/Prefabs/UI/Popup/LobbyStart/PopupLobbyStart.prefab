@@ -5668,6 +5668,7 @@ GameObject:
   - component: {fileID: 982721793679851339}
   - component: {fileID: 8036263884908913634}
   - component: {fileID: 2448937665546173331}
+  - component: {fileID: 8886989645979977754}
   - component: {fileID: 7105854050112624161}
   m_Layer: 5
   m_Name: PopupLobbyStart
@@ -5794,7 +5795,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &7105854050112624161
+--- !u!114 &8886989645979977754
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5807,6 +5808,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   baseAnimator: {fileID: 2448937665546173331}
+  preloadAddressables: []
+  view: {fileID: 7105854050112624161}
+--- !u!114 &7105854050112624161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2312610262597299367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22aa84eec0fb4a79905f28d768c41bd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
   titleInfoDict:
     m_keys: 010000000200000003000000
     m_values:

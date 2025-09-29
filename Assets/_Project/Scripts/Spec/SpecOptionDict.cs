@@ -102,7 +102,10 @@ namespace WholeMart
 
         private static int? additionalMaxHeart;
         public static int AdditionalMaxHeart => additionalMaxHeart ??= GetOptionFromSpec_Int("ADDITIONAL_HEART_MAX_COUNT", 3);
-        
+
+        private static int? levelFailCost;
+        public static int LevelFailCost => levelFailCost ??= GetOptionFromSpec_Int("LEVEL_FAIL_COST", 100);
+
 
         #region GetMethods
         

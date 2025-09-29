@@ -43,7 +43,6 @@ namespace WholeMart.InGame.UI
         {
             TouchManager.AddTouchable(this);
             animationEventHandler.OnEvent += AnimationCallback;
-            PreloadEffect().Forget();
         }
 
         private void OnDestroy()
@@ -58,6 +57,7 @@ namespace WholeMart.InGame.UI
             this.context = context;
             cts = new CancellationTokenSource();
             UpdateView();
+            PreloadEffect().Forget();
         }
 
         private void UpdateView()
@@ -105,6 +105,7 @@ namespace WholeMart.InGame.UI
             isEffectRunning = false;
             isAnimationRunning = false;
             cts.Cancel();
+            UnloadPreloadEffect();
         }
 
         private async Awaitable PreloadEffect()
