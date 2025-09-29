@@ -25,13 +25,13 @@ public partial class SROptions
     [Category("스테이지")]
     public void 스테이지_승리()
     {
-        WholeMart.InGame.InGameManager.Instance.ForceClearStage();
+        WholeMart.InGame.InGameManager.Instance?.ForceClearStage();
     }
 
     [Category("스테이지")]
     public void 스테이지_패배()
     {
-        WholeMart.InGame.InGameManager.Instance.ForceFailStage();
+        WholeMart.InGame.InGameManager.Instance?.ForceFailStage();
     }
     
     [Category("인앱결제")]
@@ -53,11 +53,7 @@ public partial class SROptions
     [Category("마일스톤_이벤트")]
     public void 마일스톤_이벤트_보상_추가_인게임에서만_동작()
     {
-        var manager = WholeMart.InGame.InGameManager.Instance;
-        if (manager != null)
-        {
-            WholeMart.InGame.InGameManager.Instance.Context.AddTicketGatheredCount(MileStoneRewardAdd);
-        }
+        WholeMart.InGame.InGameManager.Instance?.Context?.AddTicketGatheredCount(MileStoneRewardAdd);
     }
 
     [Category("언어")]
