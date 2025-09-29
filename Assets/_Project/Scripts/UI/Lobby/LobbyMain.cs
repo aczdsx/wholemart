@@ -140,15 +140,17 @@ namespace WholeMart.UI
 
         private void InitializePages()
         {
+            var size = CachedRectTr.rect.size;
+            size.x += 2;
             for (var i = 0; i < pages.Length; i++)
             {
                 LobbyPageHolder page = pages[i];
                 // Initialize pages
-                page.Initialize(this, i, CachedRectTr.rect.size);
+                page.Initialize(this, i, size);
             }
 
             Vector2 contentSize = content.sizeDelta;
-            contentSize.x = pages.Length * CachedRectTr.rect.size.x;
+            contentSize.x = pages.Length * size.x;
             content.sizeDelta = contentSize;
             float firstPageWidth = pages[0].CachedRectTr.rect.width;
             content.pivot = new Vector2(firstPageWidth * 0.5f / contentSize.x, 0.5f);

@@ -14,8 +14,8 @@ public class TopPanel_Heart : TopPanelBase
     
     public override TopPanelType PanelType => TopPanelType.Heart;
     private List<(TimerType type, int id)> timerListenerInfos = new();
-    
     private HeartNode heartNode;
+    
 
     private void Awake()
     {

@@ -11,7 +11,7 @@ namespace WholeMart.UI
     public class SceneTransition_Image : SceneTransitionBase
     {
         public static string TitleImagePath => "Textures/NonAtlas/Img_Splash.png";
-        public static string LoadingImagePath => "Textures/NonAtlas/Img_Splash.png";
+        public static string LoadingImagePath => "Textures/NonAtlas/Img_Transition_001.png";
         
         private float fadeInDuration = 0.1f;
         private float fadeOutDuration = 0.25f;

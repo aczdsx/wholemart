@@ -104,7 +104,7 @@ namespace WholeMart.UI
             popupData.closeCallback?.Invoke(false, false);
             InGameSession.InGameFailProcess(popupData.context);
             popupData.context.SendAppEventStageEnd("fail", popupData.failType);
-            SceneUILayerManager.Instance.PushUILayerAsync<PopupLobbyStart>(true);
+            SceneUILayerManager.Instance.PushUILayerAsync<PopupLobbyStart>(true).Forget();
             SceneUILayerManager.Instance.PopUILayer(this);
         }
     }

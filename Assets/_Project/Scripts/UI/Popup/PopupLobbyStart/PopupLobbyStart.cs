@@ -18,11 +18,25 @@ namespace WholeMart.UI
     {
         [SerializeField] private LevelReadyView view;
 
+        private bool isRetryPopup;
+        
         protected override void OnPreEnter(object param)
         {
             base.OnPreEnter(param);
-            var isRetry = param is true;
-            view.UpdateView(isRetry);
+            isRetryPopup = param is true;
+            view.UpdateView(isRetryPopup);
+        }
+        
+        public void OnClickClose()
+        {
+            if (isRetryPopup)
+            {
+                InGameSession.EndScene(new LobbyEnterInfo { enterState = LobbyEnterInfo.EnterState.Fail }).Forget();
+            }
+            else
+            {
+                SceneUILayerManager.Instance.PopUILayer(this);
+            }
         }
     }
 }
