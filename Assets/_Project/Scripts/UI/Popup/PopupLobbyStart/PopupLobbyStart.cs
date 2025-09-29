@@ -21,9 +21,8 @@ namespace WholeMart.UI
         protected override void OnPreEnter(object param)
         {
             base.OnPreEnter(param);
-            view.UpdateView();
-
-            // TutorialManager.Inst.CheckTutorial();
+            var isRetry = param is true;
+            view.UpdateView(isRetry);
         }
     }
 }

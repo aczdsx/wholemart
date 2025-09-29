@@ -1,7 +1,9 @@
 using System;
+using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using UnityEngine;
 using WholeMart.StateMachine;
+using WholeMart.UI;
 
 namespace WholeMart.InGame.State
 {
@@ -16,16 +18,21 @@ namespace WholeMart.InGame.State
 
         public override void StateStart()
         {
-            StateStartAsync().Forget();
-        }
-
-        private async Awaitable StateStartAsync()
-        {
             var isTimeOver = _context.LimitTime <= 0;
-
-            // var popup = await PopupManager.Show(ePopupType.BATTLE_FAIL);
-            // var failPopup = popup.CastObj<PopupBattleFail>();
-            // failPopup.SetWholeMartData(isTimeOver ? eFailType.TIMEOUT : eFailType.BOMB, _context, FailPopupCallback);
+            var popupData = new PopupLevelFail.PopupData
+            {
+                failType = isTimeOver ? InGameFailType.TimeOver : InGameFailType.FullOfSlot,
+                context = _context,
+                closeCallback = FailPopupCallback
+            };
+            if (isTimeOver)
+            {
+                SceneUILayerManager.Instance.PushUILayerAsync<PopupLevelFail_Time>(popupData).Forget();
+            }
+            else
+            {
+                SceneUILayerManager.Instance.PushUILayerAsync<PopupLevelFail_Slot>(popupData).Forget();
+            }
         }
 
         private void FailPopupCallback(bool isRetry, bool withAd)

@@ -111,4 +111,6 @@ public class PopupLevelClear : UILayer
             animationEventHandlers[i].OnEvent -= OnFrameAnimationEvent;
         }
     }
+
+    protected override void OnBackButton(ref bool offPrevUI) { }
 }

@@ -116,7 +116,7 @@ namespace WholeMart.UI
 
             await SceneTransition.FadeOutAsync();
             
-            if (lobbyEnterInfo.enterState == LobbyEnterInfo.EnterState.Win)
+            if (lobbyEnterInfo?.enterState == LobbyEnterInfo.EnterState.Win)
             {
                 
             }

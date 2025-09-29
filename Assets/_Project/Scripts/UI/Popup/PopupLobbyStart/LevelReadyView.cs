@@ -36,6 +36,7 @@ namespace WholeMart.UI
         [SerializeField] private PreBoosterNode[] preBoosterNodes;
         [SerializeField] private List<GameObject> goMultMileStones;
         [SerializeField] private TMP_Text txtMileStoneBoostTime;
+        [SerializeField] private TMP_Text txtPlayBtn;
 
         private AsyncOperationHandle<GameObject> _winningStreakImgHandle;
 
@@ -45,7 +46,7 @@ namespace WholeMart.UI
                 _winningStreakImgHandle.Release();
         }
 
-        public void UpdateView()
+        public void UpdateView(bool isRetryPopup)
         {
             var winStreak = UserDataManager.Instance.GetBasicData().WinStreak;
             var maxWinningStreak = SpecDataManager.Instance.SpecStreak.All.Max(x => x.streak_step);
@@ -80,6 +81,15 @@ namespace WholeMart.UI
                 goMultMileStones[iter].SetActive(TimerManager.Instance.IsRunning(TimerType.MultiplierMilestone));
             }
 
+            if (isRetryPopup)
+            {
+                txtPlayBtn.text = "PopupLobbyStart_Retry".Localize();
+            }
+            else
+            {
+                txtPlayBtn.text = "LobbyHome_Play".Localize();
+            }
+            
             // UpdateTimer();
 
             // var adRemainCount = PeriodicHelper.GetRemainCount(ePeriodicId.AdRocket);
