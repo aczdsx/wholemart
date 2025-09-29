@@ -482,7 +482,7 @@ public class AppsflyerManager : SingletonMonoBehaviour<AppsflyerManager>
 
         // 초기화
 #if UNITY_IOS
-        AppsFlyer.initSDK("rpPWfG9Nbc8v2Rk7fYm783", "6747476726");
+        AppsFlyer.initSDK("rpPWfG9Nbc8v2Rk7fYm783", "6752974657");
 #else
         AppsFlyer.initSDK("rpPWfG9Nbc8v2Rk7fYm783", "");
 #endif

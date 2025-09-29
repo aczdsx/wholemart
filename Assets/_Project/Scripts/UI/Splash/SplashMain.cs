@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CookApps.AnalyticsLite;
 using RabbitDog;
 using UnityEngine;
 using RabbitDog.UIManagements;
@@ -32,9 +33,23 @@ public class SplashMain : UILayer
         DontDestroyOnLoad(audioController);
         SpecDataManager.Instance.LoadFromResource();
         UserDataManager.Instance.Initialize();
+        
+        // 앱이벤트 UID 세팅
+        CAppEventLite.UID = (long)SystemInfo.deviceUniqueIdentifier.djb2Hash();
+
+        // 파이어베이스 UID 세팅
+        LogManager.SetFirebaseSetUserID(SystemInfo.deviceUniqueIdentifier);
+
+        // 앱이벤트
+        LogManager.progress(0);
+
+        LogManager.LOGIN();
         LocalizationManager.Instance.Initialize("DefaultSet");
         TimerManager.Instance.Initialize(new TimerDataSourceImpl());
         
+        //AppsFlyer 초기화
+        AppsflyerManager.Instance.AppsflyerInit();
+
         var items = new List<ProductCatalogItem>();
         for (var i = 0; i < SpecDataManager.Instance.SpecShop.All.Count; i++)
         {
@@ -55,6 +70,7 @@ public class SplashMain : UILayer
         await AtlasManager.Instance.Initialize("Data/AtlasManager.asset");
         await TopPanelSingleUseHelper.Instance.Initialize("Prefabs/UI/Common/TopPanelBar/TopPanelContainer.prefab");
         
+        UserDataManager.Instance.GetBasicData().CheckSendRetentionEvent();
 #if __DEV && __SRD
         SRDebug.Init();
 #endif

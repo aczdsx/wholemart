@@ -28,7 +28,7 @@ public class CookAppsIapWrapper : Singleton<CookAppsIapWrapper>
     public bool IsInitialized => initializedState == InitializedState.Success;
     public static event Action OnStoreInitialized;
     public static event Action<string> OnPurchaseStart;
-    public static event Action<string> OnPurchaseSuccess;
+    public static event Action<PurchaseResult> OnPurchaseSuccess;
     public static event Action<string> OnPurchaseFail;
 
     public async UniTask<bool> Initialize(List<ProductCatalogItem> items, Action<float> progressCallback)
@@ -107,7 +107,7 @@ public class CookAppsIapWrapper : Singleton<CookAppsIapWrapper>
         }
 
         Success(GetProduct(productId));
-        OnPurchaseSuccess?.Invoke(productId);
+        OnPurchaseSuccess?.Invoke(result);
         return (true, result);
     }
 

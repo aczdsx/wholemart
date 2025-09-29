@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using CookApps.Iap.Result;
 using RabbitDog.UIExtensions;
 using UnityEngine;
 using UnityEngine.Pool;
@@ -125,9 +126,9 @@ public class ShopView : MonoBehaviour
         }
     }
 
-    private void OnAfterPurchase(string productId)
+    private void OnAfterPurchase(PurchaseResult result)
     {
-        var shopInfo = SpecDataManager.Instance.GetSpecShopByProductId(productId);
+        var shopInfo = SpecDataManager.Instance.GetSpecShopByProductId(result.ProductId);
         var rewardBundle = new RewardBundle();
         var rewards = shopInfo.RewardGroups;
         for (var i = 0; i < rewards.Count; i++)

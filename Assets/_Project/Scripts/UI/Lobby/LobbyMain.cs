@@ -100,6 +100,8 @@ namespace WholeMart.UI
         
         private async Awaitable EnterAsync(object param)
         {
+            //앱이벤트
+            LogManager.loading_progress(14);
             lobbyEnterInfo = param as LobbyEnterInfo;
             if (lobbyEnv != null && lobbyEnv.RuntimeKeyIsValid())
             {
