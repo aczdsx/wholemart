@@ -1,0 +1,41 @@
+using System;
+using System.Threading;
+using UnityEngine;
+using WholeMart.UI;
+
+public class EnterFlow_WinAnimation : LobbyEnterFlowBase
+{
+    private LobbyMain lobbyMain;
+    private CancellationTokenSource cts;
+    public EnterFlow_WinAnimation(LobbyMain lobbyMain)
+    {
+        this.lobbyMain = lobbyMain;
+    }
+
+    public override void Prepare() { }
+
+    public override bool IsRunnable()
+    {
+        return lobbyMain.LobbyEnterInfo?.enterState == LobbyEnterInfo.EnterState.Win;
+    }
+
+    public override async Awaitable Run(Action runNextCallback, Action runKilledCallback)
+    {
+        cts = new CancellationTokenSource();
+        var homePage = lobbyMain.GetPage<LobbyPage_Home>();
+        await homePage.PlayCartClearAnimation(cts.Token);
+        await homePage.PlayHudWinAnimation(cts.Token);
+        runNextCallback?.Invoke();
+    }
+
+    public override void ForceKill()
+    {
+        base.ForceKill();
+        if (cts == null)
+            return;
+        
+        cts.Cancel();
+        cts.Dispose();
+        cts = null;
+    }
+}

@@ -8,7 +8,8 @@ public class SimpleTextMaterialSwapper : SimpleSwapper
     [SerializeField] private TMP_Text text;
     [SerializeField] private SerializableDictionary<SimpleSwapType, Material> materials;
     [SerializeField] private SimpleSwapType currentType;
-
+    public override SimpleSwapType CurrentType => currentType;
+    
     private void Awake()
     {
         if (text == null)

@@ -24,8 +24,8 @@ namespace WholeMart
         {
             return assetType switch
             {
-                AssetType.PreBooster1 => BoosterType.PowerCell,
-                AssetType.PreBooster2 => BoosterType.TimerSuper,
+                AssetType.PreBooster1 => BoosterType.ReadyRocket,
+                AssetType.PreBooster2 => BoosterType.ReadyTimer,
                 _ => throw new ArgumentException($"Invalid asset type: {assetType}"),
             };
         }
@@ -34,8 +34,8 @@ namespace WholeMart
         {
             return boosterType switch
             {
-                BoosterType.PowerCell => AssetType.PreBooster1,
-                BoosterType.TimerSuper => AssetType.PreBooster2,
+                BoosterType.ReadyRocket => AssetType.PreBooster1,
+                BoosterType.ReadyTimer => AssetType.PreBooster2,
                 _ => throw new ArgumentException($"Invalid booster type: {boosterType}"),
             };
         }
@@ -54,9 +54,9 @@ namespace WholeMart
         {
             return assetType switch
             {
-                AssetType.InGameItem1 => ItemType.Magnet,
-                AssetType.InGameItem2 => ItemType.PopSlot,
-                AssetType.InGameItem3 => ItemType.ShineObject,
+                AssetType.InGameItem1 => ItemType.Vacuum,
+                AssetType.InGameItem2 => ItemType.Spring,
+                AssetType.InGameItem3 => ItemType.Fan,
                 AssetType.InGameItem4 => ItemType.FreezingBeam,
                 _ => throw new ArgumentException($"Invalid asset type: {assetType}"),
             };
@@ -66,9 +66,9 @@ namespace WholeMart
         {
             return itemType switch
             {
-                ItemType.Magnet => AssetType.InGameItem1,
-                ItemType.PopSlot => AssetType.InGameItem2,
-                ItemType.ShineObject => AssetType.InGameItem3,
+                ItemType.Vacuum => AssetType.InGameItem1,
+                ItemType.Spring => AssetType.InGameItem2,
+                ItemType.Fan => AssetType.InGameItem3,
                 ItemType.FreezingBeam => AssetType.InGameItem4,
                 _ => throw new ArgumentException($"Invalid item type: {itemType}"),
             };

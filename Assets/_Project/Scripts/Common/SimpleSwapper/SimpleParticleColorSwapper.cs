@@ -9,7 +9,8 @@ public class SimpleParticleColorSwapper : SimpleSwapper
     [SerializeField] private new ParticleSystem particleSystem;
     [SerializeField] private SerializableDictionary<SimpleSwapType, Color> colors;
     [SerializeField] private SimpleSwapType currentType;
-
+    public override SimpleSwapType CurrentType => currentType;
+    
     private void Awake()
     {
         if (particleSystem == null)

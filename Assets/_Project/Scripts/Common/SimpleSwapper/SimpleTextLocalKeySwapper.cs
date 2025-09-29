@@ -7,7 +7,8 @@ public class SimpleTextLocalKeySwapper : SimpleSwapper
     [SerializeField] private TMP_Text text;
     [SerializeField] private SerializableDictionary<SimpleSwapType, string> keys;
     [SerializeField] private SimpleSwapType currentType;
-
+    public override SimpleSwapType CurrentType => currentType;
+    
     private async void Awake()
     {
         if (text == null)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using Cysharp.Text;
 using PrimeTween;
 using SRF;
@@ -168,7 +169,7 @@ namespace WholeMart.UI
             }
         }
 
-        public async Awaitable RunClearAnimationAsync()
+        public async Awaitable RunClearAnimationAsync(CancellationToken token)
         {
             // animationClip.events;
             _isClearAnimationRunning = true;
@@ -218,17 +219,25 @@ namespace WholeMart.UI
                 });
             }
 
-            await Awaitable.WaitForSecondsAsync(propDropTime);
-            PlayCartEat();
-            await Awaitable.WaitForSecondsAsync(cartEatDuration+1);
-
-            // 모든 애니메이션이 종료된 후 생성된 프랍 정리
-            for (var i = 0; i < props.Count; i++)
+            await Awaitable.WaitForSecondsAsync(propDropTime, token);
+            if (token.IsCancellationRequested)
             {
-                var prop = props[i];
-                if (prop != null)
+                RemoveAllProps(props);
+                return;
+            }
+            PlayCartEat();
+            await Awaitable.WaitForSecondsAsync(cartEatDuration + 1, token);
+            // 모든 애니메이션이 종료된 후 생성된 프랍 정리
+            RemoveAllProps(props);
+            void RemoveAllProps(List<InGameNormalProp> p)
+            {
+                for (var i = 0; i < p.Count; i++)
                 {
-                    Destroy(prop.gameObject);
+                    var prop = p[i];
+                    if (prop != null)
+                    {
+                        Destroy(prop.gameObject);
+                    }
                 }
             }
         }

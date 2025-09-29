@@ -42,6 +42,7 @@ namespace WholeMart.UI
         [SerializeField] private float buttonMoveDuration = 0.5f;
         [SerializeField] private MainBottomButton[] bottomButtons;
         [SerializeField] private RectTransform pageIndicator;
+        [SerializeField] private GameObject blockTouchArea;
 
         private int activatePageIdx;
         public int ActivatePageIndex => activatePageIdx;
@@ -50,6 +51,19 @@ namespace WholeMart.UI
 
         private LobbyEnterInfo lobbyEnterInfo;
         public LobbyEnterInfo LobbyEnterInfo => lobbyEnterInfo;
+        
+        private int touchBlockRefCount = 0;
+        public void AddTouchBlockRef()
+        {
+            touchBlockRefCount++;
+            blockTouchArea.SetActive(touchBlockRefCount > 0);
+        }
+
+        public void ReleaseTouchBlockRef()
+        {
+            touchBlockRefCount = Math.Max(0, touchBlockRefCount - 1);
+            blockTouchArea.SetActive(touchBlockRefCount > 0);
+        }
 
         public LobbyEnvironmentRoot LobbyEnvironmentRoot { get; private set; }
 
@@ -86,6 +100,7 @@ namespace WholeMart.UI
         
         private async Awaitable EnterAsync(object param)
         {
+            lobbyEnterInfo = param as LobbyEnterInfo;
             if (lobbyEnv != null && lobbyEnv.RuntimeKeyIsValid())
             {
                 var handle = lobbyEnv.InstantiateAsync();
@@ -101,7 +116,10 @@ namespace WholeMart.UI
 
             await SceneTransition.FadeOutAsync();
             
-            lobbyEnterInfo = param as LobbyEnterInfo;
+            if (lobbyEnterInfo.enterState == LobbyEnterInfo.EnterState.Win)
+            {
+                
+            }
         }
 
         protected override void OnPostExit()

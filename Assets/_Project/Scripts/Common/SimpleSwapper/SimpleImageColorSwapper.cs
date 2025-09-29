@@ -7,6 +7,7 @@ public class SimpleImageColorSwapper : SimpleSwapper
     [SerializeField] private Image image;
     [SerializeField] private SerializableDictionary<SimpleSwapType, Color> colors;
     [SerializeField] private SimpleSwapType currentType;
+    public override SimpleSwapType CurrentType => currentType;
 
     private void Awake()
     {

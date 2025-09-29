@@ -9,6 +9,7 @@ public class SimpleGameObjectActiveSwapper : SimpleSwapper
 {
     [SerializeField] private SerializableDictionary<GameObject, Item> objects;
     [SerializeField] private SimpleSwapType currentType;
+    public override SimpleSwapType CurrentType => currentType;
 
     [Serializable]
     public class Item

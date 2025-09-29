@@ -43,10 +43,11 @@ namespace WholeMart
         Paint = 15,
         LevelBoxPoint = 16,
         ColorBoxPoint = 17,
-        MaxHeart = 18,
-        InfiniteHeart = 19,
-        InfinitePreBooster1 = 20,
-        InfinitePreBooster2 = 21,
+        SeasonPassPremium = 18,
+        MaxHeart = 50,
+        InfiniteHeart = 52,
+        InfinitePreBooster1 = 53,
+        InfinitePreBooster2 = 54,
         GameClear = 99,
     }
 
@@ -814,36 +815,18 @@ namespace WholeMart
     {
         None = 0,
         Rocket = 1,
-        PowerCell = 2,
+        ReadyRocket = 2,
         Timer = 3,
-        TimerSuper = 4,
-        ShineObject = 5,
-        Coin = 6,
-        CoinSuper = 7,
-        RocketEnhanced = 8,
+        ReadyTimer = 4,
     }
 
     public enum ItemType
     {
         None = 0,
-        MagnifyingGlass = 1,
-        PopSlot = 2,
-        GoldFinger = 3,
+        Vacuum = 1,
+        Spring = 2,
+        Fan = 3,
         FreezingBeam = 4,
-        ShineObject = 5,
-        Magnet = 6,
-        Fan = 7,
-    }
-
-    public enum MapThemeType
-    {
-        None = 0,
-        Farm = 1,
-        City = 2,
-        MiddleEaste = 3,
-        IceLand = 4,
-        WesternUS = 5,
-        Ocean = 6,
     }
 
     public enum ContentsType
