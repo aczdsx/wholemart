@@ -27,19 +27,6 @@ namespace WholeMart.InGame
         private Camera mainCamera;
         public static Camera MainCamera => Instance.mainCamera;
 
-        // private Dictionary<eGameEventType, int> additionalGameEventCount = new Dictionary<eGameEventType, int>();
-        // public int GetAdditionalGameEventCount(eGameEventType eventType)
-        // {
-        //     return additionalGameEventCount.GetValueOrDefault(eventType, 0);
-        // }
-        // public void AddAdditionalGameEventCount(eGameEventType eventType, int count)
-        // {
-        //     if (!additionalGameEventCount.TryAdd(eventType, count))
-        //     {
-        //         additionalGameEventCount[eventType] += count;
-        //     }
-        // }
-
         protected void Awake()
         {
             Instance = this;

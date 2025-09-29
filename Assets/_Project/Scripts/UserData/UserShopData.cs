@@ -65,5 +65,11 @@ namespace WholeMart
             var history = data.assets.Find(h => h.productId == productId);
             return history?.purchaseCount ?? 0;
         }
+        
+        public void ClearPurchaseHistory()
+        {
+            data.assets.Clear();
+            isDirty = true;
+        }
     }
 }
