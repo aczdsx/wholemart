@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Reflection;
 using JetBrains.Annotations;
@@ -9,6 +10,7 @@ using WholeMart;
 using WholeMart.InGame.Prop;
 using UnityEditor;
 using WholeMart.Common;
+using Debug = UnityEngine.Debug;
 
 public class PropIconCaptureSceneController : MonoBehaviour
 {
@@ -16,11 +18,39 @@ public class PropIconCaptureSceneController : MonoBehaviour
     [SerializeField] private Transform captureRoot;
     [SerializeField] private PropIconTest test;
     [SerializeField] private BMSlider gauge;
+    [SerializeField] private string testPropType = "P1_Alphabet_A_Blue_S";
     
     private RenderTexture renderTexture;
-    
-    void Start()
+
+    private PropType[] allPropTypes;
+
+    public PropType[] AllPropTypes
     {
+        get
+        {
+            if (allPropTypes == null)
+            {
+                var allPropTypes = System.Enum.GetValues(typeof(PropType)) as PropType[];
+                var skipList = new List<PropType>
+                {
+                    PropType.None, PropType.Booster_Rocket, PropType.Booster_Rocket_AD, PropType.Booster_Time,
+                };
+                this.allPropTypes = System.Array.FindAll(allPropTypes, x => !skipList.Contains(x));
+            }
+            return allPropTypes;
+        }
+    }
+
+    bool isReady = false;
+    
+    private void Start()
+    {
+        StartAsync().Forget();
+    }
+    private async Awaitable StartAsync()
+    {
+        await Awaitable.NextFrameAsync();
+
         renderTexture = new RenderTexture(128, 128, 24, RenderTextureFormat.ARGB32);
         renderTexture.Create();
         captureCamera.targetTexture = renderTexture;
@@ -31,25 +61,38 @@ public class PropIconCaptureSceneController : MonoBehaviour
 
         Application.runInBackground = true;
         CreateDirectory();
-
+    
+        await PropLoader.Instance.LoadProps(AllPropTypes);
+        isReady = true;
+    }
+    
+    public void OnClickTest()
+    {
+        if (!isReady)
+            return;
+        
+        if (System.Enum.TryParse<PropType>(testPropType, out var propType))
+        {
+            Capture(propType);
+            test.SetThumbnailAsync(propType).Forget();
+        }
+    }
+    
+    public void OnClickAll()
+    {
+        if (isReady)
+            return;
+        
         CaptureAll().Forget();
     }
     
     private async Awaitable CaptureAll()
     {
-        await Awaitable.NextFrameAsync();
-        var allPropTypes = System.Enum.GetValues(typeof(PropType)) as PropType[];
-        var skipList = new List<PropType>
-        {
-            PropType.None, PropType.Booster_Rocket, PropType.Booster_Rocket_AD, PropType.Booster_Time,
-        };
-        allPropTypes = System.Array.FindAll(allPropTypes, x => !skipList.Contains(x));
-        await PropLoader.Instance.LoadProps(allPropTypes);
-        var totalCount = allPropTypes.Length;
+        var totalCount = AllPropTypes.Length;
         gauge.SetValue(0, totalCount);
         var currentCount = 0;
         var elapsed = 0;
-        foreach (PropType propType in allPropTypes)
+        foreach (PropType propType in AllPropTypes)
         {
             Capture(propType);
             currentCount++;
@@ -62,7 +105,7 @@ public class PropIconCaptureSceneController : MonoBehaviour
         }
 
         gauge.SetValue(currentCount, totalCount);
-        test.SetThumbnailAsync(allPropTypes[^1]);
+        test.SetThumbnailAsync(AllPropTypes[^1]);
     }
     
     private void Capture(PropType propType)
