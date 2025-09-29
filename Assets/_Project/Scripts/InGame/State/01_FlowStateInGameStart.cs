@@ -93,9 +93,9 @@ namespace WholeMart.InGame.State
 
                 var prefab = (useRocket, useSandglass) switch
                 {
-                    (true, true) => "VFX/Prefabs/Booster_Double.prefab",
-                    (true, false) => "VFX/Prefabs/Booster_Rocket.prefab",
-                    (false, true) => "VFX/Prefabs/Booster_time.prefab",
+                    (true, true) => "Prefabs/VFX/Booster/Booster_Double.prefab",
+                    (true, false) => "Prefabs/VFX/Booster/Booster_Rocket.prefab",
+                    (false, true) => "Prefabs/VFX/Booster/Booster_time.prefab",
                     _ => string.Empty
                 };
 
