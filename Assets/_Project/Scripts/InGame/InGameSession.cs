@@ -320,9 +320,11 @@ namespace WholeMart.InGame
                 // }
             }
             
+            var stageData = UserDataManager.Instance.GetStageData();
             InGameChallengeInfo challengeInfo = default;
             var mileStoneData = UserDataManager.Instance.GetMileStoneData();
-            if (mileStoneData.Season != 0 && !mileStoneData.IsServerEnd)
+            var isUnlocked = SpecOptionDict.MileStoneUnlockStage <= stageData.NextStage;
+            if (isUnlocked && mileStoneData.Season != 0)
             {
                 var spec = SpecDataManager.Instance.SpecChallengeObject.Get(mileStoneData.Season);
                 challengeInfo = new InGameChallengeInfo
@@ -333,7 +335,6 @@ namespace WholeMart.InGame
                 };
             }
 
-            var stageData = UserDataManager.Instance.GetStageData();
             stageData.StartPlaying(!isInfHeart);
             
             // var isAdBoost = Facade.IsAdBoost;

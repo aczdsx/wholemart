@@ -12,9 +12,6 @@ public class PopupMileStoneIntro : UILayer
 {
     [SerializeField] private TMP_Text txtTime;
 
-    [SerializeField] private SimpleSwapper ticketSwapper;
-    [SerializeField] private BMButton btnPlay;
-
     private bool _isGuide;
     private int currentSeasonId = 0;
 
@@ -22,8 +19,14 @@ public class PopupMileStoneIntro : UILayer
     {
         base.OnPreEnter(param);
         currentSeasonId = UserDataManager.Instance.GetMileStoneData().Season;
-        ticketSwapper.Swap(SimpleSwapType.Custom_0 + (currentSeasonId - 1));
+        // ticketSwapper.Swap(SimpleSwapType.Custom_0 + (currentSeasonId - 1));
         UpdateTimer();
+    }
+    
+    public void OnClickClose()
+    {
+        SceneUILayerManager.Instance.PopUILayer(this);
+        SceneUILayerManager.Instance.PushUILayerAsync<PopupMileStone>().Forget();
     }
 
     public void OnClickPlay()

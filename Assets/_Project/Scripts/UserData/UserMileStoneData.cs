@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using MemoryPack;
@@ -82,12 +83,17 @@ namespace WholeMart
         public override void InitData()
         {
             Load();
-            
             data._unclaimedPoint = 0;
+            CheckSeason();
+            TimerManager.Instance.AddTimer(TimerType.Milestone, data._endTimestamp.ToDateTime());
+            TimerManager.Instance.AddListener(TimerType.Milestone, TimerEventType.TimerEnd, SeasonEnded);
+        }
 
+        private void SeasonEnded(DateTime startTime, DateTime endTime)
+        {
             CheckSeason();
         }
-        
+
         private (int seasonId, int seasonEndTimestamp) GetGlobalChallengeIdByCurrentTime()
         {
             // 전체 챌린지 종류 수 : 4

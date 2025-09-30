@@ -106,6 +106,9 @@ namespace WholeMart
         private static int? levelFailCost;
         public static int LevelFailCost => levelFailCost ??= GetOptionFromSpec_Int("LEVEL_FAIL_COST", 100);
 
+        private static int? mileStoneUnlockStage;
+        public static int MileStoneUnlockStage => mileStoneUnlockStage ??= GetOptionFromSpec_Int("MILESTONE_UNLOCK_STAGE", 10);
+
 
         #region GetMethods
         

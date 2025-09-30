@@ -25,7 +25,7 @@ public class PopupMileStone : UILayer
     [SerializeField] private TMP_Text txtTime;
     [SerializeField] private BMSlider sliderGauge;
     [SerializeField] private CellItemViewCommon cellItemReward;
-    [SerializeField] private SimpleSwapper ticketSwapper;
+    [SerializeField] private SimpleSwapper[] ticketSwappers;
     
     private ObjectPool<GameObject> tableViewPool;
     private int currentSeasonId = 0;
@@ -138,7 +138,7 @@ public class PopupMileStone : UILayer
             cellItemReward.SetData(new RewardData(reward, reward.RewardAmount), null);
         }
 
-        ticketSwapper.Swap(SimpleSwapType.Custom_0 + (mileStoneData.Season - 1));
+        ticketSwappers.Swap(SimpleSwapType.Custom_0 + (mileStoneData.Season - 1));
 
         tableView.RefreshAll();
         UpdateTimer();
