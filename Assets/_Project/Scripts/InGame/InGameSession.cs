@@ -229,7 +229,7 @@ namespace WholeMart.InGame
             await SceneTransition.FadeInAsync();
             
             
-            SceneLoading.GoToNextScene("Game", null, lobbyEnterInfo);
+            SceneLoading.GoToNextScene("Lobby", null, lobbyEnterInfo);
 
             // Facade.CurrentScreenFadeInOut = Facade.ScreenFadeInOutLoading;
             // Facade.CurrentScreenFadeInOut.FadeOut(Color.black, () =>
