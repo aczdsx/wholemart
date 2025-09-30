@@ -19,18 +19,6 @@ namespace WholeMart
     }
 
     [GeneratorSpecData]
-    public partial class SpecPack
-    {
-        /// #SheetIndex
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public global::WholeMart.PackTheme theme;
-        public int coming_soon;
-        public int stage_start;
-        public int stage_end;
-    }
-
-    [GeneratorSpecData]
     public partial class SpecRewardGroup
     {
         [GeneratorId(nameof(id), typeof(int))]
@@ -66,6 +54,18 @@ namespace WholeMart
         public float price;
         public int purchase_count;
         public int time_deal_sec;
+        public int reward_group_id;
+    }
+
+    [GeneratorSpecData]
+    public partial class SpecPass
+    {
+        /// #Menu
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public int step;
+        public bool is_premium;
+        public int required_point;
         public int reward_group_id;
     }
 
@@ -126,13 +126,59 @@ namespace WholeMart
     }
 
     [GeneratorSpecData]
-    public partial class SpecLeagueStageInfo
+    public partial class SpecStageInfo
     {
         /// #Menu
         [GeneratorId(nameof(id), typeof(int))]
         public int id;
-        [GeneratorIdToData(nameof(stage_id), typeof(SpecStageInfo))]
         public int stage_id;
+        public global::WholeMart.Difficulty difficulty;
+        public int tutorial_id;
+        public int combo_per_one_cycle;
+        public int limit_time;
+        public int star_3_limit;
+        public int star_2_limit;
+        public int[] mission_index_list = global::System.Array.Empty<int>();
+        public global::WholeMart.PropType prop_type_0;
+        public int prop_count_0;
+        public global::WholeMart.PropType prop_type_1;
+        public int prop_count_1;
+        public global::WholeMart.PropType prop_type_2;
+        public int prop_count_2;
+        public global::WholeMart.PropType prop_type_3;
+        public int prop_count_3;
+        public global::WholeMart.PropType prop_type_4;
+        public int prop_count_4;
+        public global::WholeMart.PropType prop_type_5;
+        public int prop_count_5;
+        public global::WholeMart.PropType prop_type_6;
+        public int prop_count_6;
+        public global::WholeMart.PropType prop_type_7;
+        public int prop_count_7;
+        public global::WholeMart.PropType prop_type_8;
+        public int prop_count_8;
+        public global::WholeMart.PropType prop_type_9;
+        public int prop_count_9;
+        public global::WholeMart.PropType prop_type_10;
+        public int prop_count_10;
+        public global::WholeMart.PropType prop_type_11;
+        public int prop_count_11;
+        public global::WholeMart.PropType prop_type_12;
+        public int prop_count_12;
+        public global::WholeMart.PropType prop_type_13;
+        public int prop_count_13;
+    }
+
+    [GeneratorSpecData]
+    public partial class SpecPack
+    {
+        /// #SheetIndex
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public global::WholeMart.PackTheme theme;
+        public int coming_soon;
+        public int stage_start;
+        public int stage_end;
     }
 
     [GeneratorSpecData]
@@ -183,50 +229,6 @@ namespace WholeMart
     }
 
     [GeneratorSpecData]
-    public partial class SpecStageInfo
-    {
-        /// #Menu
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public int stage_id;
-        public global::WholeMart.Difficulty difficulty;
-        public int tutorial_id;
-        public int combo_per_one_cycle;
-        public int limit_time;
-        public int star_3_limit;
-        public int star_2_limit;
-        public int[] mission_index_list = global::System.Array.Empty<int>();
-        public global::WholeMart.PropType prop_type_0;
-        public int prop_count_0;
-        public global::WholeMart.PropType prop_type_1;
-        public int prop_count_1;
-        public global::WholeMart.PropType prop_type_2;
-        public int prop_count_2;
-        public global::WholeMart.PropType prop_type_3;
-        public int prop_count_3;
-        public global::WholeMart.PropType prop_type_4;
-        public int prop_count_4;
-        public global::WholeMart.PropType prop_type_5;
-        public int prop_count_5;
-        public global::WholeMart.PropType prop_type_6;
-        public int prop_count_6;
-        public global::WholeMart.PropType prop_type_7;
-        public int prop_count_7;
-        public global::WholeMart.PropType prop_type_8;
-        public int prop_count_8;
-        public global::WholeMart.PropType prop_type_9;
-        public int prop_count_9;
-        public global::WholeMart.PropType prop_type_10;
-        public int prop_count_10;
-        public global::WholeMart.PropType prop_type_11;
-        public int prop_count_11;
-        public global::WholeMart.PropType prop_type_12;
-        public int prop_count_12;
-        public global::WholeMart.PropType prop_type_13;
-        public int prop_count_13;
-    }
-
-    [GeneratorSpecData]
     public partial class SpecFakeRank
     {
         [GeneratorId(nameof(id), typeof(int))]
@@ -245,17 +247,6 @@ namespace WholeMart
         public int streak_id;
         public int streak_step;
         public int reward_group_id;
-    }
-
-    [GeneratorSpecData]
-    public partial class SpecEnhancedBooster
-    {
-        /// #Menu
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public global::WholeMart.BoosterType origin_booster_type;
-        public global::WholeMart.BoosterType target_booster_type;
-        public int target_winning_count;
     }
 
     [GeneratorSpecData]

@@ -9,7 +9,8 @@ public class SimpleObjectActiveSwapper : SimpleSwapper
 {
     [SerializeField] private SerializableDictionary<SimpleSwapType, Item> objects;
     [SerializeField] private SimpleSwapType currentType;
-
+    public override SimpleSwapType CurrentType => currentType;
+    
     [Serializable]
     public class Item
     {

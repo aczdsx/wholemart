@@ -162,7 +162,7 @@ namespace WholeMart.InGame.UI
         {
             if (InGameManager.Instance.CurrentFlowState is FlowStateInGamePlay)
             {
-                SceneUILayerManager.Instance.PushUILayerAsync<PopupPause>().Forget();
+                SceneUILayerManager.Instance.PushUILayerAsync<PopupPause>(InGameManager.Instance.Context).Forget();
             }
         }
     }

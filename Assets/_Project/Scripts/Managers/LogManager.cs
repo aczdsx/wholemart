@@ -322,12 +322,12 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
-            parameters.Clear();
-            parameters["step"] = step;
-            // parameters["isFirstPlay"] = isFirstPlay;
+            // parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
+            // parameters.Clear();
+            // parameters["step"] = step;
+            // // parameters["isFirstPlay"] = isFirstPlay;
 
-            ReportCustom("progress", parameters);
+            CAppEventLite.ReportProgress(step);
         }
         catch (Exception e)
         {
@@ -339,20 +339,20 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         }
     }
 
-    public static void loading_progress(int step)
-    {
-        try
-        {
-            // var time = (int) (DateTime.UtcNow.TotalSeconds() - SplashManager.LoadingStartUnixSec);
-            // SplashManager.RESPONSE_OK_COUNT++;
-            //
-            // CAppEvent.ReportLoadingProgress(step, time, SplashManager.RESPONSE_OK_COUNT, SplashManager.RESPONSE_FAIL_COUNT);
-        }
-        catch (Exception e)
-        {
-            APPEVENT_CRASH("loading_progress");
-        }
-    }
+    // public static void loading_progress(int step)
+    // {
+    //     try
+    //     {
+    //         var time = (int) (DateTime.UtcNow.TotalSeconds() - SplashManager.LoadingStartUnixSec);
+    //         SplashManager.RESPONSE_OK_COUNT++;
+    //         
+    //         CAppEvent.ReportLoadingProgress(step, time, SplashManager.RESPONSE_OK_COUNT, SplashManager.RESPONSE_FAIL_COUNT);
+    //     }
+    //     catch (Exception e)
+    //     {
+    //         APPEVENT_CRASH("loading_progress");
+    //     }
+    // }
 
     #endregion
 

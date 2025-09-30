@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CookApps.Iap.Result;
 using MemoryPack;
 using UnityEngine;
 using WholeMart.Common;
@@ -34,9 +35,16 @@ namespace WholeMart
             CookAppsIapWrapper.OnPurchaseSuccess -= RecordPurchase;
         }
         
-        public void RecordPurchase(string productId)
+        public void RecordPurchase(PurchaseResult result)
         {
-            var history = data.assets.Find(h => h.productId == productId);
+            //AppsFlyer 결제 이벤트 호출
+            AppsflyerManager.Instance.SendPurchaseEvent(result);
+            if (data.assets.Count == 0)
+            {
+                AppsflyerManager.Instance.SendFirstTimePurchaseEvent(result);
+            }
+            
+            var history = data.assets.Find(h => h.productId == result.ProductId);
             if (history != null)
             {
                 history.purchaseCount++;
@@ -45,7 +53,7 @@ namespace WholeMart
             {
                 data.assets.Add(new UserShopHistory
                 {
-                    productId = productId,
+                    productId = result.ProductId,
                     purchaseCount = 1
                 });
             }
@@ -56,6 +64,12 @@ namespace WholeMart
         {
             var history = data.assets.Find(h => h.productId == productId);
             return history?.purchaseCount ?? 0;
+        }
+        
+        public void ClearPurchaseHistory()
+        {
+            data.assets.Clear();
+            isDirty = true;
         }
     }
 }

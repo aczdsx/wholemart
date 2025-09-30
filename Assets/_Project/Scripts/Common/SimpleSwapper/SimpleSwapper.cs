@@ -21,6 +21,7 @@ public enum SimpleSwapType
 
 public abstract class SimpleSwapper : CachedMonoBehaviour
 {
+    public abstract SimpleSwapType CurrentType { get; }
     public abstract void Swap(SimpleSwapType swapType);
 }
 

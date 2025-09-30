@@ -17,18 +17,20 @@ namespace WholeMart.Common
     {
         [SerializeField] private TMP_Text heartCount;
         [SerializeField] private TMP_Text heartTimer;
-        
-        public void SetComponents(TMP_Text heartCount, TMP_Text heartTimer)
+        [SerializeField] private SimpleSwapper[] infiniteSwappers;
+
+        public void SetComponents(TMP_Text heartCount, TMP_Text heartTimer, SimpleSwapper[] infiniteSwappers = null)
         {
             this.heartCount = heartCount;
             this.heartTimer = heartTimer;
+            this.infiniteSwappers = infiniteSwappers;
         }
         
         public CurrentHeartState Refresh()
         {
             // first, check if infinite heart is active
             var infiniteEndTime = TimerManager.Instance.GetEndTime(TimerType.InfiniteHeartTimer);
-        
+            infiniteSwappers?.Swap(infiniteEndTime > ServerTime.GetServerTime() ? SimpleSwapType.Normal : SimpleSwapType.Disabled);
             if (infiniteEndTime > ServerTime.GetServerTime())
             {
                 var remaining = infiniteEndTime - ServerTime.GetServerTime();

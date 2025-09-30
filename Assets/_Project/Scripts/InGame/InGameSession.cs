@@ -187,6 +187,25 @@ namespace WholeMart.InGame
                 basicData.AddWinStreak();
             }
             basicData.AddLevelBoxCount(1);
+            LogProgressEvent(context.EnterInfo.StageInfo.StageId);
+            void LogProgressEvent(int stageId)
+            {
+                switch (stageId)
+                {
+                    case 1: LogManager.progress(1); break;
+                    case 3: LogManager.progress(2); break;
+                    case 5: LogManager.progress(3); break;
+                    case 7: LogManager.progress(4); break;
+                    case 10: LogManager.progress(5); break;
+                    case 15: LogManager.progress(6); break;
+                    case 20: LogManager.progress(7); break;
+                    case 30: LogManager.progress(8); break;
+                    case 45: LogManager.progress(9); break;
+                    case 60: LogManager.progress(10); break;
+                    case 80: LogManager.progress(11); break;
+                    case 100: LogManager.progress(12); break;
+                }
+            }
         }
         
         public static void InGameFailProcess(InGameContext context)
@@ -210,7 +229,7 @@ namespace WholeMart.InGame
             await SceneTransition.FadeInAsync();
             
             
-            SceneLoading.GoToNextScene("Game", null, lobbyEnterInfo);
+            SceneLoading.GoToNextScene("Lobby", null, lobbyEnterInfo);
 
             // Facade.CurrentScreenFadeInOut = Facade.ScreenFadeInOutLoading;
             // Facade.CurrentScreenFadeInOut.FadeOut(Color.black, () =>

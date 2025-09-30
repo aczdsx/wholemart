@@ -3,16 +3,15 @@ using RabbitDog.UIManagements;
 using TMPro;
 using UnityEngine;
 using WholeMart;
+using WholeMart.Common;
 
 public class PreBoosterNode : CachedMonoBehaviour
 {
     [SerializeField] private AssetType assetType;
-    [SerializeField] private SimpleSwapper iconSwapper;
-    [SerializeField] private GameObject countNode;
+    // [SerializeField] private SimpleSwapper iconSwapper;
+    [SerializeField] private SimpleSwapper[] stateSwappers; // disable : locked, 0: 0개, 1: 1개이상, 2: 선택됬을 때, 3: 무한, 4: 공짜
     [SerializeField] private TMP_Text count;
-    [SerializeField] private GameObject infiniteNode;
     [SerializeField] private TMP_Text infiniteTimer;
-    [SerializeField] private GameObject selectedNode;
 
     private bool isInfinite;
     public bool IsInfinite => isInfinite;
@@ -21,17 +20,18 @@ public class PreBoosterNode : CachedMonoBehaviour
 
     private void Awake()
     {
-        // UserDataManager.OnItemChanged += OnItemChanged;
+        UserAssetDataContainer.OnAssetDataChanged += OnItemChanged;
     }
 
     protected override void OnDestroy()
     {
-        // UserDataManager.UserWallet.OnItemChanged -= OnItemChanged;
+        base.OnDestroy();
+        UserAssetDataContainer.OnAssetDataChanged -= OnItemChanged;
     }
 
-    private void OnItemChanged(AssetType assetType)
+    private void OnItemChanged(UserAsset asset)
     {
-        if (assetType == this.assetType)
+        if (assetType == asset.AssetType)
         {
             UpdateUI();
         }
@@ -39,40 +39,30 @@ public class PreBoosterNode : CachedMonoBehaviour
 
     public void UpdateUI()
     {
-        if (assetType is AssetType.PreBooster1 or AssetType.PreBooster2)
+        // TODO: disable
+        
+        TimerType timerType = assetType == AssetType.PreBooster1 ? TimerType.InfiniteReadyRocketTimer : TimerType.InfiniteReadySandglassTimer;
+        isInfinite = TimerManager.Instance.IsRunning(timerType);
+        if (isInfinite)
         {
-            TimerType timerType = assetType == AssetType.PreBooster1 ? TimerType.InfiniteReadyRocketTimer : TimerType.InfiniteReadySandglassTimer;
-            isInfinite = TimerManager.Instance.IsRunning(timerType);
-            infiniteNode.SetActive(isInfinite);
-            if (isInfinite)
-            {
-                isSelected = true;
-                selectedNode.SetActive(false);
-                countNode.SetActive(false);
-                return;
-            }
+            isSelected = true;
+            stateSwappers.Swap(SimpleSwapType.Custom_3);
+            return;
         }
-        else
-        {
-            infiniteNode.SetActive(false);
-        }
-
-        iconSwapper.Swap(assetType - AssetType.PreBooster1 + SimpleSwapType.Custom_0);
-
+        
         if (isSelected)
         {
-            countNode.SetActive(false);
-            selectedNode.SetActive(true);
+            stateSwappers.Swap(SimpleSwapType.Custom_2);
         }
         else
         {
             int itemCount = UserDataManager.Instance.GetAssetData().GetAssetAmount(assetType);
-            countNode.SetActive(true);
+            stateSwappers.Swap(itemCount > 0 ? SimpleSwapType.Custom_1 : SimpleSwapType.Custom_0);
             count.text = itemCount.ToString();
-            selectedNode.SetActive(false);
         }
     }
 
+    private float elapsedTime = 0f;
     public void Update()
     {
         if (!isInfinite)
@@ -85,9 +75,18 @@ public class PreBoosterNode : CachedMonoBehaviour
         {
             UpdateUI();
         }
+        else
+        {
+            elapsedTime += Time.deltaTime;
+            if (elapsedTime >= 0.33333f)
+            {
+                var endTime = TimerManager.Instance.GetEndTime(assetType == AssetType.PreBooster1 ? TimerType.InfiniteReadyRocketTimer : TimerType.InfiniteReadySandglassTimer);
+                infiniteTimer.text = (endTime - ServerTime.GetServerTime()).ToLeftTimeStringCommon();
+                elapsedTime = 0f;
+            }
+        }
     }
 
-    // READY BOOSTER 용
     public void OnClick()
     {
         if (!isSelected)

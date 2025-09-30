@@ -86,5 +86,12 @@ namespace WholeMart
             MaxStage = SpecDataManager.Instance.SpecStageInfo.All[^1].StageId;
             NextStage = Math.Clamp(ClearedStage + 1, 1, MaxStage);
         }
+        
+        public void ForceSetStage(int stage)
+        {
+            data._clearedStage = stage;
+            UpdateMaxStage();
+            isDirty = true;
+        }
     }
 }

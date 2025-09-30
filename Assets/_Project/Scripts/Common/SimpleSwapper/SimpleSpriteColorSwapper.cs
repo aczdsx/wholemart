@@ -9,7 +9,8 @@ public class SimpleSpriteColorSwapper : SimpleSwapper
     [SerializeField] private SpriteRenderer image;
     [SerializeField] private SerializableDictionary<SimpleSwapType, Color> colors;
     [SerializeField] private SimpleSwapType currentType;
-
+    public override SimpleSwapType CurrentType => currentType;
+    
     private void Awake()
     {
         if (image == null)

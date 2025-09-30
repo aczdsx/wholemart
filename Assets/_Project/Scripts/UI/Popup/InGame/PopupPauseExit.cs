@@ -1,0 +1,115 @@
+using System.Collections.Generic;
+using System.Linq;
+using RabbitDog.UIManagements;
+using RabbitDog.Utility;
+using TMPro;
+using UnityEngine;
+using WholeMart;
+using WholeMart.InGame;
+using WholeMart.UI;
+
+public enum InGameLoseItemType
+{
+    HEART,
+    MILESTONE,
+    WINNING_STREAK,
+}
+
+public struct InGameLoseItem
+{
+    public InGameLoseItemType item;
+    public int count;
+
+    public InGameLoseItem(InGameLoseItemType _item, int _count)
+    {
+        item = _item;
+        count = _count;
+    }
+
+    public static List<InGameLoseItem> GetLoseItems(InGameContext context)
+    {
+        List<InGameLoseItem> loseItems = new ();
+        bool isUseHeart = !context.EnterInfo.IsInfHeart;
+        if (isUseHeart)
+            loseItems.Add(new InGameLoseItem(InGameLoseItemType.HEART, 1));
+        if (context.TicketGatheredCount > 0)
+            loseItems.Add(new InGameLoseItem(InGameLoseItemType.MILESTONE, context.TicketGatheredCount));
+        var stageId = context.EnterInfo.StageInfo.StageId;
+        if (stageId >= SpecOptionDict.LockStageWinningStreak)
+        {
+            var winStreak = UserDataManager.Instance.GetBasicData().WinStreak;
+            var maxWinningStreak = SpecDataManager.Instance.SpecStreak.All.Max(x => x.streak_step);
+            winStreak = Mathf.Clamp(winStreak, 0, maxWinningStreak);
+            if (winStreak > 0)
+                loseItems.Add(new InGameLoseItem(InGameLoseItemType.WINNING_STREAK, winStreak));
+        }
+        
+        return loseItems;
+    }
+}
+
+[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupPauseExit)]
+public class PopupPauseExit : UILayer
+{
+
+    [SerializeField] private GameObject goHeartIcon;
+    [SerializeField] private GameObject goWinningStreak;
+    [SerializeField] private List<GameObject> goWinningStreakBoxs;
+    [SerializeField] private GameObject goMileStone;
+    [SerializeField] private SimpleSwapper goMileStoneTicket;
+    [SerializeField] private TMP_Text txtMileStoneTicketCount;
+
+    private InGameContext context;
+    
+    protected override void OnPreEnter(object param)
+    {
+        base.OnPreEnter(param);
+        
+        context = param as InGameContext;
+        bool isUseHeart = !context.EnterInfo.IsInfHeart;
+        var iconCount = 0;
+        iconCount += isUseHeart ? 1 : 0;
+        goHeartIcon.SetActive(isUseHeart);
+
+        iconCount += context.TicketGatheredCount > 0 ? 1 : 0;
+        goMileStone.SetActive(context.TicketGatheredCount > 0);
+        if (context.TicketGatheredCount > 0)
+        {
+            goMileStoneTicket.Swap(SimpleSwapType.Custom_0 + (context.EnterInfo.CurrentChallengeInfo.PropType - PropType.Ticket_1));
+            txtMileStoneTicketCount.text = $"{context.TicketGatheredCount}";
+        }
+
+        var stageId = context.EnterInfo.StageInfo.StageId;
+        if (stageId >= SpecOptionDict.LockStageWinningStreak)
+        {
+            var winStreak = UserDataManager.Instance.GetBasicData().WinStreak;
+            var maxWinningStreak = SpecDataManager.Instance.SpecStreak.All.Max(x => x.streak_step);
+            winStreak = Mathf.Clamp(winStreak, 0, maxWinningStreak);
+            iconCount += winStreak > 0 ? 1 : 0;
+            goWinningStreak.SetActive(winStreak > 0);
+            for (var i = 0; i < goWinningStreakBoxs.Count; i++)
+            {
+                goWinningStreakBoxs[i].SetActive(i + 1 == winStreak);
+            }
+        }
+        else
+        {
+            goWinningStreak.SetActive(false);
+        }
+    }
+
+    public void OnClickGoToLobby()
+    {
+        var stageData = UserDataManager.Instance.GetStageData();
+        stageData.FailStage();
+        
+        bool isUseHeart = context.EnterInfo.IsInfHeart;
+        InGameSession.InGameFailProcess(context);
+        context.SendAppEventStageEnd("exit", InGameFailType.UserQuit);
+
+        InGameSession.EndScene(new LobbyEnterInfo
+        {
+            enterState = LobbyEnterInfo.EnterState.Fail
+        }).Forget();
+    }
+}

@@ -8,7 +8,8 @@ public class SimpleImageMaterialSwapper : SimpleSwapper
     [SerializeField] private Image image;
     [SerializeField] private SerializableDictionary<SimpleSwapType, Material> materials;
     [SerializeField] private SimpleSwapType currentType;
-
+    public override SimpleSwapType CurrentType => currentType;
+    
     private void Awake()
     {
         if (image == null)

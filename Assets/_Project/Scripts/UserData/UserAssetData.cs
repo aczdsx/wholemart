@@ -125,6 +125,26 @@ namespace WholeMart
             return true;
         }
         
+        public bool ConsumeAssets(List<SpecConsumeGroup> consumeGroups)
+        {
+            // 선검사
+            for (var i = 0; i < consumeGroups.Count; i++)
+            {
+                var group = consumeGroups[i];
+                if (!CanUseAsset(group.CostAssetType, (int)group.CostAmount))
+                    return false;
+            }
+            
+            // 실제 소모
+            for (var i = 0; i < consumeGroups.Count; i++)
+            {
+                var group = consumeGroups[i];
+                UseAsset(group.CostAssetType, (int)group.CostAmount);
+            }
+
+            return true;
+        }
+        
         public void AddReward(IReward reward)
         {
             if (reward.RewardType == RewardType.Asset)

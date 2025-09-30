@@ -1,4 +1,5 @@
-﻿using System;
+﻿#if UNITY_EDITOR
+using System;
 using UnityEditor;
 using UnityEditor.Localization;
 using UnityEditor.Localization.Plugins.Google;
@@ -54,3 +55,4 @@ namespace WholeMart.Common.Editor
         }
     }
 }
+#endif

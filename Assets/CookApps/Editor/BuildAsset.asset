@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: BuildAsset
   m_EditorClassIdentifier: 
   Assets:
+  - rid: 7892144512825294848
   - rid: 7892144399163064455
   references:
     version: 2
@@ -22,14 +23,16 @@ MonoBehaviour:
       data:
         Name: android-google-dev
         Target: 13
-        Identifier: 
-        Version: 1.0.0
+        Identifier: com.cookapps.wholemart3d
+        Version: 0.9.0
         UseAutoVersionCode: 1
         BaseVersionCode: 0
-        VersionCode: 67
+        VersionCode: 177
         Scenes:
         - Guid: 99c9720ab356a0642a771bea13969a05
-        AddDefine: []
+        AddDefine:
+        - __DEV
+        - __SRD
         RemoveDefine: []
         Parameters: []
         EnableCodeObfuscator: 0
@@ -45,10 +48,47 @@ MonoBehaviour:
         CodeGeneration: 0
         ManagedStrippingLevel: 4
         KeyStore:
-          keystoreName: 
-          keystorePass: 
-          keyaliasName: 
-          keyaliasPass: 
-        AppIcon: 
+          keystoreName: ca-bm-wm3d.keystore
+          keystorePass: cookapps
+          keyaliasName: cookapps
+          keyaliasPass: cookapps
+        AppIcon: 86fd07c69460440bab37ee1de5d1e0e2
+        AppIconForeground: 
+        AppIconBackground: 
+    - rid: 7892144512825294848
+      type: {class: BuildPlatformAndroid, ns: CookApps.Build.Asset, asm: CookApps.Build.Editor}
+      data:
+        Name: android-google-prod
+        Target: 13
+        Identifier: com.cookapps.wholemart3d
+        Version: 0.9.0
+        UseAutoVersionCode: 1
+        BaseVersionCode: 0
+        VersionCode: 177
+        Scenes:
+        - Guid: 99c9720ab356a0642a771bea13969a05
+        AddDefine: []
+        RemoveDefine:
+        - __DEV
+        - __SRD
+        Parameters: []
+        EnableCodeObfuscator: 0
+        IsProduction: 0
+        BuildOptions: 0
+        TargetSdkVersion: 0
+        CreateSymbols: 0
+        ExportAndroidStudioProject: 0
+        IsAAB: 1
+        SplitApplicationBinary: 0
+        IsMono: 0
+        Architecture: 2
+        CodeGeneration: 0
+        ManagedStrippingLevel: 4
+        KeyStore:
+          keystoreName: ca-bm-wm3d.keystore
+          keystorePass: cookapps
+          keyaliasName: cookapps
+          keyaliasPass: cookapps
+        AppIcon: 86fd07c69460440bab37ee1de5d1e0e2
         AppIconForeground: 
         AppIconBackground: 

@@ -10,6 +10,8 @@ public class SimpleSpriteSwapper : SimpleSwapper
     [SerializeField] private SerializableDictionary<SimpleSwapType, Sprite> sprites;
     [SerializeField] private SimpleSwapType currentType;
 
+    public override SimpleSwapType CurrentType => currentType;
+    
     private void Awake()
     {
         if (image == null)
