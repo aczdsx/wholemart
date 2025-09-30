@@ -9,7 +9,7 @@ using WholeMart.Common;
 using WholeMart.InGame;
 using WholeMart.UI;
 
-[RegisterUILayer(UILayerType.Cover, UILayerAddressConstants.PopupLevelClear)]
+[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupLevelClear)]
 public class PopupLevelClear : UILayer
 {
     [SerializeField] private GameObject LogoPanel;
