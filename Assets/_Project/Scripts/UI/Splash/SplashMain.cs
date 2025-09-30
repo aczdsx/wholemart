@@ -7,6 +7,7 @@ using RabbitDog.Utility;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Purchasing;
 using WholeMart;
+using WholeMart.InGame;
 using WholeMart.UI;
 
 [RegisterUILayer(UILayerType.Cover, UILayerAddressConstants.SplashMain)]
@@ -74,9 +75,18 @@ public class SplashMain : UILayer
 #if __DEV && __SRD
         SRDebug.Init();
 #endif
+        var stageData = UserDataManager.Instance.GetStageData();
         SceneTransition.Create<SceneTransition_Image>(SceneTransition_Image.TitleImagePath);
         await SceneTransition.FadeInAsync();
-        SceneLoading.GoToNextScene("Lobby");
+        if (stageData.NextStage < 3)
+        {
+            InGameSession.MakeInGameEnterInfo(null, out var inGameEnterInfo);
+            InGameSession.StartScene(inGameEnterInfo);
+        }
+        else
+        {
+            SceneUILayerManager.Instance.ChangeScene("Lobby");
+        }
     }
 
     protected override void OnBackButton(ref bool offPrevUI) { }
