@@ -90,7 +90,10 @@ namespace WholeMart.UI
             {
                 txtPlayBtn.text = "LobbyHome_Play".Localize();
             }
-            
+            for (var i = 0; i < preBoosterNodes.Length; i++)
+            {
+                preBoosterNodes[i].UpdateUI();
+            }
             // UpdateTimer();
 
             // var adRemainCount = PeriodicHelper.GetRemainCount(ePeriodicId.AdRocket);

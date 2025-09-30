@@ -181,7 +181,7 @@ namespace WholeMart.Common
     {
         public static string Localize(this string key)
         {
-            return key;
+            return LocalizationManager.Instance.GetString(key);
         }
         
         public static string Localize<T>(this string key, T arg1)

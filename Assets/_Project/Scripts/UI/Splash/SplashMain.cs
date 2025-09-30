@@ -6,6 +6,7 @@ using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Purchasing;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using WholeMart;
 using WholeMart.InGame;
 using WholeMart.UI;
@@ -27,7 +28,7 @@ public class SplashMain : UILayer
     {
         await Awaitable.NextFrameAsync();
         await SceneTransition.FadeOutAsync();
-
+ 
         var handle = audioControllerRef.InstantiateAsync();
         var audioController = await handle.WaitUntilDone();
         audioController.name = "AudioController";
@@ -45,7 +46,8 @@ public class SplashMain : UILayer
         LogManager.progress(0);
 
         LogManager.LOGIN();
-        LocalizationManager.Instance.Initialize("DefaultSet");
+        var handles = new List<Awaitable>();
+        handles.Add(LocalizationManager.Instance.Initialize("Localization"));
         TimerManager.Instance.Initialize(new TimerDataSourceImpl());
         
         //AppsFlyer 초기화
@@ -66,10 +68,10 @@ public class SplashMain : UILayer
                 type = ProductType.Consumable,
             });
         }
-        await CookAppsIapWrapper.Instance.Initialize(items, null);
+        var iapTask = CookAppsIapWrapper.Instance.Initialize(items, null);
 
-        await AtlasManager.Instance.Initialize("Data/AtlasManager.asset");
-        await TopPanelSingleUseHelper.Instance.Initialize("Prefabs/UI/Common/TopPanelBar/TopPanelContainer.prefab");
+        handles.Add(AtlasManager.Instance.Initialize("Data/AtlasManager.asset"));
+        handles.Add(TopPanelSingleUseHelper.Instance.Initialize("Prefabs/UI/Common/TopPanelBar/TopPanelContainer.prefab"));
         
         UserDataManager.Instance.GetBasicData().CheckSendRetentionEvent();
 #if __DEV && __SRD
@@ -77,7 +79,15 @@ public class SplashMain : UILayer
 #endif
         var stageData = UserDataManager.Instance.GetStageData();
         SceneTransition.Create<SceneTransition_Image>(SceneTransition_Image.TitleImagePath);
-        await SceneTransition.FadeInAsync();
+        handles.Add(SceneTransition.FadeInAsync());
+
+        for (var i = 0; i < handles.Count; i++)
+        {
+            await handles[i];
+        }
+
+        await iapTask;
+
         if (stageData.NextStage < 3)
         {
             InGameSession.MakeInGameEnterInfo(null, out var inGameEnterInfo);

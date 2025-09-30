@@ -36,7 +36,7 @@ namespace WholeMart.Common
                 var remaining = infiniteEndTime - ServerTime.GetServerTime();
                 // infinite heart is active
                 heartCount.text = "∞";
-                heartTimer.text = remaining.ToLeftTimeStringCommon();
+                heartTimer.text = remaining.ToLeftTimeStringHHMMSS();
                 return CurrentHeartState.Infinite;
             }
 
@@ -50,10 +50,13 @@ namespace WholeMart.Common
                 return CurrentHeartState.Full;
             }
 
-            var startTimestamp = heartData.Extra;
-            int endTimestamp = startTimestamp + SpecOptionDict.HeartRecoverTime;
-            heartTimer.SetText(endTimestamp.ToLeftTimeStringCommon());
-            return CurrentHeartState.Normal;
+            {
+                var startTimestamp = heartData.Extra;
+                int endTimestamp = startTimestamp + SpecOptionDict.HeartRecoverTime;
+                var remaining = endTimestamp - ServerTime.GetServerTime().ToIntTimestamp();
+                heartTimer.SetText(remaining.ToLeftTimeStringHHMMSS());
+                return CurrentHeartState.Normal;
+            }
         }
     }
 }

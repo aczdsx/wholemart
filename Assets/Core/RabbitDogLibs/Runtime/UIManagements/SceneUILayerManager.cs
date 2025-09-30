@@ -512,8 +512,8 @@ namespace RabbitDog.UIManagements
         {
             // z order 정렬
             uiLayerStacks[index].Layer.OnPreExit();
-            OnUITransitionEvent?.Invoke(UILayerTransition.Exiting, uiLayerStacks[index].Key, uiLayerStacks[index].Layer);
             uiLayerStacks[index].State = UILayerState.Exiting;
+            OnUITransitionEvent?.Invoke(UILayerTransition.Exiting, uiLayerStacks[index].Key, uiLayerStacks[index].Layer);
             UILayer uiLayer = uiLayerStacks[index].Layer;
             Action<object> callback = uiLayerStacks[index].CloseCallback;
             uiLayerStacks.RemoveAt(index);

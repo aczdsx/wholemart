@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using RabbitDog.Utility;
 using UnityEngine;
@@ -90,15 +91,17 @@ namespace RabbitDog.UIManagements
             }
             
             // 3. 현재씬에 떠있는 UI들 정리
-            for (var i = 0; i < uiLayerStacks.Count; i++)
+            var copy = new List<UILayerStackData>(uiLayerStacks);
+            for (var i = copy.Count - 1; i >= 0; i--)
             {
-                uiLayerStacks[i].Layer.OnPreExit();
-                uiLayerStacks[i].State = UILayerState.Exiting;
-                OnUITransitionEvent?.Invoke(UILayerTransition.Exiting, uiLayerStacks[i].Key, uiLayerStacks[i].Layer);
-                uiLayerStacks[i].Layer.OnPostExit();
-                OnUITransitionEvent?.Invoke(UILayerTransition.ExitFinished, uiLayerStacks[i].Key, uiLayerStacks[i].Layer);
-                Addressables.ReleaseInstance(uiLayerStacks[i].Layer.CachedGo);
-                Destroy(uiLayerStacks[i].Layer.CachedGo);
+                if (copy[i].State == UILayerState.Exiting)
+                    continue;
+                
+                copy[i].Layer.OnPreExit();
+                copy[i].State = UILayerState.Exiting;
+                copy[i].Layer.OnPostExit();
+                Addressables.ReleaseInstance(copy[i].Layer.CachedGo);
+                Destroy(copy[i].Layer.CachedGo);
             }
 
             uiLayerStacks.Clear();

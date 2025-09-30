@@ -21,7 +21,7 @@ namespace WholeMart.UI
 
         private void Awake()
         {
-            // goPlayPointer.SetActive(false);
+            goPlayPointer.SetActive(false);
         }
 
         public override void OnEnter()
@@ -37,7 +37,7 @@ namespace WholeMart.UI
             lobbyMain.TopPanelBar.AttachTo(CachedTr);
             TopPanelSingleUseHelper.Instance.GetPanel(TopPanelType.Heart).gameObject.SetActive(true);
         }
-
+        
         public void UpdateView(LobbyEnterInfo enterInfo, int stage)
         {
             cart.SetLevel(enterInfo?.enterState == LobbyEnterInfo.EnterState.Win ? stage - 1 : stage);
@@ -47,7 +47,7 @@ namespace WholeMart.UI
         public void OnClickPlay()
         {
             var nextStage = UserDataManager.Instance.GetStageData().NextStage;
-            var minStage = Mathf.Min(SpecOptionDict.LockBoostSizeUp, SpecOptionDict.LockBoostTimeUp);
+            var minStage = Mathf.Min(SpecOptionDict.LockPreBoosterRocket, SpecOptionDict.LockPreBoosterTimer);
             if (nextStage < minStage)
             {
                 var result = InGameSession.MakeInGameEnterInfo(null, out var enterInfo);
@@ -87,7 +87,12 @@ namespace WholeMart.UI
         
         public void ActivatePlayPointer()
         {
-            goPlayPointer.SetActive(true);
+            var nextStage = UserDataManager.Instance.GetStageData().NextStage;
+            var minStage = Mathf.Min(SpecOptionDict.LockPreBoosterRocket, SpecOptionDict.LockPreBoosterTimer);
+            if (nextStage < minStage)
+            {
+                goPlayPointer.SetActive(true);
+            }
         }
         
         

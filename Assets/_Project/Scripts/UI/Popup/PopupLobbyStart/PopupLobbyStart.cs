@@ -25,6 +25,7 @@ namespace WholeMart.UI
             base.OnPreEnter(param);
             isRetryPopup = param is true;
             view.UpdateView(isRetryPopup);
+            TopPanelBar.AddToUILayer(this, TopPanelType.Heart);
         }
         
         public void OnClickClose()

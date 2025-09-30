@@ -115,11 +115,14 @@ namespace WholeMart.UI
             GoTo(pages.Length / 2, false);
 
             await SceneTransition.FadeOutAsync();
-            
-            if (lobbyEnterInfo?.enterState == LobbyEnterInfo.EnterState.Win)
-            {
-                
-            }
+
+            RunEnterFlow();
+        }
+
+        protected override void OnPreExit()
+        {
+            base.OnPreExit();
+            TopPanelBar.AttachTo(TopPanelBar.CachedRectTr);
         }
 
         protected override void OnPostExit()
@@ -246,6 +249,17 @@ namespace WholeMart.UI
         public void OnClickBottomMenu(int toggleIdx)
         {
             GoTo(toggleIdx);
+        }
+                
+        private void RunEnterFlow()
+        {
+            var flowRunner = new LobbyEnterFlowRunner();
+            flowRunner.AddFlow(new EnterFlow_WinAnimation(this));
+            flowRunner.PrepareAllFlows();
+            flowRunner.StartRunFlow(() =>
+            {
+                GetPage<LobbyPage_Home>().ActivatePlayPointer();
+            });
         }
     }
 }

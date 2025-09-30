@@ -39,8 +39,15 @@ public class PreBoosterNode : CachedMonoBehaviour
 
     public void UpdateUI()
     {
-        // TODO: disable
-        
+        var nextStage = UserDataManager.Instance.GetStageData().NextStage;
+        var minStage = assetType == AssetType.PreBooster1 ? SpecOptionDict.LockPreBoosterRocket : SpecOptionDict.LockPreBoosterTimer;
+        if (nextStage < minStage)
+        {
+            stateSwappers.Swap(SimpleSwapType.Disabled);
+            isSelected = false;
+            isInfinite = false;
+            return;
+        }
         TimerType timerType = assetType == AssetType.PreBooster1 ? TimerType.InfiniteReadyRocketTimer : TimerType.InfiniteReadySandglassTimer;
         isInfinite = TimerManager.Instance.IsRunning(timerType);
         if (isInfinite)

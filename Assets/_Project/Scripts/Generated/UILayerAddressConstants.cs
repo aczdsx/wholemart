@@ -15,6 +15,7 @@ namespace WholeMart
         public const string PopupHeartBuy = "Prefabs/UI/Popup/LobbyLivesBuy/PopupLobbyLives.prefab"; // PopupHeartBuy (Prefab: PopupLobbyLives)
         public const string PopupLevelBox = "Prefabs/UI/Popup/Lobby_LevelChest/PopupLevelChest.prefab"; // PopupLevelBox (Prefab: PopupLevelChest)
         public const string PopupLevelBoxReward = "Prefabs/UI/Popup/Lobby_LevelChest/PopupLevelChestOpen.prefab"; // PopupLevelBoxReward (Prefab: PopupLevelChestOpen)
+        public const string PopupLevelBoxReward_1 = "Prefabs/UI/Popup/Lobby_LevelChest/PopupStarChestOpen.prefab"; // PopupLevelBoxReward (Prefab: PopupStarChestOpen)
         public const string PopupLevelClear = "Prefabs/UI/Popup/BattleClear/PopupLevelClear.prefab"; // PopupLevelClear (Prefab: PopupLevelClear)
         public const string PopupLevelFail_Slot = "Prefabs/UI/Popup/BattleFail/PopupLevelFail_Slot.prefab"; // PopupLevelFail_Slot (Prefab: PopupLevelFail_Slot)
         public const string PopupLevelFail_Time = "Prefabs/UI/Popup/BattleFail/PopupLevelFail_Time.prefab"; // PopupLevelFail_Time (Prefab: PopupLevelFail_Time)

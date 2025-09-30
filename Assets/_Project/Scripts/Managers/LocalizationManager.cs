@@ -1,5 +1,6 @@
 using Cysharp.Text;
 using RabbitDog;
+using RabbitDog.Utility;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Components;
@@ -27,7 +28,7 @@ public class LocalizationManager : SingletonMonoBehaviour<LocalizationManager>
         if (_currentLanguage != SystemLanguage.Unknown)
             return;
         _currentLanguage = (SystemLanguage)PlayerPrefs.GetInt("CurrentLanguage", (int)Application.systemLanguage);
-        (_, _currentLanguage) = GetFallbackLanguage(_currentLanguage);
+        (_selectedLocale, _currentLanguage) = GetFallbackLanguage(_currentLanguage);
     }
 
     private (Locale locale, SystemLanguage language) GetFallbackLanguage(SystemLanguage language)
@@ -44,13 +45,17 @@ public class LocalizationManager : SingletonMonoBehaviour<LocalizationManager>
         return (newLocale, language);
     }
 
-    public void Initialize(string tableCollectionName)
+    public async Awaitable Initialize(string tableCollectionName)
     {
         CheckLanguage();
         _tableCollectionName = tableCollectionName;
+        var h = LocalizationSettings.StringDatabase.PreloadTables(_tableCollectionName, _selectedLocale);
+        await h.WaitUntilDone();
+        if (h.Result is LocalizedStringDatabase lsd)
+            _selectedStringTable = lsd.GetTable(_tableCollectionName, _selectedLocale);
     }
 
-    public void ChangeLanguage(SystemLanguage language)
+    public async void ChangeLanguage(SystemLanguage language)
     {
         var localeList = LocalizationSettings.AvailableLocales.Locales;
         var (newLocale, newLanguage)= GetFallbackLanguage(language);
@@ -68,7 +73,8 @@ public class LocalizationManager : SingletonMonoBehaviour<LocalizationManager>
         _selectedLocale = newLocale;
         LocalizationSettings.SelectedLocale = _selectedLocale;
         var h = LocalizationSettings.StringDatabase.PreloadTables(_tableCollectionName, _selectedLocale);
-        if (h.WaitForCompletion() is LocalizedStringDatabase lsd)
+        await h.WaitUntilDone();
+        if (h.Result is LocalizedStringDatabase lsd)
             _selectedStringTable = lsd.GetTable(_tableCollectionName, _selectedLocale);
     }
 

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Cysharp.Text;
-using PrimeTween;
+using DG.Tweening;
 using SRF;
 using TMPro;
 using UnityEngine;
@@ -12,6 +12,8 @@ using UnityEngine.Timeline;
 using Random = UnityEngine.Random;
 using WholeMart.Common;
 using WholeMart.InGame.Prop;
+using Ease = PrimeTween.Ease;
+using Tween = PrimeTween.Tween;
 
 namespace WholeMart.UI
 {
@@ -173,8 +175,8 @@ namespace WholeMart.UI
         {
             // animationClip.events;
             _isClearAnimationRunning = true;
-            var prevLevel = 1;//Facade.stage - 1;
-            var props = CreateProps(prevLevel);
+            var clearStageId = UserDataManager.Instance.GetStageData().ClearedStage;
+            var props = CreateProps(clearStageId);
 
             var srcBounds = propSrcCollider.bounds;
             var propDropTime = 0.75f;
@@ -203,43 +205,28 @@ namespace WholeMart.UI
                     Random.Range(destBounds.min.z, destBounds.max.z));
                 // 균일 간격으로 떨어지도록 딜레이 설정 (0 ~ maxDelay)
                 var delay = i * interval;
-                var seq = Sequence.Create();
-                seq.ChainDelay(delay);
-                seq.Chain(Tween.PositionX(prop.transform, destPos.x, propDropTime, Ease.Linear));
-                seq.Insert(delay, Tween.PositionY(prop.transform, destPos.y, propDropTime, Ease.InQuad));
-                seq.Insert(delay, Tween.PositionZ(prop.transform, destPos.z, propDropTime, Ease.Linear));
+                var seq = DOTween.Sequence();
+                seq.SetDelay(delay);
+                Tween.PositionX(prop.transform, destPos.x, propDropTime, Ease.Linear, startDelay: delay);
+                Tween.PositionY(prop.transform, destPos.y, propDropTime, Ease.InQuad, startDelay: delay);
+                Tween.PositionZ(prop.transform, destPos.z, propDropTime, Ease.Linear, startDelay: delay);
                 var rot = Quaternion.Euler(new Vector3(Random.Range(180, 360), Random.Range(180, 360), 0));
-                seq.Insert(delay, Tween.RotationAtSpeed(prop.transform, rot, propDropTime, Ease.Linear));
+                Tween.RotationAtSpeed(prop.transform, rot, propDropTime, Ease.Linear, startDelay: delay);
                 var scale = prop.transform.localScale;
-                seq.Insert(delay, Tween.Scale(prop.transform, scale * 0.5f, propDropTime, Ease.OutCirc));
-                seq.OnComplete(prop, p =>
+                Tween.Scale(prop.transform, scale * 0.5f, propDropTime, Ease.OutCirc, startDelay: delay).OnComplete(prop, p =>
                 {
                     HapticPatternsHelper.PlaySoftHaptic();
-                    p.gameObject.SetActive(false);
+                    Destroy(p.gameObject);
                 });
             }
 
             await Awaitable.WaitForSecondsAsync(propDropTime, token);
             if (token.IsCancellationRequested)
             {
-                RemoveAllProps(props);
                 return;
             }
             PlayCartEat();
             await Awaitable.WaitForSecondsAsync(cartEatDuration + 1, token);
-            // 모든 애니메이션이 종료된 후 생성된 프랍 정리
-            RemoveAllProps(props);
-            void RemoveAllProps(List<InGameNormalProp> p)
-            {
-                for (var i = 0; i < p.Count; i++)
-                {
-                    var prop = p[i];
-                    if (prop != null)
-                    {
-                        Destroy(prop.gameObject);
-                    }
-                }
-            }
         }
 
         private List<InGameNormalProp> CreateProps(int level)
