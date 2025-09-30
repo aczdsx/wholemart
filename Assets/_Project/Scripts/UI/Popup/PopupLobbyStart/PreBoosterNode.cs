@@ -1,3 +1,4 @@
+using Cysharp.Text;
 using RabbitDog;
 using RabbitDog.UIManagements;
 using TMPro;
@@ -12,10 +13,11 @@ public class PreBoosterNode : CachedMonoBehaviour
     [SerializeField] private SimpleSwapper[] stateSwappers; // disable : locked, 0: 0개, 1: 1개이상, 2: 선택됬을 때, 3: 무한, 4: 공짜
     [SerializeField] private TMP_Text count;
     [SerializeField] private TMP_Text infiniteTimer;
+    [SerializeField] private TMP_Text unlockLevel;
 
     private bool isInfinite;
     public bool IsInfinite => isInfinite;
-    public bool isSelected = false;
+    public bool IsSelected { get; private set; }
     public AssetType AssetType => assetType;
 
     private void Awake()
@@ -44,20 +46,21 @@ public class PreBoosterNode : CachedMonoBehaviour
         if (nextStage < minStage)
         {
             stateSwappers.Swap(SimpleSwapType.Disabled);
-            isSelected = false;
+            IsSelected = false;
             isInfinite = false;
+            unlockLevel.SetTextFormat("Lv. {0}", minStage);
             return;
         }
         TimerType timerType = assetType == AssetType.PreBooster1 ? TimerType.InfiniteReadyRocketTimer : TimerType.InfiniteReadySandglassTimer;
         isInfinite = TimerManager.Instance.IsRunning(timerType);
         if (isInfinite)
         {
-            isSelected = true;
+            IsSelected = true;
             stateSwappers.Swap(SimpleSwapType.Custom_3);
             return;
         }
         
-        if (isSelected)
+        if (IsSelected)
         {
             stateSwappers.Swap(SimpleSwapType.Custom_2);
         }
@@ -96,11 +99,11 @@ public class PreBoosterNode : CachedMonoBehaviour
 
     public void OnClick()
     {
-        if (!isSelected)
+        if (!IsSelected)
         {
             if (UserDataManager.Instance.GetAssetData().GetAssetAmount(assetType) > 0)
             {
-                isSelected = true;
+                IsSelected = true;
             }
             else
             {
@@ -110,7 +113,7 @@ public class PreBoosterNode : CachedMonoBehaviour
         }
         else
         {
-            isSelected = false;
+            IsSelected = false;
         }
 
         UpdateUI();

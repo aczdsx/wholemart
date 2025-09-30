@@ -449,11 +449,11 @@ namespace WholeMart
         private List<StagePropData> stagePropList;
         public int GetStarCountByLimitTime(float limitTime)
         {
-            if (limitTime <= star_3_limit)
+            if (limitTime > star_3_limit)
             {
                 return 3;
             }
-            if (limitTime <= star_2_limit)
+            if (limitTime > star_2_limit)
             {
                 return 2;
             }

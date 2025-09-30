@@ -110,7 +110,7 @@ namespace WholeMart.UI
             var boosterDict = new Dictionary<AssetType, bool>();
             foreach (var node in preBoosterNodes)
             {
-                if (node.isSelected)
+                if (node.IsSelected)
                 {
                     boosterDict.Add(node.AssetType, node.IsInfinite);
                 }

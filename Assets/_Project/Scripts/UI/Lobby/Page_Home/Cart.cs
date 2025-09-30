@@ -141,7 +141,8 @@ namespace WholeMart.UI
         {
             if (triggerName == "CartOut")
             {
-                // SetLevel(Facade.stage);
+                var stageId = UserDataManager.Instance.GetStageData().NextStage;
+                SetLevel(stageId);
             }
 
             if (triggerName == "CartAnimationEnd")
