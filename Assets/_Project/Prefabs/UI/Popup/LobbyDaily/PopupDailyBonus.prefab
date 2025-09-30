@@ -124388,9 +124388,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: 
+      m_TableCollectionName: GUID:3f0785eba528e9a44a897fdf7b9e4f11
     m_TableEntryReference:
-      m_KeyId: 0
+      m_KeyId: 2218382373924864
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -154233,6 +154233,7 @@ GameObject:
   - component: {fileID: 1411832248423696310}
   - component: {fileID: 2957834881929643236}
   - component: {fileID: 5492277661532820137}
+  - component: {fileID: 5184276675300315396}
   m_Layer: 5
   m_Name: Text_Desc
   m_TagString: Untagged
@@ -154360,6 +154361,46 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5184276675300315396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5717596850355394397}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:3f0785eba528e9a44a897fdf7b9e4f11
+    m_TableEntryReference:
+      m_KeyId: 2218716534124544
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5492277661532820137}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &5899976519292481353
 GameObject:
   m_ObjectHideFlags: 0
@@ -314357,6 +314398,18 @@ PrefabInstance:
     - target: {fileID: 5931138102799766057, guid: b4ea896fec0071a49846a8401eecba07, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6389533460882204980, guid: b4ea896fec0071a49846a8401eecba07, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6389533460882204980, guid: b4ea896fec0071a49846a8401eecba07, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6389533460882204980, guid: b4ea896fec0071a49846a8401eecba07, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -160
       objectReference: {fileID: 0}
     - target: {fileID: 6913639489497868479, guid: b4ea896fec0071a49846a8401eecba07, type: 3}
       propertyPath: m_fontSize
