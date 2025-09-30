@@ -9,11 +9,20 @@ namespace WholeMart.Common
     {
         [SerializeField] private TMP_Text text;
         
-        public void SetValue(float cur, float max)
+        public void SetValue(float cur, float max, bool isClearText = false)
         {
             Value = cur / max;
             if (text != null)
-                text.SetTextFormat("{0}/{1}", cur, max);
+            {
+                if (isClearText)
+                {
+                    text.text = string.Empty;
+                }
+                else
+                {
+                    text.SetTextFormat("{0}/{1}", cur, max);
+                }
+            }
         }
     }
 }

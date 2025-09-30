@@ -38,6 +38,8 @@ namespace WholeMart
             CreateNewAsset(AssetType.InGameItem3, 3);
             CreateNewAsset(AssetType.InGameItem4, 3);
             CreateNewAsset(AssetType.LevelBoxPoint, 1);
+
+            GetAsset(AssetType.Coin).Extra = 0;
         }
         
         public static event Action<UserAsset> OnAssetDataChanged;

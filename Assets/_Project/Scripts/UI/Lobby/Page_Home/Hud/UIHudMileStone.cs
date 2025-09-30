@@ -7,7 +7,7 @@ using UnityEngine;
 using WholeMart;
 using WholeMart.Common;
 
-public class LobbyLobbyMileStone : LobbyHudBase
+public class UIHudMileStone : LobbyHudBase
 {
     [SerializeField] private GameObject goRoot;
     [SerializeField] private TMP_Text txtTime;
