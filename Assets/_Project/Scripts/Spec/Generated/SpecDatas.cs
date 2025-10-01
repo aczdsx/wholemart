@@ -208,6 +208,20 @@ namespace WholeMart
     }
 
     [GeneratorSpecData]
+    public partial class SpecTutorial
+    {
+        /// #Menu
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public int tutorial_id;
+        public int tutorial_index;
+        public global::WholeMart.TutorialEventType tutorial_event;
+        public string value_1;
+        public string value_2;
+        public string value_3;
+    }
+
+    [GeneratorSpecData]
     public partial class SpecDailyGift
     {
         /// #Menu
@@ -236,19 +250,5 @@ namespace WholeMart
         public int streak_id;
         public int streak_step;
         public int reward_group_id;
-    }
-
-    [GeneratorSpecData]
-    public partial class SpecTutorial
-    {
-        /// #Menu
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public int tutorial_id;
-        public int tutorial_index;
-        public global::WholeMart.TutorialEventType tutorial_event;
-        public string value_1;
-        public string value_2;
-        public string value_3;
     }
 }
