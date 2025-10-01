@@ -3,6 +3,7 @@ using RabbitDog.Utility;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
+using WholeMart.Common;
 using WholeMart.InGame;
 
 namespace WholeMart.UI
@@ -12,7 +13,7 @@ namespace WholeMart.UI
     {
         [SerializeField] private LevelReadyView view;
         [SerializeField] private Transform finger;
-        [SerializeField] private GameObject[] highlightGos;
+        [SerializeField] private GameObject[] tutorialHighlightGos;
         [SerializeField] private AssetReferenceGameObject[] tutorialGuides;
 
         private AsyncOperationHandle<GameObject> _tutorialGuideHandle;
@@ -26,8 +27,15 @@ namespace WholeMart.UI
             view.UpdateView(isRetryPopup);
             TopPanelBar.AddToUILayer(this, TopPanelType.Heart).Forget();
             SelectableBlockerManager.Instance.AddBlocker(this);
+            CheckTutorial();
         }
-        
+
+        protected override void OnPreExit()
+        {
+            base.OnPreExit();
+            SelectableBlockerManager.Instance.RemoveBlocker(this);
+        }
+
         public void OnClickClose()
         {
             if (isRetryPopup)
@@ -76,22 +84,36 @@ namespace WholeMart.UI
             if (_tutorialGuideHandle.IsValid())
                 _tutorialGuideHandle.Release();
             _tutorialGuideHandle = guideRef.InstantiateAsync(transform);
-            
+            isRunningTutorial = true;
+            var target = tutorialHighlightGos[tutorialId - 300];
+            var button = target.GetComponent<BMButton>();
+            if (button != null)
+            {
+                finger.position = button.transform.position;
+            }
         }
 
         public bool IsAllowSelectable(string selectableName)
         {
-            throw new System.NotImplementedException();
+            if (!isRunningTutorial)
+                return true;
+            
+            var tutorialId = GetTutorialId();
+            var target = tutorialHighlightGos[tutorialId - 300];
+            var button = target.GetComponent<BMButton>();
+            return target.name == selectableName;
         }
 
         public void OnClicked(string selectableName)
         {
-            throw new System.NotImplementedException();
+            if (!isRunningTutorial)
+                return;
+
+            var tutorialId = GetTutorialId();
+            var tutorialData = UserDataManager.Instance.GetTutorialData();
+            tutorialData.CompleteTutorial(tutorialId);
         }
 
-        public int GetPriority()
-        {
-            throw new System.NotImplementedException();
-        }
+        public int GetPriority() => 0;
     }
 }

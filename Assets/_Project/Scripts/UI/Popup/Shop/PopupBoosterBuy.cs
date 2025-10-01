@@ -1,11 +1,13 @@
 using Cysharp.Text;
 using RabbitDog;
 using RabbitDog.UIManagements;
+using RabbitDog.Utility;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using WholeMart;
 using WholeMart.Common;
+using WholeMart.UI;
 
 [RegisterUILayer(UILayerType.Modal, UILayerAddressConstants.PopupBoosterBuy)]
 public class PopupBoosterBuy : UILayer
@@ -21,7 +23,7 @@ public class PopupBoosterBuy : UILayer
     {
         AssetType = (AssetType)param;
         UpdateView();
-        // TODO 제화 변경 이벤트를 받아서 currencyNode 업데이트
+        TopPanelBar.AddToUILayer(this, TopPanelType.Coin).Forget();
     }
 
     private void UpdateView()
@@ -50,34 +52,39 @@ public class PopupBoosterBuy : UILayer
         currencyNode.SetUp(consume.CostAssetType, (int)consume.CostAmount);
     }
 
-    public async void OnClickBuy()
+    public void OnClickBuy()
     {
+        var all = SpecDataManager.Instance.SpecInstantShop.All;
+        SpecInstantShop spec = null;
+        for (var i = 0; i < all.Count; i++)
+        {
+            var s = all[i];
+            if (s.AssetType == AssetType)
+            {
+                spec = s;
+                break;
+            }
+        }
         
-        
-        // var consume = ShopManager.Inst.GetPrice(_shopId)[0];
-        // var canBuy = ItemSystem.GetAmount(consume.spec.Type) >= consume.amount;
-        //
-        // if (canBuy)
-        // {
-        //     await ShopManager.Inst.PurchaseAsync(_shopId);
-        //     Hide();
-        // }
-        // else
-        // {
-        //     if (Facade.IsGameStart)
-        //     {
-        //         //상점 팝업 띄우기
-        //         PopupManager.Show(ePopupType.SHOP);
-        //     }
-        //     else
-        //     {
-        //         //상점탭 띄우기
-        //         LobbyUI.Inst.Bottom.Select(UILobbyBottom.eViewType.SHOP);
-        //
-        //         //팝업 끄기
-        //         Hide();
-        //         PopupManager.Hide(ePopupType.LOBBY_START);
-        //     }
-        // }
+        var consume = spec.ConsumeGroups[0];
+        var assetData = UserDataManager.Instance.GetAssetData();
+        if (assetData.UseAsset(consume.CostAssetType, (int)consume.CostAmount))
+        {
+            assetData.AddAsset(spec.AssetType, (int)spec.AssetAmount);
+        }
+        else
+        {
+            var lobbyMain = SceneUILayerManager.Instance.GetUILayer<LobbyMain>();
+            if (lobbyMain == null)
+            {
+                SceneUILayerManager.Instance.PushUILayerAsync<PopupShop>().Forget();
+            }
+            else
+            {
+                lobbyMain.GoTo(LobbyPageType.Shop);
+                CloseThisUILayer();
+                SceneUILayerManager.Instance.PopUILayer("PopupLobbyStart");
+            }
+        }
     }
 }

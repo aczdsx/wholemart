@@ -43,12 +43,14 @@ namespace WholeMart.InGame.UI
         {
             TouchManager.AddTouchable(this);
             animationEventHandler.OnEvent += AnimationCallback;
+            UserAssetDataContainer.OnAssetDataChanged += OnItemChanged;
         }
 
         private void OnDestroy()
         {
             TouchManager.RemoveTouchable(this);
             animationEventHandler.OnEvent -= AnimationCallback;
+            UserAssetDataContainer.OnAssetDataChanged -= OnItemChanged;
             UnloadPreloadEffect();
         }
 
@@ -62,7 +64,7 @@ namespace WholeMart.InGame.UI
 
         private void UpdateView()
         {
-            OnItemChanged();
+            OnItemChanged(assetType);
 
             int unlockStage = GetUnlockStage();
             var stageId = context.EnterInfo.StageInfo.StageId;
@@ -72,8 +74,11 @@ namespace WholeMart.InGame.UI
             txtLock.text = $"Lv.{unlockStage}";
         }
 
-        private void OnItemChanged()
+        private void OnItemChanged(AssetType changedType)
         {
+            if (changedType != assetType)
+                return;
+            
             int unlockStage = GetUnlockStage();
             var stageId = context.EnterInfo.StageInfo.StageId;
             bool isFree = IsFree();

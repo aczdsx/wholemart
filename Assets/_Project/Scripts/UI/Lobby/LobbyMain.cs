@@ -174,6 +174,14 @@ namespace WholeMart.UI
             float difference = eventData.pressPosition.x - eventData.position.x;
             Vector2 pos = content.anchoredPosition;
             pos.x = -pages[activatePageIdx].CachedRectTr.anchoredPosition.x - difference;
+            if (pos.x > 0)
+            {
+                pos.x = 0;
+            }
+            if (pos.x < -(content.rect.size.x - pages[^1].CachedRectTr.rect.width))
+            {
+                pos.x = -(content.rect.size.x - pages[^1].CachedRectTr.rect.width);
+            }
             content.anchoredPosition = pos;
             UpdatePages(this);
         }

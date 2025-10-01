@@ -30,7 +30,7 @@ public struct InGameLoseItem
     {
         List<InGameLoseItem> loseItems = new ();
         bool isUseHeart = !context.EnterInfo.IsInfHeart;
-        if (isUseHeart)
+        if (isUseHeart && context.EnterInfo.StageInfo.StageId > 2)
             loseItems.Add(new InGameLoseItem(InGameLoseItemType.HEART, 1));
         if (context.TicketGatheredCount > 0)
             loseItems.Add(new InGameLoseItem(InGameLoseItemType.MILESTONE, context.TicketGatheredCount));
@@ -66,30 +66,29 @@ public class PopupPauseExit : UILayer
         base.OnPreEnter(param);
         
         context = param as InGameContext;
-        bool isUseHeart = !context.EnterInfo.IsInfHeart;
+        var loseItems = InGameLoseItem.GetLoseItems(context);
         var iconCount = 0;
-        iconCount += isUseHeart ? 1 : 0;
-        goHeartIcon.SetActive(isUseHeart);
+        var isLoseHeart = loseItems.Exists(x => x.item == InGameLoseItemType.HEART);
+        iconCount += isLoseHeart ? 1 : 0;
+        goHeartIcon.SetActive(isLoseHeart);
 
-        iconCount += context.TicketGatheredCount > 0 ? 1 : 0;
-        goMileStone.SetActive(context.TicketGatheredCount > 0);
-        if (context.TicketGatheredCount > 0)
+        var loseMileStone = loseItems.Find(x => x.item == InGameLoseItemType.MILESTONE);
+        iconCount += loseMileStone.count > 0 ? 1 : 0;
+        goMileStone.SetActive(loseMileStone.count > 0);
+        if (loseMileStone.count > 0)
         {
             goMileStoneTicket.Swap(SimpleSwapType.Custom_0 + (context.EnterInfo.CurrentChallengeInfo.PropType - PropType.Ticket_1));
-            txtMileStoneTicketCount.text = $"{context.TicketGatheredCount}";
+            txtMileStoneTicketCount.text = $"{loseMileStone.count}";
         }
 
-        var stageId = context.EnterInfo.StageInfo.StageId;
-        if (stageId >= SpecOptionDict.LockStageWinningStreak)
+        var loseWinStreak = loseItems.Find(x => x.item == InGameLoseItemType.WINNING_STREAK);
+        if (loseWinStreak.count > 0)
         {
-            var winStreak = UserDataManager.Instance.GetBasicData().WinStreak;
-            var maxWinningStreak = SpecDataManager.Instance.SpecStreak.All.Max(x => x.streak_step);
-            winStreak = Mathf.Clamp(winStreak, 0, maxWinningStreak);
-            iconCount += winStreak > 0 ? 1 : 0;
-            goWinningStreak.SetActive(winStreak > 0);
+            iconCount++;
+            goWinningStreak.SetActive(loseWinStreak.count > 0);
             for (var i = 0; i < goWinningStreakBoxs.Count; i++)
             {
-                goWinningStreakBoxs[i].SetActive(i + 1 == winStreak);
+                goWinningStreakBoxs[i].SetActive(i + 1 == loseWinStreak.count);
             }
         }
         else

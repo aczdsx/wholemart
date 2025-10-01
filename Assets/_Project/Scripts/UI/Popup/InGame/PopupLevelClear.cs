@@ -32,8 +32,14 @@ public class PopupLevelClear : UILayer
 
     public void OnClickContinue()
     {
-        //인터스티셜 광고 시도
-        // AdNetworkManager.Instance.TryShowInterstitialAd("StageExit");
+        var nextStageId = UserDataManager.Instance.GetStageData().NextStage;
+        if (nextStageId < 3)
+        {
+            InGameSession.MakeInGameEnterInfo(null, out var enterInfo);
+            InGameSession.RestartScene(enterInfo).Forget();
+            return;
+        }
+
         InGameSession.EndScene(new LobbyEnterInfo
         {
             enterState = LobbyEnterInfo.EnterState.Win,

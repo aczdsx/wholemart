@@ -213,7 +213,7 @@ namespace WholeMart.InGame
             var basicData = UserDataManager.Instance.GetBasicData();
             basicData.ResetWinStreak();
             
-            if (!context.EnterInfo.IsInfHeart)
+            if (!context.EnterInfo.IsInfHeart && context.EnterInfo.StageInfo.StageId >= 3)
             {
                 UserDataManager.Instance.GetAssetData().UseAsset(AssetType.Heart, 1);
             }
@@ -225,8 +225,6 @@ namespace WholeMart.InGame
             GameObjectPoolManager.Clear();
             SceneTransition.Create<SceneTransition_Image>(SceneTransition_Image.LoadingImagePath);
             await SceneTransition.FadeInAsync();
-            
-            
             SceneLoading.GoToNextScene("Lobby", null, lobbyEnterInfo);
 
             // Facade.CurrentScreenFadeInOut = Facade.ScreenFadeInOutLoading;

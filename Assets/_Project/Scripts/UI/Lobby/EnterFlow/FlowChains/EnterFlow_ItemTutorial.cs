@@ -51,6 +51,9 @@ public class EnterFlow_ItemTutorial : LobbyEnterFlowBase
     public override bool IsRunnable()
     {
         var tutorialData = UserDataManager.Instance.GetTutorialData();
+        var tutorialId = GetTutorialId();
+        if (tutorialId == -1)
+            return false;
         if (tutorialData.IsCompleted(GetTutorialId()))
             return false;
         return true;
@@ -64,6 +67,7 @@ public class EnterFlow_ItemTutorial : LobbyEnterFlowBase
         var assetType = GetTutorialAssetType();
         var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupItemUnlock>(assetType);
         await popup.WaitForExit();
+        lobbyMain.ReleaseTouchBlockRef();
     }
 
     public override void ForceKill()

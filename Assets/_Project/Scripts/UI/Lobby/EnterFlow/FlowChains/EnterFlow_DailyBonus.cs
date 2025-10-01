@@ -39,6 +39,7 @@ public class EnterFlow_DailyBonus : LobbyEnterFlowBase
         cts = new CancellationTokenSource();
         var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupDailyGift>();
         await popup.WaitForExit();
+        lobbyMain.ReleaseTouchBlockRef();
     }
 
     public override void ForceKill()

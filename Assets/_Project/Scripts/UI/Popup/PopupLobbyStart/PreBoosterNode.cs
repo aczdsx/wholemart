@@ -1,6 +1,7 @@
 using Cysharp.Text;
 using RabbitDog;
 using RabbitDog.UIManagements;
+using RabbitDog.Utility;
 using TMPro;
 using UnityEngine;
 using WholeMart;
@@ -107,7 +108,7 @@ public class PreBoosterNode : CachedMonoBehaviour
             }
             else
             {
-                SceneUILayerManager.Instance.PushUILayerAsync<PopupBoosterBuy>(assetType);
+                SceneUILayerManager.Instance.PushUILayerAsync<PopupBoosterBuy>(assetType).Forget();
                 return;
             }
         }

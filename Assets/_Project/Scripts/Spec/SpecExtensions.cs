@@ -123,7 +123,7 @@ namespace WholeMart
             return assetType switch
             {
                 AssetType.MaxHeart => AssetType.Heart,
-                _ => AssetType.None,
+                _ => assetType,
             };
         }
 
