@@ -255,6 +255,9 @@ namespace WholeMart.UI
         {
             var flowRunner = new LobbyEnterFlowRunner();
             flowRunner.AddFlow(new EnterFlow_WinAnimation(this));
+            flowRunner.AddFlow(new EnterFlow_BoxReward(this, AssetType.LevelBoxPoint));
+            flowRunner.AddFlow(new EnterFlow_BoxReward(this, AssetType.StarBoxPoint));
+            flowRunner.AddFlow(new EnterFlow_ItemTutorial(this));
             flowRunner.PrepareAllFlows();
             flowRunner.StartRunFlow(() =>
             {

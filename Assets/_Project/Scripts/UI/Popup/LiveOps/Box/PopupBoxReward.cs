@@ -9,8 +9,8 @@ namespace WholeMart.UI
     {
         [SerializeField] private Animator levelBoxAnimator;
         [SerializeField] private List<CellItemViewCommon> rewardViews;
-        [SerializeField] private GameObject btnClaimDefault;
-        [SerializeField] private AssetType assetType;
+        
+        protected abstract AssetType AssetType { get; }
 
         private bool isTouchable = true;
         private List<RewardData> rewards = new();
@@ -28,10 +28,10 @@ namespace WholeMart.UI
                 return;
             isTouchable = false;
             var assetData = UserDataManager.Instance.GetAssetData();
-            var step = assetData.GetAssetExtraHigh(assetType);
-            var spec = SpecDataManager.Instance.GetSpecBoxByBoxStep(assetType, step);
-            assetData.SetExtraHigh(assetType, (short)spec.next_step);
-            assetData.UseAsset(assetType, spec.need_asset_value);
+            var step = assetData.GetAssetExtraHigh(AssetType);
+            var spec = SpecDataManager.Instance.GetSpecBoxByBoxStep(AssetType, step);
+            assetData.SetExtraHigh(AssetType, (short)spec.next_step);
+            assetData.UseAsset(AssetType, spec.need_asset_value);
             rewards.Clear();
             for (var i = 0; i < spec.RewardGroups.Count; i++)
             {
