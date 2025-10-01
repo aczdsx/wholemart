@@ -193,7 +193,7 @@ GameObject:
   - component: {fileID: 3384481782277412931}
   - component: {fileID: 273161068582788760}
   - component: {fileID: 396327956144371166}
-  - component: {fileID: 2025024036313818047}
+  - component: {fileID: 8394736352962043485}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -275,7 +275,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 90
+  m_fontSize: 88.65
   m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -319,7 +319,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &2025024036313818047
+--- !u!114 &8394736352962043485
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -343,7 +343,19 @@ MonoBehaviour:
   m_FormatArguments: []
   m_UpdateString:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 396327956144371166}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
   references:
     version: 2
     RefIds: []
@@ -596,7 +608,7 @@ GameObject:
   - component: {fileID: 6940261573543973376}
   - component: {fileID: 5994687376768304666}
   - component: {fileID: 712845314059447271}
-  - component: {fileID: 7856347063068469643}
+  - component: {fileID: 2979377794000866780}
   m_Layer: 5
   m_Name: Text_Title
   m_TagString: Untagged
@@ -678,7 +690,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 120
+  m_fontSize: 114.05
   m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -722,7 +734,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &7856347063068469643
+--- !u!114 &2979377794000866780
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -746,7 +758,19 @@ MonoBehaviour:
   m_FormatArguments: []
   m_UpdateString:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 712845314059447271}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
   references:
     version: 2
     RefIds: []
@@ -3526,7 +3550,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7463797094301032502, guid: 334063e6e77325d46bece9c4c340fb9c, type: 3}
       propertyPath: m_fontSize
-      value: 83.05
+      value: 80.3
       objectReference: {fileID: 0}
     - target: {fileID: 7463797094301032502, guid: 334063e6e77325d46bece9c4c340fb9c, type: 3}
       propertyPath: m_fontAsset
@@ -3552,14 +3576,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8163883361427766422, guid: 334063e6e77325d46bece9c4c340fb9c, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2997941430052437097}
+      addedObject: {fileID: 8095968696485558611}
   m_SourcePrefab: {fileID: 100100000, guid: 334063e6e77325d46bece9c4c340fb9c, type: 3}
 --- !u!1 &785587998133231135 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8163883361427766422, guid: 334063e6e77325d46bece9c4c340fb9c, type: 3}
   m_PrefabInstance: {fileID: 8911788817578795657}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2997941430052437097
+--- !u!114 &8095968696485558611
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3583,7 +3607,19 @@ MonoBehaviour:
   m_FormatArguments: []
   m_UpdateString:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2033853927613711039}
+        m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 1
   references:
     version: 2
     RefIds: []
@@ -3593,6 +3629,17 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 8911788817578795657}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2033853927613711039 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7463797094301032502, guid: 334063e6e77325d46bece9c4c340fb9c, type: 3}
+  m_PrefabInstance: {fileID: 8911788817578795657}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 785587998133231135}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
