@@ -11,7 +11,7 @@ namespace RabbitDog
     {
         [HideInInspector] public List<string> folderPathGuids = new ();
         [HideInInspector] public List<AssetReferenceT<SpriteAtlas>> atlasRefs = new ();
-        [HideInInspector] public Dictionary<ulong, ulong> spriteNameToAtlasDict = new ();
+        [HideInInspector] public SerializableDictionary<ulong, ulong> spriteNameToAtlasDict = new ();
     }
 
     public class AtlasManager : Singleton<AtlasManager>

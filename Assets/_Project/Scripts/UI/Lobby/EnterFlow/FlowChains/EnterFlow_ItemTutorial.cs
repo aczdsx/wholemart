@@ -43,8 +43,8 @@ public class EnterFlow_ItemTutorial : LobbyEnterFlowBase
     public override async Awaitable Run(Action runNextCallback, Action runKilledCallback)
     {
         cts = new CancellationTokenSource();
-        // var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupItemTutorial>();
-        // await popup.WaitForExit();
+        var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupItemUnlock>();
+        await popup.WaitForExit();
     }
 
     public override void ForceKill()

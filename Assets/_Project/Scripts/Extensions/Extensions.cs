@@ -93,9 +93,9 @@ namespace WholeMart.Common
             return result;
         }
 
-        public static string ToLeftTimeStringForItem(this int seconds, bool useShort = true)
+        public static string ToLeftTimeStringForItem(this int minutes, bool useShort = true)
         {
-            return TimeSpan.FromSeconds(seconds).ToLeftTimeStringForItem(useShort);
+            return TimeSpan.FromMinutes(minutes).ToLeftTimeStringForItem(useShort);
         }
 
         public static string ToLeftTimeStringForItem(this TimeSpan leftTimeSpan, bool useShort = true)

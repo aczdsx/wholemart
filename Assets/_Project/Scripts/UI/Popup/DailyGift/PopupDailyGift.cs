@@ -6,6 +6,7 @@ using WholeMart.Common;
 
 namespace WholeMart.UI
 {
+    [RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupDailyGift)]
     public class PopupDailyGift : UILayer
     {
         [SerializeField, Required] private RectTransform _buttonClose;
