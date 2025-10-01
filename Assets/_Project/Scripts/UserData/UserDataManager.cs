@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using RabbitDog;
 using RabbitDog.Utility;
 using UnityEngine;
+using WholeMart.InGame;
 
 namespace WholeMart
 {
@@ -37,6 +38,20 @@ namespace WholeMart
                 container.InitData();
                 await Awaitable.NextFrameAsync();
             }
+
+            var stageData = GetStageData();
+            if (stageData.IsInPlaying)
+            {
+                bool isUseHeart = stageData.IsUseHeartInPlaying;
+                if (isUseHeart)
+                {
+                    GetAssetData().UseAsset(AssetType.Heart, 1);
+                }
+                stageData.FailStage();
+                GetBasicData().ResetWinStreak();
+                AppEventHelper.SendAppEventStageEndForceQuit();
+            }
+
         }
         
         private void LateUpdate()

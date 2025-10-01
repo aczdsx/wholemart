@@ -212,11 +212,6 @@ namespace WholeMart.InGame
             stageData.FailStage();
             var basicData = UserDataManager.Instance.GetBasicData();
             basicData.ResetWinStreak();
-            var stageId = context.EnterInfo.StageInfo.StageId;
-            if (stageId >= SpecOptionDict.LockStageWinningStreak)
-            {
-                basicData.AddWinStreak();
-            }
             
             if (!context.EnterInfo.IsInfHeart)
             {
@@ -313,16 +308,7 @@ namespace WholeMart.InGame
                     assetData.UseAsset(kv.Key, 1);
                 }
             }
-            if (!isInfHeart)
-            {
-                assetData.UseAsset(AssetType.Heart, 1);
-                // var heart = assetData.GetAssetAmount(AssetType.Heart);
-                // if (heart < TimeContentManager.Instance.GetHeartMaxAmount())
-                // {
-                //     TimerManager.Instance.StartTimer(TimerType.HeartTimer, TimeContentManager.Instance.GetHeartRegenTime());
-                // }
-            }
-            
+
             var stageData = UserDataManager.Instance.GetStageData();
             InGameChallengeInfo challengeInfo = default;
             var mileStoneData = UserDataManager.Instance.GetMileStoneData();
@@ -340,23 +326,7 @@ namespace WholeMart.InGame
 
             stageData.StartPlaying(!isInfHeart);
             
-            // var isAdBoost = Facade.IsAdBoost;
-            // Facade.IsAdBoost = false;
-            
-            
             IStageInfo stageInfo = SpecDataManager.Instance.SpecStageInfo.Get(stageData.NextStage);
-            // if (ABTestWrapper.Inst.GetGroup() == ABTestGroup.A)
-            // {
-            // stageInfo = Facade.Spec.StageInfo_A.Get(Facade.stage);
-            // }
-            // else if (ABTestWrapper.Inst.GetGroup() == ABTestGroup.B)
-            // {
-            // stageInfo = Facade.Spec.StageInfo_B.Get(Facade.stage);
-            // }
-            // else if (ABTestWrapper.Inst.GetGroup() == ABTestGroup.C)
-            // {
-            // stageInfo = Facade.Spec.StageInfo_C.Get(Facade.stage);
-            // }
             var basicData = UserDataManager.Instance.GetBasicData();
             enterInfo = new InGameEnterInfo
             {
@@ -366,6 +336,7 @@ namespace WholeMart.InGame
                 CurrentStreakCount = basicData.WinStreak,
                 CurrentChallengeInfo = challengeInfo,
                 IsInfHeart = isInfHeart,
+                FailCount = stageData.FailStackCount,
             };
             return MakeResult.Success;
         }
