@@ -1447,7 +1447,6 @@ MonoBehaviour:
   count: {fileID: 3529632010395262110}
   infiniteTimer: {fileID: 34852018054442344}
   unlockLevel: {fileID: 5209949030662869060}
-  isSelected: 0
 --- !u!95 &5782760493328133743
 Animator:
   serializedVersion: 7
@@ -1831,7 +1830,7 @@ GameObject:
   - component: {fileID: 8479528193013909591}
   - component: {fileID: 3922541528797800618}
   - component: {fileID: 3937488948683075740}
-  - component: {fileID: 6483717923958101280}
+  - component: {fileID: 1111431053091848705}
   m_Layer: 0
   m_Name: Text
   m_TagString: Untagged
@@ -1957,7 +1956,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &6483717923958101280
+--- !u!114 &1111431053091848705
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1982,7 +1981,7 @@ MonoBehaviour:
   m_UpdateString:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 3937488948683075740}
         m_TargetAssemblyTypeName: TMPro.TMP_Text, Unity.TextMeshPro
         m_MethodName: set_text
         m_Mode: 0
