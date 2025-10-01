@@ -4,7 +4,7 @@ using RabbitDog.UIManagements;
 using UnityEngine;
 using WholeMart;
 
-[RegisterUILayer(UILayerType.Modal, UILayerAddressConstants.PopupWinningStreakInfo)]
+[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupWinningStreakInfo)]
 public class PopupWinningStreakInfo : UILayer
 {
     [SerializeField] private List<GameObject> goChecks;

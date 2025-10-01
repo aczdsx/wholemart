@@ -15,6 +15,12 @@ namespace RabbitDog.UIManagements
         protected event Action<UILayer> EnterEndCallback;
         protected internal event Action<UILayer> ExitEndCallback;
 
+        private const string EnterAnimationKey = "StartEnter"; // 애니메이터 상태 키 (입장 애니메이션)
+        private const string ExitAnimationKey = "StartExit";  // 애니메이터 상태 키 (퇴장 애니메이션)
+
+        private static readonly int EnterAnimationHash = Animator.StringToHash(EnterAnimationKey);
+        private static readonly int ExitAnimationHash = Animator.StringToHash(ExitAnimationKey);
+
         private bool hasEnterAnimation;
         private bool hasExitAnimation;
 
@@ -34,27 +40,8 @@ namespace RabbitDog.UIManagements
                 }
             }
 
-            foreach (AnimationClip clip in baseAnimator.runtimeAnimatorController.animationClips)
-            {
-                if (clip.name == "StartEnter" || clip.name == "StartExit")
-                {
-                    if (clip.name == "StartEnter")
-                    {
-                        hasEnterAnimation = true;
-                    }
-
-                    if (clip.name == "StartExit")
-                    {
-                        hasExitAnimation = true;
-                    }
-
-                    var animationEndEvent = new AnimationEvent();
-                    animationEndEvent.time = clip.length;
-                    animationEndEvent.functionName = "AnimationCompleteHandler";
-                    animationEndEvent.stringParameter = clip.name;
-                    clip.AddEvent(animationEndEvent);
-                }
-            }
+            hasEnterAnimation = baseAnimator.runtimeAnimatorController != null && baseAnimator.HasState(0, EnterAnimationHash);
+            hasExitAnimation = baseAnimator.runtimeAnimatorController != null && baseAnimator.HasState(0, ExitAnimationHash);
         }
 
         protected internal virtual void OnPreEnter(object param)
@@ -66,7 +53,7 @@ namespace RabbitDog.UIManagements
             if (hasEnterAnimation)
             {
                 EnterEndCallback = endCallback;
-                baseAnimator.Play("StartEnter");
+                baseAnimator.Play(EnterAnimationKey);
                 return;
             }
 
@@ -86,7 +73,7 @@ namespace RabbitDog.UIManagements
             if (hasExitAnimation)
             {
                 ExitEndCallback = endCallback;
-                baseAnimator.Play("StartExit");
+                baseAnimator.Play(ExitAnimationKey);
                 return;
             }
 
@@ -103,16 +90,16 @@ namespace RabbitDog.UIManagements
             CloseThisUILayer();
         }
 
-        private void AnimationCompleteHandler(string name)
+        public void AnimationCompleteHandler(string name)
         {
-            if (name == "StartEnter")
+            if (name == EnterAnimationKey)
             {
                 Action<UILayer> tempAction = EnterEndCallback;
                 EnterEndCallback = null;
                 tempAction?.Invoke(this);
             }
 
-            if (name == "StartExit")
+            if (name == ExitAnimationKey)
             {
                 Action<UILayer> tempAction = ExitEndCallback;
                 ExitEndCallback = null;

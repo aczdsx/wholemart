@@ -169,7 +169,7 @@ namespace RabbitDog.UIManagements
         {
             if (dimLayerCreated)
             {
-                float targetOpacity = isDimLayerOn ? 0.82f : 0f;
+                float targetOpacity = isDimLayerOn ? 0.9f : 0f;
                 float opacity = dimLayer.color.a;
 
                 if (opacity > 0 && !dimLayer.gameObject.activeSelf)
