@@ -161,11 +161,17 @@ namespace WholeMart.UI
 
         public void OnBeginDrag(PointerEventData eventData)
         {
+            if (touchBlockRefCount > 0)
+                return;
+
             pointerId = eventData.pointerId;
         }
 
         public void OnDrag(PointerEventData eventData)
         {
+            if (touchBlockRefCount > 0)
+                return;
+
             if (eventData.pointerId != pointerId)
             {
                 return;
@@ -266,7 +272,6 @@ namespace WholeMart.UI
             flowRunner.AddFlow(new EnterFlow_BoxReward(this, AssetType.LevelBoxPoint));
             flowRunner.AddFlow(new EnterFlow_BoxReward(this, AssetType.StarBoxPoint));
             flowRunner.AddFlow(new EnterFlow_ItemTutorial(this));
-            flowRunner.PrepareAllFlows();
             flowRunner.StartRunFlow(() =>
             {
                 GetPage<LobbyPage_Home>().ActivatePlayPointer();

@@ -1,5 +1,6 @@
 using System;
 using System.Threading;
+using NUnit.Framework.Internal;
 using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using TMPro;
@@ -65,15 +66,15 @@ namespace WholeMart.UI
             }
         }
 
-         public void OnClickSetting()
-         {
-             SceneUILayerManager.Instance.PushUILayerAsync<PopupSetting>();
-         }
-         
-         public void OnCartTouched()
-         {
-             cart.OnCartTouched();
-         }
+        public void OnClickSetting()
+        {
+            SceneUILayerManager.Instance.PushUILayerAsync<PopupSetting>().Forget();
+        }
+        
+        public void OnCartTouched()
+        {
+            cart.OnCartTouched();
+        }
          
         public async Awaitable PlayCartClearAnimation(CancellationToken token)
         {

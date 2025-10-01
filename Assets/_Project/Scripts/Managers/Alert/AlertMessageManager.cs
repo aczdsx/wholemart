@@ -1,6 +1,6 @@
-using Cysharp.Threading.Tasks;
 using RabbitDog;
 using RabbitDog.UIManagements;
+using RabbitDog.Utility;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 
@@ -12,7 +12,7 @@ public class AlertMessageManager : SingletonMonoBehaviour<AlertMessageManager>
 
     bool isInitialized = false;
 
-    public async UniTask Initialize()
+    public async Awaitable Initialize()
     {
         if (isInitialized)
             return;
@@ -21,7 +21,8 @@ public class AlertMessageManager : SingletonMonoBehaviour<AlertMessageManager>
 
         isInitialized = true;
 
-        var alertGo = await Addressables.InstantiateAsync("UI/Common/Text_Toast.prefab", CachedTr);
+        var handle = Addressables.InstantiateAsync("Prefabs/UI/Popup/Common/PopupToast.prefab", CachedTr);
+        var alertGo = await handle.WaitUntilDone();
         alertGo.SetActive(false);
         alertMessage = alertGo.GetComponent<AlertMessage>();
     }

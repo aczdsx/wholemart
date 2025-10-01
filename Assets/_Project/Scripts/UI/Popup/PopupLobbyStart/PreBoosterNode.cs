@@ -18,6 +18,8 @@ public class PreBoosterNode : CachedMonoBehaviour
 
     private bool isInfinite;
     public bool IsInfinite => isInfinite;
+    private bool isFree;
+    public bool IsFree => isFree;
     public bool IsSelected { get; private set; }
     public AssetType AssetType => assetType;
 
@@ -50,6 +52,20 @@ public class PreBoosterNode : CachedMonoBehaviour
             IsSelected = false;
             isInfinite = false;
             unlockLevel.SetTextFormat("Lv. {0}", minStage);
+            return;
+        }
+        
+        if (minStage == nextStage)
+        {
+            isFree = true;
+            if (IsSelected)
+            {
+                stateSwappers.Swap(SimpleSwapType.Custom_2);
+            }
+            else
+            {
+                stateSwappers.Swap(SimpleSwapType.Custom_4);
+            }
             return;
         }
         TimerType timerType = assetType == AssetType.PreBooster1 ? TimerType.InfiniteReadyRocketTimer : TimerType.InfiniteReadySandglassTimer;

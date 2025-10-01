@@ -52,7 +52,8 @@ namespace RabbitDog.UIManagements
         {
             if (hasEnterAnimation)
             {
-                EnterEndCallback = endCallback;
+                EnterEndCallback -= endCallback;
+                EnterEndCallback += endCallback;
                 baseAnimator.Play(EnterAnimationKey);
                 return;
             }
@@ -72,7 +73,8 @@ namespace RabbitDog.UIManagements
         {
             if (hasExitAnimation)
             {
-                ExitEndCallback = endCallback;
+                ExitEndCallback -= endCallback;
+                ExitEndCallback += endCallback;
                 baseAnimator.Play(ExitAnimationKey);
                 return;
             }

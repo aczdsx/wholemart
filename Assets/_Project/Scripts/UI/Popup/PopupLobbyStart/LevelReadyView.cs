@@ -104,7 +104,7 @@ namespace WholeMart.UI
             {
                 if (node.IsSelected)
                 {
-                    boosterDict.Add(node.AssetType, node.IsInfinite ? 2 : 1);
+                    boosterDict.Add(node.AssetType, node.IsInfinite || node.IsFree ? 2 : 1);
                 }
             }
             var result = InGameSession.MakeInGameEnterInfo(boosterDict, out var enterInfo);

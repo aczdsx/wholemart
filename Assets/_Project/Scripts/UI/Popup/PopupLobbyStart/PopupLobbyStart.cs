@@ -12,7 +12,6 @@ namespace WholeMart.UI
     public class PopupLobbyStart : UILayer, ISelectableBlocker
     {
         [SerializeField] private LevelReadyView view;
-        [SerializeField] private Transform finger;
         [SerializeField] private GameObject[] tutorialHighlightGos;
         [SerializeField] private AssetReferenceGameObject[] tutorialGuides;
 
@@ -85,12 +84,6 @@ namespace WholeMart.UI
                 _tutorialGuideHandle.Release();
             _tutorialGuideHandle = guideRef.InstantiateAsync(transform);
             isRunningTutorial = true;
-            var target = tutorialHighlightGos[tutorialId - 300];
-            var button = target.GetComponent<BMButton>();
-            if (button != null)
-            {
-                finger.position = button.transform.position;
-            }
         }
 
         public bool IsAllowSelectable(string selectableName)
@@ -101,7 +94,10 @@ namespace WholeMart.UI
             var tutorialId = GetTutorialId();
             var target = tutorialHighlightGos[tutorialId - 300];
             var button = target.GetComponent<BMButton>();
-            return target.name == selectableName;
+            if (button != null)
+                return target.name == selectableName;
+            else
+                return selectableName == "Btn_HardLevelTutorial";
         }
 
         public void OnClicked(string selectableName)
@@ -112,6 +108,8 @@ namespace WholeMart.UI
             var tutorialId = GetTutorialId();
             var tutorialData = UserDataManager.Instance.GetTutorialData();
             tutorialData.CompleteTutorial(tutorialId);
+            _tutorialGuideHandle.Release();
+            isRunningTutorial = false;
         }
 
         public int GetPriority() => 0;

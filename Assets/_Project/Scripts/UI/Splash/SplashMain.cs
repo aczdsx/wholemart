@@ -48,6 +48,7 @@ public class SplashMain : UILayer
         LogManager.LOGIN();
         var handles = new List<Awaitable>();
         handles.Add(LocalizationManager.Instance.Initialize("Localization"));
+        handles.Add(AlertMessageManager.Instance.Initialize());
         TimerManager.Instance.Initialize(new TimerDataSourceImpl());
         
         //AppsFlyer 초기화

@@ -19,5 +19,7 @@ namespace WholeMart.UI
             var count = assetData.GetAssetAmount(AssetType);
             slider.SetValue(count, needPoint);
         }
+
+        protected override void OnBackButton(ref bool offPrevUI) { }
     }
 }

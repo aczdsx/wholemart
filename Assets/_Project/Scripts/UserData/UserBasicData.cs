@@ -332,7 +332,8 @@ namespace WholeMart
             var oneDay = 60 * 60 * 24;
             var twoDays = oneDay * 2;
             var threeDays = oneDay * 3;
-            var diffSecond = TimeSystem.Instance.CurrentUnixTimestamp - data._appFirstDay;
+            var diffMilliSecond = TimeSystem.Instance.CurrentUnixTimestamp - data._appFirstDay;
+            var diffSecond = diffMilliSecond / 1000;
             if (!data._isSendD0 && diffSecond <= oneDay)
             {
                 data._isSendD0 = true;

@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 9016512146754703982}
   - component: {fileID: 3878346260349519202}
   - component: {fileID: 982721793679851339}
-  - component: {fileID: 3953452412007566989}
+  - component: {fileID: -2454811395260799983}
+  - component: {fileID: 7565619581077882603}
   m_Layer: 5
   m_Name: PopupToast
   m_TagString: Untagged
@@ -79,28 +80,33 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!95 &3953452412007566989
-Animator:
-  serializedVersion: 7
+--- !u!114 &-2454811395260799983
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2312610262597299367}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 3b34bcf81875e0346b270d6335bb5fc0, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf6e827ad99c4bf8a5d240eb660e9d4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  alertText: {fileID: 9191087280203471669}
+  alertRectTr: {fileID: 4126644629706273272}
+  alertGroup: {fileID: 7565619581077882603}
+--- !u!225 &7565619581077882603
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2312610262597299367}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2689748756337013574
 GameObject:
   m_ObjectHideFlags: 0

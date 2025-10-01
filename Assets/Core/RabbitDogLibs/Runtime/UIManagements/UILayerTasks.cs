@@ -18,15 +18,15 @@ namespace RabbitDog.UIManagements
         }
     }
 
-    public struct UILayerExitAwaiter : INotifyCompletion
+    public sealed class UILayerExitAwaiter : INotifyCompletion
     {
-        private UILayerExitTask task;
+        private readonly UILayer uiLayer;
         private Action continuation;
 
-        public UILayerExitAwaiter(in UILayerExitTask task) : this()
+        public UILayerExitAwaiter(in UILayerExitTask task)
         {
-            this.task = task;
-            task.uiLayer.ExitEndCallback += OnUILayerClosed;
+            uiLayer = task.uiLayer;
+            uiLayer.ExitEndCallback += OnUILayerClosed;
         }
 
         public bool IsCompleted { get; private set; }
@@ -35,14 +35,23 @@ namespace RabbitDog.UIManagements
 
         public void OnCompleted(Action continuation)
         {
-            this.continuation = continuation;
+            if (IsCompleted)
+            {
+                continuation?.Invoke();
+                return;
+            }
+
+            this.continuation += continuation;
         }
 
         private void OnUILayerClosed(UILayer obj)
         {
+            uiLayer.ExitEndCallback -= OnUILayerClosed;
             IsCompleted = true;
-            task.uiLayer.ExitEndCallback -= OnUILayerClosed;
-            continuation?.Invoke();
+
+            var cachedContinuation = continuation;
+            continuation = null;
+            cachedContinuation?.Invoke();
         }
     }
 }
