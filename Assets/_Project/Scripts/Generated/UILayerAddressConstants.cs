@@ -11,6 +11,7 @@ namespace WholeMart
         public const string LoadingMain = "Prefabs/UI/Loading/LoadingMain.prefab"; // LoadingMain (Prefab: LoadingMain)
         public const string LobbyMain = "Prefabs/UI/Lobby/LobbyMain.prefab"; // LobbyMain (Prefab: LobbyMain)
         public const string PopupBoosterBuy = "Prefabs/UI/Popup/BoosterBuy/PopupBoosterBuy.prefab"; // PopupBoosterBuy (Prefab: PopupBoosterBuy)
+        public const string PopupChangeName = "Prefabs/UI/Popup/LobbySetting/PopupName.prefab"; // PopupChangeName (Prefab: PopupName)
         public const string PopupCommon = "Prefabs/UI/Popup/Common/PopupCommon.prefab"; // PopupCommon (Prefab: PopupCommon)
         public const string PopupDailyGift = "Prefabs/UI/Popup/LobbyDaily/PopupDailyBonus.prefab"; // PopupDailyGift (Prefab: PopupDailyBonus)
         public const string PopupDeleteAccount = "Prefabs/UI/Popup/LobbySetting/PopupLobbySetting_Delete.prefab"; // PopupDeleteAccount (Prefab: PopupLobbySetting_Delete)

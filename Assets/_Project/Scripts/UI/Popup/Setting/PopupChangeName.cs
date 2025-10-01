@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace WholeMart.UI
 {
-    [RegisterUILayer(UILayerType.Popup, "")]
+    [RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupChangeName)]
     public class PopupChangeName : UILayer 
     {
         [SerializeField] private TMP_InputField nameInputField;
