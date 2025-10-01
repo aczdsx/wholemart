@@ -15,8 +15,10 @@ namespace WholeMart.UI
         [SerializeField] private Image gauge;
         [SerializeField] private float min = 0.17f;
         [SerializeField] private float max = 0.83f;
-        [SerializeField] private UIFlyToTargetCurved levelEarnEffect;
+        [SerializeField] private Animator levelEarnEffect;
 
+        private CancellationTokenSource cts = new ();
+        
         private void Awake()
         {
             UserAssetDataContainer.OnAssetDataChanged += OnAssetDataChanged;
@@ -26,6 +28,7 @@ namespace WholeMart.UI
         private void OnDestroy()
         {
             UserAssetDataContainer.OnAssetDataChanged -= OnAssetDataChanged;
+            cts.Cancel();
         }
 
         private void OnAssetDataChanged(AssetType assetType)
@@ -45,16 +48,14 @@ namespace WholeMart.UI
         
         public override async Awaitable ShowEnterFlow(CancellationToken token)
         {
-            RunLevelEarnEffect(token).Forget();
+            RunLevelEarnEffect().Forget();
             await Awaitable.WaitForSecondsAsync(0.2f, token);
         }
         
-        private async Awaitable RunLevelEarnEffect(CancellationToken token)
+        private async Awaitable RunLevelEarnEffect()
         {
-            levelEarnEffect.gameObject.SetActive(true);
-            levelEarnEffect.SetTarget(GetComponent<RectTransform>());
-            levelEarnEffect.Launch();
-            await Awaitable.WaitForSecondsAsync(0.5f, token);
+            levelEarnEffect.Play("AddItem");
+            await Awaitable.WaitForSecondsAsync(0.8f, cts.Token);
             var assetData = UserDataManager.Instance.GetAssetData();
             assetData.SetExtraLow(AssetType.LevelBoxPoint, 0);
         }

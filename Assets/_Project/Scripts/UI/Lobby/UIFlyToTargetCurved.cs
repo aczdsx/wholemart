@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
+using CookApps.Inspector;
 
 [RequireComponent(typeof(RectTransform))]
 public class UIFlyToTargetCurved : MonoBehaviour
@@ -33,7 +34,7 @@ public class UIFlyToTargetCurved : MonoBehaviour
     [SerializeField] private bool autoDestroy = true;
 
     [Header("▶ Repeat Key")]
-    [SerializeField] private KeyCode repeatKey = KeyCode.L;
+    [SerializeField, ReadOnly] private KeyCode repeatKey = KeyCode.L;
 
     private RectTransform rectT;
     private Canvas parentCanvas;
@@ -51,11 +52,16 @@ public class UIFlyToTargetCurved : MonoBehaviour
         // 더 이상 Awake 에서 startPos 를 미리 저장하지 않습니다.
     }
 
+#if UNITY_EDITOR
     private void Update()
     {
-        if (Input.GetKeyDown(repeatKey))
+        if (UnityEngine.InputSystem.Keyboard.current == null)
+            return;
+                
+        if (UnityEngine.InputSystem.Keyboard.current.lKey.wasPressedThisFrame)
             Launch();
     }
+#endif
     
     public void SetTarget(RectTransform newTarget)
     {

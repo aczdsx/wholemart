@@ -172,10 +172,6 @@ namespace WholeMart.InGame
 
         public static void InGameClearProcess(InGameContext context)
         {
-            if (!context.EnterInfo.IsInfHeart)
-            {
-                UserDataManager.Instance.GetAssetData().AddAsset(AssetType.Heart, 1);
-            }
             var stageData = UserDataManager.Instance.GetStageData();
             stageData.TrySetClearedStage(context.EnterInfo.StageInfo.StageId);
             var milestoneData = UserDataManager.Instance.GetMileStoneData();
@@ -186,7 +182,9 @@ namespace WholeMart.InGame
             {
                 basicData.AddWinStreak();
             }
-            basicData.AddLevelBoxCount(1);
+            var assetData = UserDataManager.Instance.GetAssetData();
+            assetData.AddAsset(AssetType.LevelBoxPoint, 1);
+            assetData.AddAsset(AssetType.StarBoxPoint, context.GetCurrentStarCount());
             LogProgressEvent(context.EnterInfo.StageInfo.StageId);
             void LogProgressEvent(int stageId)
             {
@@ -220,6 +218,10 @@ namespace WholeMart.InGame
                 basicData.AddWinStreak();
             }
             
+            if (!context.EnterInfo.IsInfHeart)
+            {
+                UserDataManager.Instance.GetAssetData().UseAsset(AssetType.Heart, 1);
+            }
             context.SendAppEventStageEnd(failType);
         }
         

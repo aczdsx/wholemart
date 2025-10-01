@@ -16,8 +16,10 @@ namespace WholeMart.UI
         [SerializeField] private Image gauge;
         [SerializeField] private float min = 0.17f;
         [SerializeField] private float max = 0.83f;
-        [SerializeField] private UIFlyToTargetCurved starEffect;
+        [SerializeField] private Animator starEffect;
         [SerializeField] private TMP_Text txtStarCount;
+
+        private CancellationTokenSource cts = new ();
 
         private void Awake()
         {
@@ -47,19 +49,17 @@ namespace WholeMart.UI
         
         public override async Awaitable ShowEnterFlow(CancellationToken token)
         {
-            RunStarEarnEffect(token).Forget();
+            RunStarEarnEffect().Forget();
             await Awaitable.WaitForSecondsAsync(0.2f, token);
         }
         
-        private async Awaitable RunStarEarnEffect(CancellationToken token)
+        private async Awaitable RunStarEarnEffect()
         {
             var assetData = UserDataManager.Instance.GetAssetData();
             var unclaimedPoint = assetData.GetAssetExtraLow(AssetType.StarBoxPoint);
             txtStarCount.SetText(unclaimedPoint);
-            starEffect.gameObject.SetActive(true);
-            starEffect.SetTarget(GetComponent<RectTransform>());
-            starEffect.Launch();
-            await Awaitable.WaitForSecondsAsync(0.5f, token);
+            starEffect.Play("AddItem");
+            await Awaitable.WaitForSecondsAsync(0.8f, cts.Token);
             assetData.SetExtraLow(AssetType.StarBoxPoint, 0);
         }
 
