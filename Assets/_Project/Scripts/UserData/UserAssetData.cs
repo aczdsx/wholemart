@@ -71,8 +71,18 @@ namespace WholeMart
             CreateNewAsset(AssetType.InGameItem2, 3);
             CreateNewAsset(AssetType.InGameItem3, 3);
             CreateNewAsset(AssetType.InGameItem4, 3);
+            CreateNewAsset(AssetType.LevelBoxPoint, 1);
 
             GetAsset(AssetType.Coin).Extra = 0;
+            
+            if (GetAssetExtraHigh(AssetType.LevelBoxPoint) == 0)
+            {
+                SetExtraHigh(AssetType.LevelBoxPoint, 1); // box_step 시작은 1
+            }
+            if (GetAssetExtraHigh(AssetType.StarBoxPoint) == 0)
+            {
+                SetExtraHigh(AssetType.StarBoxPoint, 1); // box_step 시작은 1
+            }
         }
         
         public static event Action<AssetType> OnAssetDataChanged;
