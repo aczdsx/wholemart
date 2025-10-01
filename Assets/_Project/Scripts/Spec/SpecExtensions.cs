@@ -543,6 +543,11 @@ namespace WholeMart
     {
         public override int RewardGroupId => reward_group_id;
     }
+    
+    public partial class SpecDailyGift : WithSpecReward
+    {
+        public override int RewardGroupId => reward_group_id;
+    }
 
     public partial class SpecBonusTry : WithSpecRewardAndConsume
     {

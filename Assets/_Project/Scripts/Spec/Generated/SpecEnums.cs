@@ -40,7 +40,7 @@ namespace WholeMart
         ChallengeCollection4 = 12,
         ChallengeCollection5 = 13,
         ChallengeCollection6 = 14,
-        Paint = 15,
+        Attendance = 15,
         LevelBoxPoint = 16,
         StarBoxPoint = 17,
         SeasonPassPremium = 18,
