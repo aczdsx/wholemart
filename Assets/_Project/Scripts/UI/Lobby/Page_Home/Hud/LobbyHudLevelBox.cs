@@ -20,6 +20,7 @@ namespace WholeMart.UI
         private void Awake()
         {
             UserAssetDataContainer.OnAssetDataChanged += OnAssetDataChanged;
+            UpdateHud();
         }
 
         private void OnDestroy()
@@ -63,7 +64,7 @@ namespace WholeMart.UI
             var assetData = UserDataManager.Instance.GetAssetData();
             var step = assetData.GetAssetExtraHigh(AssetType.LevelBoxPoint);
             var point = assetData.GetAssetAmount(AssetType.LevelBoxPoint) - assetData.GetAssetExtraLow(AssetType.LevelBoxPoint);
-            var spec = SpecDataManager.Instance.SpecLevelBox.All.First(x => x.box_step == step);
+            var spec = SpecDataManager.Instance.GetSpecBoxByBoxStep(AssetType.LevelBoxPoint, step);
             text.text = ZString.Format("{0}/{1}", point, spec.need_asset_value);
             var unit = (max - min) / spec.need_asset_value;
             var fillAmount = unit * point + min;

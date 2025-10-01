@@ -74,5 +74,21 @@ namespace WholeMart
 
             return null;
         }
+        
+        public SpecBox GetSpecBoxByBoxStep(AssetType targetAssetType, int boxStep)
+        {
+            for (var i = 0; i < SpecBox.All.Count; i++)
+            {
+                if (SpecBox.All[i].box_type != targetAssetType)
+                    continue;
+
+                if (SpecBox.All[i].box_step == boxStep)
+                {
+                    return SpecBox.All[i];
+                }
+            }
+
+            return null;
+        }
     }
 }

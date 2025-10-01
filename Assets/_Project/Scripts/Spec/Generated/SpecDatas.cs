@@ -195,23 +195,12 @@ namespace WholeMart
     }
 
     [GeneratorSpecData]
-    public partial class SpecStarBox
+    public partial class SpecBox
     {
         /// #Menu
         [GeneratorId(nameof(id), typeof(int))]
         public int id;
-        public int box_step;
-        public int next_step;
-        public int need_asset_value;
-        public int reward_group_id;
-    }
-
-    [GeneratorSpecData]
-    public partial class SpecLevelBox
-    {
-        /// #Menu
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
+        public global::WholeMart.AssetType box_type;
         public int box_step;
         public int next_step;
         public int need_asset_value;

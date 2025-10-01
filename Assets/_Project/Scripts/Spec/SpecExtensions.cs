@@ -387,16 +387,40 @@ namespace WholeMart
         public abstract int RewardGroupId { get; }
         public abstract int ConsumeGroupId { get; }
         
-        public List<SpecRewardGroup> RewardGroups { get; private set; }
-        public List<SpecConsumeGroup> ConsumeGroups { get; private set; }
+        private List<SpecRewardGroup> rewardGroups;
 
-        public void PostProcess()
+        public List<SpecRewardGroup> RewardGroups
         {
-            var rewards = SpecDataManager.Instance.SpecRewardGroup.All.Where(s => s.reward_group_id == RewardGroupId);
-            RewardGroups = rewards.ToList();
+            get
+            {
+                Check();
+                return rewardGroups;
+            }
+        }
+
+        private List<SpecConsumeGroup> consumeGroups;
+        public List<SpecConsumeGroup> ConsumeGroups
+        { 
+            get
+            {
+                Check();
+                return consumeGroups;
+            }
+        }
+
+        private void Check()
+        {
+            if (rewardGroups == null)
+            {
+                var rewards = SpecDataManager.Instance.SpecRewardGroup.All.Where(s => s.reward_group_id == RewardGroupId);
+                rewardGroups = rewards.ToList();
+            }
             
-            var consumes = SpecDataManager.Instance.SpecConsumeGroup.All.Where(s => s.consume_group_id == ConsumeGroupId);
-            ConsumeGroups = consumes.ToList();
+            if (consumeGroups == null)
+            {
+                var consumes = SpecDataManager.Instance.SpecConsumeGroup.All.Where(s => s.consume_group_id == ConsumeGroupId);
+                consumeGroups = consumes.ToList();
+            }
         }
     }
 
@@ -527,9 +551,10 @@ namespace WholeMart
         public int NeedCoin => (int)ConsumeGroups[0].consume_amount;
     }
 
-    public partial class SpecLevelBox
+    public partial class SpecBox
     {
-        public IReward[] RewardGroups => SpecDataManager.Instance.SpecRewardGroup.All
+        private IReward[] rewardGroups;
+        public IReward[] RewardGroups => rewardGroups ??= SpecDataManager.Instance.SpecRewardGroup.All
             .Where(s => s.reward_group_id == reward_group_id)
             .ToArray<IReward>();
     }
