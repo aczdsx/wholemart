@@ -55,9 +55,9 @@ public class LeaderboardTableCellItem : MonoBehaviour
             medalSwappers.Swap(SimpleSwapType.Normal);
         }
         
-        if (ranking > 500)
+        if (ranking > 250)
         {
-            rankingText.SetText("500+");
+            rankingText.SetText("250+");
         }
         else
         {
