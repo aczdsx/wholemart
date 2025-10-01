@@ -19,6 +19,7 @@ public class EntrySceneController : MonoBehaviour
         await Awaitable.NextFrameAsync();
 
         TMP_Settings.fallbackFontAssets.Clear();
+        Application.targetFrameRate = 60;
         var h = fallbackFont.LoadAssetAsync<TMP_FontAsset>();
         await h.WaitUntilDone();
         if (h.Result != null)

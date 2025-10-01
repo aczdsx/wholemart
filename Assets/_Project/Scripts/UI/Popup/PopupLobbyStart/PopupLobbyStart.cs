@@ -82,7 +82,7 @@ namespace WholeMart.UI
             var guideRef = tutorialGuides[tutorialId - 300];
             if (_tutorialGuideHandle.IsValid())
                 _tutorialGuideHandle.Release();
-            _tutorialGuideHandle = guideRef.InstantiateAsync(transform);
+            _tutorialGuideHandle = guideRef.InstantiateAsync(transform.parent);
             isRunningTutorial = true;
         }
 
