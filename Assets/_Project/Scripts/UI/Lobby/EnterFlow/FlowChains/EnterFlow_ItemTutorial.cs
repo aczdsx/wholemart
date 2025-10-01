@@ -68,6 +68,7 @@ public class EnterFlow_ItemTutorial : LobbyEnterFlowBase
         var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupItemUnlock>(assetType);
         await popup.WaitForExit();
         lobbyMain.ReleaseTouchBlockRef();
+        runNextCallback?.Invoke();
     }
 
     public override void ForceKill()

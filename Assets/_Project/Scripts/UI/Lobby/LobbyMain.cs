@@ -100,6 +100,10 @@ namespace WholeMart.UI
         
         private async Awaitable EnterAsync(object param)
         {
+            //로비 BGM
+            SoundManager.StopAll();
+            SoundManager.PlayLobbyBGM();
+
             lobbyEnterInfo = param as LobbyEnterInfo;
             if (lobbyEnv != null && lobbyEnv.RuntimeKeyIsValid())
             {

@@ -63,5 +63,7 @@ namespace WholeMart.UI
         {
             CloseThisUILayer();
         }
+
+        protected override void OnBackButton(ref bool offPrevUI) { }
     }
 }

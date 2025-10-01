@@ -1,4 +1,7 @@
 
+using RabbitDog.UIManagements;
+using RabbitDog.Utility;
+
 namespace WholeMart.InGame.Tutorial
 {
     public class TutorialSorting : TutorialBase
@@ -8,9 +11,10 @@ namespace WholeMart.InGame.Tutorial
             TutorialType = InGameTutorial.TutorialType.Sorting;
         }
 
-        public override void StartTutorial()
+        public override async void StartTutorial()
         {
-            // PopupManager.Show(ePopupType.TUTORIAL_ORDER).ContinueWith(x => x.AddInstantCloseAction(InGameTutorial.FinishTutorial));
+            var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupTutorialOrder>();
+            await popup.WaitForExit();
             SoundManager.PlaySFX("sfx_show_tutorial");
             InGameTutorial.FinishTutorial();
             IsDone = true;

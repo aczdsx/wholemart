@@ -40,6 +40,7 @@ public class EnterFlow_DailyBonus : LobbyEnterFlowBase
         var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupDailyGift>();
         await popup.WaitForExit();
         lobbyMain.ReleaseTouchBlockRef();
+        runNextCallback?.Invoke();
     }
 
     public override void ForceKill()

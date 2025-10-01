@@ -45,6 +45,7 @@ public class EnterFlow_BoxReward : LobbyEnterFlowBase
 
         await popup.WaitForExit();
         lobbyMain.ReleaseTouchBlockRef();
+        runNextCallback?.Invoke();
     }
 
     public override void ForceKill()

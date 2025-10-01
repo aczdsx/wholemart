@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 
 namespace RabbitDog.UIManagements
 {
-    public struct UILayerExitTask
+    public class UILayerExitTask
     {
         public UILayer uiLayer;
 
@@ -26,7 +26,7 @@ namespace RabbitDog.UIManagements
         public UILayerExitAwaiter(in UILayerExitTask task)
         {
             uiLayer = task.uiLayer;
-            uiLayer.ExitEndCallback += OnUILayerClosed;
+            SceneUILayerManager.OnUITransitionEvent += OnUILayerClosed;
         }
 
         public bool IsCompleted { get; private set; }
@@ -43,10 +43,15 @@ namespace RabbitDog.UIManagements
 
             this.continuation += continuation;
         }
-
-        private void OnUILayerClosed(UILayer obj)
+        
+        private void OnUILayerClosed(UILayerTransition transition, string key, UILayer uiLayer)
         {
-            uiLayer.ExitEndCallback -= OnUILayerClosed;
+            if (transition != UILayerTransition.ExitFinished)
+                return;
+            if (this.uiLayer != uiLayer)
+                return;
+            
+            SceneUILayerManager.OnUITransitionEvent -= OnUILayerClosed;
             IsCompleted = true;
 
             var cachedContinuation = continuation;
