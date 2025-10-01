@@ -45,7 +45,7 @@ public class PopupHeartBuy : UILayer
         {
             if (SceneUILayerManager.Instance.CurrentSceneName == "Lobby")
             {
-                SceneUILayerManager.Instance.PopUILayer(this);
+                CloseThisUILayer();
                 var lobbyMain = SceneUILayerManager.Instance.GetUILayer<LobbyMain>();
                 lobbyMain.GoTo(LobbyPageType.Shop);
             }
@@ -56,7 +56,7 @@ public class PopupHeartBuy : UILayer
         }
         else
         {
-            SceneUILayerManager.Instance.PopUILayer(this);
+            CloseThisUILayer();
             assetData.AddAsset(AssetType.Heart, diff);
             // TODO: show heart add effect
         }

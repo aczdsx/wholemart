@@ -389,7 +389,7 @@ namespace WholeMart
         
         private List<SpecRewardGroup> rewardGroups;
 
-        public List<SpecRewardGroup> RewardGroups
+        public IReadOnlyList<SpecRewardGroup> RewardGroups
         {
             get
             {
@@ -399,7 +399,7 @@ namespace WholeMart
         }
 
         private List<SpecConsumeGroup> consumeGroups;
-        public List<SpecConsumeGroup> ConsumeGroups
+        public IReadOnlyList<SpecConsumeGroup> ConsumeGroups
         { 
             get
             {
@@ -553,9 +553,9 @@ namespace WholeMart
 
     public partial class SpecBox
     {
-        private IReward[] rewardGroups;
-        public IReward[] RewardGroups => rewardGroups ??= SpecDataManager.Instance.SpecRewardGroup.All
-            .Where(s => s.reward_group_id == reward_group_id)
-            .ToArray<IReward>();
+        private List<SpecRewardGroup> rewardGroups;
+
+        public IReadOnlyList<SpecRewardGroup> RewardGroups => rewardGroups ??= SpecDataManager.Instance.SpecRewardGroup.All
+            .Where(s => s.reward_group_id == reward_group_id).ToList();
     }
 }

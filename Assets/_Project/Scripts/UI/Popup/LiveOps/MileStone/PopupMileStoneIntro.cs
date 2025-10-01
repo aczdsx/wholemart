@@ -25,13 +25,13 @@ public class PopupMileStoneIntro : UILayer
     
     public void OnClickClose()
     {
-        SceneUILayerManager.Instance.PopUILayer(this);
+        CloseThisUILayer();
         SceneUILayerManager.Instance.PushUILayerAsync<PopupMileStone>().Forget();
     }
 
     public void OnClickPlay()
     {
-        SceneUILayerManager.Instance.PopUILayer(this);
+        CloseThisUILayer();
         SceneUILayerManager.Instance.PushUILayerAsync<PopupLobbyStart>().Forget();
     }
 
@@ -40,7 +40,7 @@ public class PopupMileStoneIntro : UILayer
         var mileStoneData = UserDataManager.Instance.GetMileStoneData();
         if (currentSeasonId != mileStoneData.Season)
         {
-            SceneUILayerManager.Instance.PopUILayer(this);
+            CloseThisUILayer();
         }
         
         txtTime.text = (mileStoneData.EndTimestamp - ServerTime.GetServerTime().ToIntTimestamp()).ToLeftTimeStringCommon();

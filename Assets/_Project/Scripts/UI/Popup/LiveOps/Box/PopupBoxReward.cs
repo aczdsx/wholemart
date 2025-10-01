@@ -24,102 +24,44 @@ namespace WholeMart.UI
         
         public void OnClickClaim()
         {
-        //     if (!isTouchable)
-        //         return;
-        //     isTouchable = false;
-        //     int levelBoxStep = PDManager.Data.Info.LevelBoxStep;
-        //     var levelBoxSpec = Facade.Spec.LevelBox.All.First(x => !x.is_ad && x.box_step == levelBoxStep);
-        //     PDManager.Data.Info.SetLevelBoxStep(levelBoxSpec.next_step);
-        //     PDManager.Data.Info.AddLevelBoxCount(-levelBoxSpec.need_asset_value);
-        //     var serverShop = Facade.Spec.ServerShop.Get(levelBoxSpec.ItemId);
-        //     GrpcManager.Instance.Shop.PurchaseAsync(serverShop, "LevelBoxReward", "LevelBoxReward").Forget();
-        //     NextStep(false, serverShop);
-        }
+            if (!isTouchable)
+                return;
+            isTouchable = false;
+            var assetData = UserDataManager.Instance.GetAssetData();
+            var step = assetData.GetAssetExtraHigh(assetType);
+            var spec = SpecDataManager.Instance.GetSpecBoxByBoxStep(assetType, step);
+            assetData.SetExtraHigh(assetType, (short)spec.next_step);
+            assetData.UseAsset(assetType, spec.need_asset_value);
+            rewards.Clear();
+            for (var i = 0; i < spec.RewardGroups.Count; i++)
+            {
+                var reward = spec.RewardGroups[i];
+                assetData.AddReward(reward);
+                rewards.Add(new RewardData(reward, reward.RewardAmount));
+            }
 
-        public void OnClickClaimWithAd()
-        {
-        //     if (!isTouchable)
-        //         return;
-        //     isTouchable = false;
-        //     AdNetworkManager.Inst.ShowRewardAd("LevelBoxReward", success =>
-        //     {
-        //         if (!success)
-        //         {
-        //             isTouchable = true;
-        //             return;
-        //         }
-        //
-        //         PeriodicHelper.AddCount(ePeriodicId.AdLevelBox);
-        //         int levelBoxStep = PDManager.Data.Info.LevelBoxStep;
-        //         LogManager.AD_REWARD("RewardedAd", "LevelBoxReward", $"ad_level_box_{levelBoxStep}", "1");
-        //         var levelBoxSpec = Facade.Spec.LevelBox.All.First(x => x.is_ad && x.box_step == levelBoxStep);
-        //         PDManager.Data.Info.SetLevelBoxStep(levelBoxSpec.next_step);
-        //         PDManager.Data.Info.AddLevelBoxCount(-levelBoxSpec.need_asset_value);
-        //         var serverShop = Facade.Spec.ServerShop.Get(levelBoxSpec.ItemId);
-        //         GrpcManager.Instance.Shop.PurchaseAsync(serverShop, "LevelBoxReward_WithAds", "LevelBoxReward_WithAds").Forget();
-        //         NextStep(true, serverShop);
-        //     });
-        }
-        
-        private void NextStep(bool isAd, RewardBundle serverShop)
-        {
-        //     var hud = LobbyUI.Inst.Hud.GetHud<UIHudLevelBox>();
-        //     hud.UpdateHud();
-        //     PDManager.SaveImmediately();
-        //     rewards.Clear();
-        //     foreach (ServerShopReward reward in serverShop.RewardsToData)
-        //     {
-        //         if (null == reward)
-        //         {
-        //             continue;
-        //         }
-        //         if (reward.ItemIdToData.MainType == eItemMainType.BUNDLE)
-        //         {
-        //             var bundles = Facade.Spec.ItemBundle.GetByBundleId(reward.ItemIdToData.ItemId);
-        //             foreach (var bundle in bundles)
-        //             {
-        //                 rewards.Add(new (Facade.Spec.ServerItem.Get(bundle.ItemId), (uint) bundle.ItemCount));
-        //             }
-        //             continue;
-        //         }
-        //
-        //         rewards.Add(new (Facade.Spec.ServerItem.Get(reward.ItemId), (uint) reward.ItemCount));
-        //     }
-        //     var rewardCount = rewards.Count;
-        //
-        //     var rewardViews = isAd ? adRewardViews : this.rewardViews;
-        //     for (var i = 0; i < rewardViews.Count; i++)
-        //     {
-        //         if (i < rewardCount)
-        //         {
-        //             rewardViews[i].gameObject.SetActive(true);
-        //             rewardViews[i].SetData(rewards[i], null);
-        //             SoundManager.PlaySFX("sfx_ingame_ticket_get");
-        //         }
-        //         else
-        //         {
-        //             rewardViews[i].gameObject.SetActive(false);
-        //         }
-        //     }
-        //
-        //     var animKey = isAd ? $"Open_StarChest_{rewardCount}_AD" : $"Open_StarChest_{rewardCount}";
-        //     levelBoxAnimator.Play(animKey);
-        //     SoundManager.PlaySFX("sfx_rewards");
+            var rewardCount = rewards.Count;
+            for (var i = 0; i < rewardViews.Count; i++)
+            {
+                if (i < rewardCount)
+                {
+                    rewardViews[i].gameObject.SetActive(true);
+                    rewardViews[i].SetData(rewards[i], null);
+                    SoundManager.PlaySFX("sfx_ingame_ticket_get");
+                }
+                else
+                {
+                    rewardViews[i].gameObject.SetActive(false);
+                }
+            }
+            
+            levelBoxAnimator.Play($"Open_StarChest_{rewardCount}");
+            SoundManager.PlaySFX("sfx_rewards");
         }
         
         public void OnClickClose()
         {
-        //     Hide();
-        //
-        //     var rewardBundle = new RewardBundle(true);
-        //
-        //     foreach (var reward in rewards)
-        //     {
-        //         rewardBundle.Add((eItem) reward.Spec.ItemId, reward.Amount);
-        //     }
-        //
-        //     UICurrencyView.Lock();
-        //     ItemSystem.ShowLobbyDropReward(rewardBundle).Forget();
+            CloseThisUILayer();
         }
     }
 }

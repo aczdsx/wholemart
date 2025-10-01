@@ -17,7 +17,7 @@ public class PopupWinningStreakInfo : UILayer
 
     public void OnClickStart()
     {
-        SceneUILayerManager.Instance.PopUILayer(this);
+        CloseThisUILayer();
     }
     
     private void UpdateView()

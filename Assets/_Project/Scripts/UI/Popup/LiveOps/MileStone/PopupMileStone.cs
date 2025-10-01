@@ -149,7 +149,7 @@ public class PopupMileStone : UILayer
         var mileStoneData = UserDataManager.Instance.GetMileStoneData();
         if (currentSeasonId != mileStoneData.Season)
         {
-            SceneUILayerManager.Instance.PopUILayer(this);
+            CloseThisUILayer();
         }
         
         txtTime.text = (mileStoneData.EndTimestamp - ServerTime.GetServerTime().ToIntTimestamp()).ToLeftTimeStringCommon();

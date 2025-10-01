@@ -100,7 +100,7 @@ namespace RabbitDog.UIManagements
 
         protected internal virtual void OnBackButton(ref bool offPrevUI)
         {
-            SceneUILayerManager.Instance.PopUILayer(this);
+            CloseThisUILayer();
         }
 
         private void AnimationCompleteHandler(string name)
@@ -132,6 +132,11 @@ namespace RabbitDog.UIManagements
         public UILayerExitTask WaitForExit()
         {
             return new UILayerExitTask(this);
+        }
+        
+        protected virtual void CloseThisUILayer()
+        {
+            SceneUILayerManager.Instance.PopUILayer(this);
         }
     }
 }

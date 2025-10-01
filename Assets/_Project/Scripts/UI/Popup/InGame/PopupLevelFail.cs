@@ -56,7 +56,7 @@ namespace WholeMart.UI
             {
                 popupData.closeCallback?.Invoke(true, false);
                 popupData.context.SendAppEventContinue(popupData.failType, 0);
-                SceneUILayerManager.Instance.PopUILayer(this);
+                CloseThisUILayer();
                 return;
             }
 
@@ -71,7 +71,7 @@ namespace WholeMart.UI
             basicData.AddExtraTryCount();
             popupData.closeCallback?.Invoke(true, false);
             popupData.context.SendAppEventContinue(popupData.failType, coin);
-            SceneUILayerManager.Instance.PopUILayer(this);
+            CloseThisUILayer();
             SoundManager.PlaySFX("sfx_coin_use");
         }
         
@@ -104,7 +104,7 @@ namespace WholeMart.UI
             popupData.closeCallback?.Invoke(false, false);
             InGameSession.InGameFailProcess(popupData.context, popupData.failType);
             SceneUILayerManager.Instance.PushUILayerAsync<PopupLobbyStart>(true).Forget();
-            SceneUILayerManager.Instance.PopUILayer(this);
+            CloseThisUILayer();
         }
     }
 }

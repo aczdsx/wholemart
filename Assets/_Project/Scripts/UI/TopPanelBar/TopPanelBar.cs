@@ -39,7 +39,7 @@ public class TopPanelBar : UILayer
     {
         if (transaction == UILayerTransition.Exiting && ui == targetUI)
         {
-            SceneUILayerManager.Instance.PopUILayer(this);
+            CloseThisUILayer();
         }
     }
 
