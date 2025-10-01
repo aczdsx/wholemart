@@ -123,9 +123,6 @@ namespace WholeMart
             return assetType switch
             {
                 AssetType.MaxHeart => AssetType.Heart,
-                AssetType.InfiniteHeart => AssetType.Heart,
-                AssetType.InfinitePreBooster1 => AssetType.PreBooster1,
-                AssetType.InfinitePreBooster2 => AssetType.PreBooster2,
                 _ => AssetType.None,
             };
         }

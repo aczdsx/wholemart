@@ -33,6 +33,7 @@ namespace WholeMart
             _userDataMap.Add(typeof(UserStageDataContainer), new UserStageDataContainer());
             _userDataMap.Add(typeof(UserMileStoneDataContainer), new UserMileStoneDataContainer());
             _userDataMap.Add(typeof(UserShopDataContainer), new UserShopDataContainer());
+            _userDataMap.Add(typeof(UserTutorialDataContainer), new UserTutorialDataContainer());
             foreach (var container in _userDataMap.Values)
             {
                 container.InitData();
@@ -103,6 +104,15 @@ namespace WholeMart
             if (_userDataMap.TryGetValue(typeof(UserShopDataContainer), out var container))
             {
                 return container as UserShopDataContainer;
+            }
+            throw new Exception($"No UserDataContainer of type UserShopDataContainer found.");
+        }
+
+        public UserTutorialDataContainer GetTutorialData()
+        {
+            if (_userDataMap.TryGetValue(typeof(UserTutorialDataContainer), out var container))
+            {
+                return container as UserTutorialDataContainer;
             }
             throw new Exception($"No UserDataContainer of type UserShopDataContainer found.");
         }
