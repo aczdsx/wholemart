@@ -80,7 +80,7 @@ public class PropIconCaptureSceneController : MonoBehaviour
     
     public void OnClickAll()
     {
-        if (isReady)
+        if (!isReady)
             return;
         
         CaptureAll().Forget();

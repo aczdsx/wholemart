@@ -1,9 +1,11 @@
 
 using RabbitDog.UIManagements;
+using RabbitDog.Utility;
 using TMPro;
 using UnityEngine;
 using WholeMart;
 using WholeMart.Common;
+using WholeMart.UI;
 
 public static class SettingOptions
 {
@@ -132,9 +134,14 @@ public class PopupSetting : UILayer
         Application.OpenURL("https://www.cookapps.com/tos-n-pp?start=0");
     }
 
+    public void OnClickChangeNickName()
+    {
+        SceneUILayerManager.Instance.PushUILayerAsync<PopupChangeName>().Forget();
+    }
+
     public void OnClickDelete()
     {
-        SceneUILayerManager.Instance.PushUILayerAsync<PopupDeleteAccount>();
+        SceneUILayerManager.Instance.PushUILayerAsync<PopupDeleteAccount>().Forget();
     }
 
     private void UpdateView()

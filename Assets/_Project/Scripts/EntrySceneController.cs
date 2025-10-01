@@ -5,6 +5,7 @@ using RabbitDog.Utility;
 using TMPro;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using WholeMart.Common;
 
 public class EntrySceneController : MonoBehaviour
 {
@@ -35,6 +36,7 @@ public class EntrySceneController : MonoBehaviour
             if (type == DefaultClickSoundType.Basic)
             {
                 SoundManager.PlayClick();
+                HapticPatternsHelper.PlaySoftHaptic();
             }
         };
     }
