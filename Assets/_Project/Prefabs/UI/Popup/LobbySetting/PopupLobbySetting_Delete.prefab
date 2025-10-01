@@ -860,6 +860,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   baseAnimator: {fileID: 0}
+  preloadAddressables: []
   goSteps:
   - {fileID: 7318715688726242642}
   - {fileID: 9019335357516661475}
@@ -3203,6 +3204,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: Btn_No
       objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1512409498969719008}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: CancelInvoke
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PopupDeleteAccount, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6220552014611561237, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
       propertyPath: m_text
       value: No
@@ -3390,6 +3419,34 @@ PrefabInstance:
     - target: {fileID: 4990509324865034141, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
       propertyPath: m_Name
       value: Btn_Text_Cancel
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1512409498969719008}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: CancelInvoke
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PopupDeleteAccount, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6220552014611561237, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
       propertyPath: m_text
@@ -4476,10 +4533,42 @@ PrefabInstance:
       propertyPath: 'materials.m_values.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 798bad4e21a47d4498bf6ec21ff16ca3, type: 2}
+    - target: {fileID: 5783213705922864887, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: 'sprites.m_values.Array.data[0]'
+      value: 
+      objectReference: {fileID: 21300000, guid: ea84335b58f482f4f8b9aa8581d78616, type: 3}
     - target: {fileID: 5950951891483532503, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: ea84335b58f482f4f8b9aa8581d78616, type: 3}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1512409498969719008}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickDelete
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PopupDeleteAccount, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6220552014611561237, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
       propertyPath: m_text
       value: Delete
@@ -4855,6 +4944,22 @@ PrefabInstance:
     - target: {fileID: 4990509324865034141, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
       propertyPath: m_Name
       value: Btn_OK
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2312610262597299367}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6220552014611561237, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
       propertyPath: m_text
@@ -5486,6 +5591,34 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: ea84335b58f482f4f8b9aa8581d78616, type: 3}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1512409498969719008}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickDelete
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PopupDeleteAccount, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200827217652374706, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6220552014611561237, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
       propertyPath: m_text
       value: Continue
