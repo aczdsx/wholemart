@@ -8,7 +8,6 @@ using WholeMart.UI;
 public class EnterFlow_ItemTutorial : LobbyEnterFlowBase
 {
     private LobbyMain lobbyMain;
-    private AssetType assetType;
     private CancellationTokenSource cts;
     public EnterFlow_ItemTutorial(LobbyMain lobbyMain)
     {
@@ -35,15 +34,35 @@ public class EnterFlow_ItemTutorial : LobbyEnterFlowBase
         };
     }
     
+    public int GetTutorialId()
+    {
+        var stageData = UserDataManager.Instance.GetStageData();
+        var stageId = stageData.NextStage;
+        return stageId switch
+        {
+            3 => 101,
+            5 => 102,
+            7 => 103,
+            9 => 104,
+            _ => -1
+        };
+    }
+    
     public override bool IsRunnable()
     {
-        return GetTutorialAssetType() != AssetType.None;
+        var tutorialData = UserDataManager.Instance.GetTutorialData();
+        if (tutorialData.IsCompleted(GetTutorialId()))
+            return false;
+        return true;
     }
 
     public override async Awaitable Run(Action runNextCallback, Action runKilledCallback)
     {
         cts = new CancellationTokenSource();
-        var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupItemUnlock>();
+        var tutorialData = UserDataManager.Instance.GetTutorialData();
+        tutorialData.CompleteTutorial(GetTutorialId());
+        var assetType = GetTutorialAssetType();
+        var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupItemUnlock>(assetType);
         await popup.WaitForExit();
     }
 

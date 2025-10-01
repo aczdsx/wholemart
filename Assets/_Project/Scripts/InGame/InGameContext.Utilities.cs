@@ -283,9 +283,11 @@ namespace WholeMart.InGame
         public void SendAppEventStageStart()
         {
             var difficulty = AppEventHelper.GetDifficultyAppEventString(EnterInfo.StageInfo.Difficulty);
-            EnterInfo.Boosters.TryGetValue(AssetType.PreBooster1, out var booster1State);
-            EnterInfo.Boosters.TryGetValue(AssetType.PreBooster2, out var booster2State);
-            var totalBoosterCount = EnterInfo.Boosters.Count;
+            var booster1State = 0;
+            var booster2State = 0;
+            EnterInfo.Boosters?.TryGetValue(AssetType.PreBooster1, out booster1State);
+            EnterInfo.Boosters?.TryGetValue(AssetType.PreBooster2, out booster2State);
+            var totalBoosterCount = EnterInfo.Boosters?.Count ?? 0;
             var stageData = UserDataManager.Instance.GetStageData();
             var basicData = UserDataManager.Instance.GetBasicData();
             var totalTryCount = 1 + stageData.FailStackCount;

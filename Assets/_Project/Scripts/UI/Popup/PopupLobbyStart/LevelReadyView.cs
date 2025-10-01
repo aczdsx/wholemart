@@ -37,14 +37,20 @@ namespace WholeMart.UI
         [SerializeField] private List<GameObject> goMultMileStones;
         [SerializeField] private TMP_Text txtMileStoneBoostTime;
         [SerializeField] private TMP_Text txtPlayBtn;
+        
+        [SerializeField] private AssetReferenceGameObject[] tutorialGuides;
 
         private bool isRetryPopup;
         private AsyncOperationHandle<GameObject> _winningStreakImgHandle;
+        private AsyncOperationHandle<GameObject> _tutorialGuideHandle;
 
         private void OnDestroy()
         {
             if (_winningStreakImgHandle.IsValid())
                 _winningStreakImgHandle.Release();
+            
+            if (_tutorialGuideHandle.IsValid())
+                _tutorialGuideHandle.Release();
         }
 
         public void UpdateView(bool isRetryPopup)
