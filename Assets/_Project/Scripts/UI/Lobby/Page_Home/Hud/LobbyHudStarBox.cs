@@ -68,7 +68,7 @@ namespace WholeMart.UI
             var assetData = UserDataManager.Instance.GetAssetData();
             var step = assetData.GetAssetExtraHigh(AssetType.StarBoxPoint);
             var point = assetData.GetAssetAmount(AssetType.StarBoxPoint) - assetData.GetAssetExtraLow(AssetType.StarBoxPoint);
-            var spec = SpecDataManager.Instance.GetSpecBoxByBoxStep(AssetType.LevelBoxPoint, step);
+            var spec = SpecDataManager.Instance.GetSpecBoxByBoxStep(AssetType.StarBoxPoint, step);
             text.text = ZString.Format("{0}/{1}", point, spec.need_asset_value);
             var unit = (max - min) / spec.need_asset_value;
             var fillAmount = unit * point + min;
