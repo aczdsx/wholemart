@@ -20,7 +20,7 @@ public class SlotMileStone : CachedMonoBehaviour
     {
         _level = level;
         var userMileStone = UserDataManager.Instance.GetMileStoneData();
-        _data = userMileStone.Items.FirstOrDefault(x => x.Spec.challenge_step == level);
+        _data = userMileStone.MileStones.FirstOrDefault(x => x.Spec.challenge_step == level);
         UpdateView();
     }
 

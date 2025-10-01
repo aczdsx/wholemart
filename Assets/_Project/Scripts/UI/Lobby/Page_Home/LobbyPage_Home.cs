@@ -15,7 +15,7 @@ namespace WholeMart.UI
         [SerializeField] private TMP_Text txtBileStoneBoostTime;
         [SerializeField] private LobbyPreview preview;
         [SerializeField] private GameObject goPlayPointer;
-        [SerializeField] private LobbyHudBase hud;
+        [SerializeField] private LobbyHudBase[] huds;
 
         private Cart cart;
 
@@ -82,7 +82,13 @@ namespace WholeMart.UI
         
         public async Awaitable PlayHudWinAnimation(CancellationToken token)
         {
-            // await hud.PlayWinAnimationAsync(token);
+            foreach (var hud in huds)
+            {
+                if (hud.IsNeedToShowEnterFlow())
+                {
+                    await hud.ShowEnterFlow(token);
+                }
+            }
         }
         
         public void ActivatePlayPointer()

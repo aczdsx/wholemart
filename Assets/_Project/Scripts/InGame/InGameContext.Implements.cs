@@ -88,7 +88,7 @@ namespace WholeMart.InGame
             Events.OnBoosterUsed.Subscribe(this, (_, self) => self.HintStatus.CancelHint()).AddTo(ref disposableBag);
             Events.OnPropSlotted.Subscribe(this, (arg, self) => { if (arg.Item2) self.OnPropSlotted(arg.Item1); }).AddTo(ref disposableBag);
             // 슬롯 상태 변화 시 안정화 후 스냅샷 저장 요청
-            Events.OnPropSlotted.Subscribe(this, (_, self) => self.RequestSnapshotAfterStable()).AddTo(ref disposableBag);
+            // Events.OnPropSlotted.Subscribe(this, (_, self) => self.RequestSnapshotAfterStable()).AddTo(ref disposableBag);
         }
 
         public void Reset()
@@ -160,8 +160,25 @@ namespace WholeMart.InGame
         }
 
         #region Snapshot
+        MissionSnap[] cachedMissionsSnap;
         public InGameSnapshot CreateSnapshot()
         {
+            if (cachedMissionsSnap == null)
+            {
+                cachedMissionsSnap = new MissionSnap[missions.Length];
+            }
+            
+            for (var i = 0; i < missions.Length; i++)
+            {
+                cachedMissionsSnap[i] = new MissionSnap
+                {
+                    MissionIndex = missions[i].MissionIndex,
+                    PropType = missions[i].PropType,
+                    MissionCount = missions[i].MissionCount,
+                    CurrentCount = missions[i].CurrentCount,
+                };
+            }
+            
             var snapshot = new InGameSnapshot
             {
                 stageId = CurrentLevel,
@@ -177,15 +194,7 @@ namespace WholeMart.InGame
                     PropType = EnterInfo.CurrentChallengeInfo.PropType,
                     PropCount = EnterInfo.CurrentChallengeInfo.PropCount,
                 },
-                missions = missions != null
-                    ? System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(missions, m => new MissionSnap
-                    {
-                        MissionIndex = m.MissionIndex,
-                        PropType = m.PropType,
-                        MissionCount = m.MissionCount,
-                        CurrentCount = m.CurrentCount,
-                    }))
-                    : System.Array.Empty<MissionSnap>(),
+                missions = cachedMissionsSnap
             };
 
             // props: all props 1:1 with type + slotIndex (use prop's own SlotIndex)
@@ -206,7 +215,7 @@ namespace WholeMart.InGame
             }
             else
             {
-                snapshot.props = System.Array.Empty<PropSnap>();
+                snapshot.props = Array.Empty<PropSnap>();
             }
 
             // specials: type only, duplicates represent count
@@ -221,7 +230,7 @@ namespace WholeMart.InGame
             }
             else
             {
-                snapshot.specials = System.Array.Empty<PropType>();
+                snapshot.specials = Array.Empty<PropType>();
             }
 
             return snapshot;

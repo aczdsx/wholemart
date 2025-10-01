@@ -41,9 +41,10 @@ namespace WholeMart.Common
             }
 
             var assetData = UserDataManager.Instance.GetAssetData();
-            var heartData = assetData.GetAsset(AssetType.Heart);
-            heartCount.SetText(heartData.Amount);
-            if (heartData.Amount >= assetData.GetMaxHeart())
+            var heart = assetData.GetAssetAmount(AssetType.Heart);
+            var startTimestamp = assetData.GetAssetExtra(AssetType.Heart);            
+            heartCount.SetText(heart);
+            if (heart >= assetData.GetMaxHeart())
             {
                 // heart is full
                 heartTimer.text = "Full";
@@ -51,7 +52,6 @@ namespace WholeMart.Common
             }
 
             {
-                var startTimestamp = heartData.Extra;
                 int endTimestamp = startTimestamp + SpecOptionDict.HeartRecoverTime;
                 var remaining = endTimestamp - ServerTime.GetServerTime().ToIntTimestamp();
                 heartTimer.SetText(remaining.ToLeftTimeStringHHMMSS());

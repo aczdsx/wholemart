@@ -30,7 +30,7 @@ namespace WholeMart
     {
         public int _season;
         public int _endTimestamp;
-        public List<MileStoneData> _items = new();
+        public List<MileStoneData> _mileStones = new();
         public int _point;
         public int _unclaimedPoint;
         public bool _isShowIntro;
@@ -42,18 +42,19 @@ namespace WholeMart
 
         internal int Season => data._season;
         internal int EndTimestamp => data._endTimestamp;
-        internal List<MileStoneData> Items => data._items;
+        internal List<MileStoneData> MileStones => data._mileStones;
         internal int Point => data._point - data._unclaimedPoint;
         internal int UnclaimedPoint => data._unclaimedPoint;
         internal bool IsShowIntro => data._isShowIntro;
-        internal int MaxLevel => data._items.Count;
+        internal int MaxLevel => data._mileStones.Count;
+        internal MileStoneData CurrentMileStone => CurrentLevel < data._mileStones.Count ? data._mileStones[CurrentLevel] : null;
         internal int CurrentLevel
         {
             get
             {
-                for (var i = 0; i < data._items.Count; i++)
+                for (var i = 0; i < data._mileStones.Count; i++)
                 {
-                    if (!data._items[i]._isRewarded)
+                    if (!data._mileStones[i]._isRewarded)
                         return i;
                 }
                 return 0;
@@ -63,20 +64,20 @@ namespace WholeMart
         {
             get
             {
-                if (CurrentLevel == 0 || data._items.Count == 0)
+                if (CurrentLevel == 0 || data._mileStones.Count == 0)
                     return 0;
                 
-                return Point - data._items[CurrentLevel - 1].Spec.asset_value_acc;
+                return Point - data._mileStones[CurrentLevel - 1].Spec.asset_value_acc;
             }
         }
         internal int NeedPoint
         {
             get
             {
-                if (CurrentLevel >= data._items.Count || data._items.Count == 0)
+                if (CurrentLevel >= data._mileStones.Count || data._mileStones.Count == 0)
                     return 0;
                 
-                return data._items[CurrentLevel].Spec.asset_value_acc - (CurrentLevel == 0 ? 0 : data._items[CurrentLevel - 1].Spec.asset_value_acc);
+                return data._mileStones[CurrentLevel].Spec.asset_value_acc - (CurrentLevel == 0 ? 0 : data._mileStones[CurrentLevel - 1].Spec.asset_value_acc);
             }
         }
 
@@ -128,7 +129,7 @@ namespace WholeMart
             foreach (var spec in specs)
             {
                 var isExist = false;
-                foreach (var item in data._items)
+                foreach (var item in data._mileStones)
                 {
                     if (item._id == spec.id)
                     {
@@ -140,10 +141,10 @@ namespace WholeMart
                     continue;
 
                 var subData = new MileStoneData(spec.id);
-                data._items.Add(subData);
+                data._mileStones.Add(subData);
             }
 
-            data._items.Sort((x, y) => x._id.CompareTo(y._id));
+            data._mileStones.Sort((x, y) => x._id.CompareTo(y._id));
 
             isDirty = true;
         }
@@ -151,7 +152,7 @@ namespace WholeMart
         internal void ResetAll()
         {
             data._season = 0;
-            data._items.Clear();
+            data._mileStones.Clear();
             data._point = 0;
             data._unclaimedPoint = 0;
             data._isShowIntro = false;

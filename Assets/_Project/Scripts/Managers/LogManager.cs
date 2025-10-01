@@ -1144,8 +1144,7 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
     }
 
     internal static void STATE_INFO(
-        int user_coin_balance, // 플레이어가 소지한 코인 양
-        int hole_pass_level) // 패스 보상 레벨
+        int user_coin_balance) // 플레이어가 소지한 코인 양
     {
         Dictionary<string, object> parameters = null;
         try
@@ -1155,7 +1154,6 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
             parameters["user_coin_balance"] = user_coin_balance;
-            parameters["hole_pass_level"] = hole_pass_level;
 
             ReportCustom("STATE_INFO", parameters);
         }

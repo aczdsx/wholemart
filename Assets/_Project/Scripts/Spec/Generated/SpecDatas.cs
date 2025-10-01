@@ -58,18 +58,6 @@ namespace WholeMart
     }
 
     [GeneratorSpecData]
-    public partial class SpecPass
-    {
-        /// #Menu
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public int step;
-        public bool is_premium;
-        public int required_point;
-        public int reward_group_id;
-    }
-
-    [GeneratorSpecData]
     public partial class SpecBonusTry
     {
         /// #Menu
@@ -207,6 +195,18 @@ namespace WholeMart
     }
 
     [GeneratorSpecData]
+    public partial class SpecStarBox
+    {
+        /// #Menu
+        [GeneratorId(nameof(id), typeof(int))]
+        public int id;
+        public int box_step;
+        public int next_step;
+        public int need_asset_value;
+        public int reward_group_id;
+    }
+
+    [GeneratorSpecData]
     public partial class SpecLevelBox
     {
         /// #Menu
@@ -247,18 +247,6 @@ namespace WholeMart
         public int streak_id;
         public int streak_step;
         public int reward_group_id;
-    }
-
-    [GeneratorSpecData]
-    public partial class SpecContentsUnlockInfo
-    {
-        /// #Menu
-        [GeneratorId(nameof(id), typeof(int))]
-        public int id;
-        public global::WholeMart.ContentsType contents_type;
-        public int expose_level;
-        public int unlock_level;
-        public int tutorial_id;
     }
 
     [GeneratorSpecData]

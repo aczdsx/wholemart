@@ -98,7 +98,7 @@ public class PopupMileStone : UILayer
 
     public void OnClickInfo()
     {
-        SceneUILayerManager.Instance.PushUILayerAsync<PopupMileStoneGuide>();
+        SceneUILayerManager.Instance.PushUILayerAsync<PopupMileStoneGuide>().Forget();
     }
 
     private async Awaitable WaitGuide()
@@ -108,7 +108,7 @@ public class PopupMileStone : UILayer
             IsShowGuide = true;
 
             await Awaitable.NextFrameAsync();
-            SceneUILayerManager.Instance.PushUILayerAsync<PopupMileStoneGuide>();
+            SceneUILayerManager.Instance.PushUILayerAsync<PopupMileStoneGuide>().Forget();
         }
     }
 
@@ -121,17 +121,17 @@ public class PopupMileStone : UILayer
 
         if (isMaxLevel)
         {
-            sliderGauge.SetValue(1, 1, true);
+            sliderGauge.SetValue(1, 1, "Finished");
         }
         else
         {
             sliderGauge.SetValue(mileStoneData.TrimmedPoint, mileStoneData.NeedPoint);
             SpecRewardGroup reward = null;
-            for (var i = 0; i < mileStoneData.Items.Count; i++)
+            for (var i = 0; i < mileStoneData.MileStones.Count; i++)
             {
-                if (!mileStoneData.Items[i]._isRewarded)
+                if (!mileStoneData.MileStones[i]._isRewarded)
                 {
-                    reward = mileStoneData.Items[i].Spec.RewardGroups[0];
+                    reward = mileStoneData.MileStones[i].Spec.RewardGroups[0];
                     break;
                 }
             }

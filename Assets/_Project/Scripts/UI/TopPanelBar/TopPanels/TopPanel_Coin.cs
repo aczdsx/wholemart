@@ -8,12 +8,11 @@ public class TopPanel_Coin : TopPanelBase
     public override TopPanelType PanelType => TopPanelType.Coin;
 
     private AnimateInt animateInt = new AnimateInt();
-    private UserAsset coin => UserDataManager.Instance.GetAssetData().GetAsset(AssetType.Coin);
     
     private void OnEnable()
     {
         UserAssetDataContainer.OnAssetDataChanged += CoinChanged;
-        CoinChanged(coin);
+        CoinChanged(AssetType.Coin);
     }
 
     private void OnDisable()
@@ -21,12 +20,14 @@ public class TopPanel_Coin : TopPanelBase
         UserAssetDataContainer.OnAssetDataChanged -= CoinChanged;
     }
 
-    private void CoinChanged(UserAsset asset)
+    private void CoinChanged(AssetType type)
     {
-        if (asset.AssetType != AssetType.Coin)
+        if (type != AssetType.Coin)
             return;
         
-        animateInt.SetTarget(coin.Amount - coin.Extra);
+        var assetData = UserDataManager.Instance.GetAssetData();
+        var coin = assetData.GetAssetAmount(type) - assetData.GetAssetExtra(type);
+        animateInt.SetTarget(coin);
     }
     
     public void OnClick()

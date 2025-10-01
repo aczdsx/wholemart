@@ -282,77 +282,83 @@ namespace WholeMart.InGame
 
         public void SendAppEventStageStart()
         {
-            // var difficulty = AppEventHelper.GetDifficultyAppEventString(EnterInfo.StageInfo.Difficulty);
-            // var booster1State = AppEventHelper.GetBooster1StateAppEvent();
-            // var booster2State = AppEventHelper.GetBooster2StateAppEvent();
-            // var totalBoosterCount = EnterInfo.Boosters.Length;
-            // var totalTryCount = 1 + PDManager.Data.Stage.FailStackCount;
-            // var tryCountInSession = 1 + PDManager.Data.Stage.FailStackCountThisSession;
-            // var streakBonus = AppEventHelper.GetStreakBonusAppEvent();
-            // var streakBonusGrade = Math.Clamp(streakBonus, 0, Facade.Spec.TWinningStreak.All.Max(x => x.count));
-            // var userCoinBalance = (int) ItemSystem.GetAmount(eItem.GOLD);
-            //
-            // LogManager.STAGE_START(difficulty, totalBoosterCount, 0, booster1State, booster2State, totalTryCount, tryCountInSession, streakBonus, streakBonusGrade, userCoinBalance, string.Empty, string.Empty);
+            var difficulty = AppEventHelper.GetDifficultyAppEventString(EnterInfo.StageInfo.Difficulty);
+            EnterInfo.Boosters.TryGetValue(AssetType.PreBooster1, out var booster1State);
+            EnterInfo.Boosters.TryGetValue(AssetType.PreBooster2, out var booster2State);
+            var totalBoosterCount = EnterInfo.Boosters.Count;
+            var stageData = UserDataManager.Instance.GetStageData();
+            var basicData = UserDataManager.Instance.GetBasicData();
+            var totalTryCount = 1 + stageData.FailStackCount;
+            var tryCountInSession = 1 + stageData.FailStackCountThisSession;
+            var streakBonus = basicData.WinStreak;
+            var streakBonusGrade = Math.Clamp(streakBonus, 0, SpecDataManager.Instance.SpecStreak.All.Max(x => x.streak_step));
+            var userCoinBalance = UserDataManager.Instance.GetAssetData().GetAssetAmount(AssetType.Coin);
+            
+            LogManager.STAGE_START(difficulty, totalBoosterCount, 0, booster1State, booster2State, totalTryCount, tryCountInSession, streakBonus, streakBonusGrade, userCoinBalance, string.Empty, string.Empty);
         }
 
-        public void SendAppEventStageEnd(string result, InGameFailType failType)
+        public void SendAppEventStageEnd(InGameFailType failType)
         {
-            // var resultGrade = failType == eFailType.NONE ? GetCurrentStarCount() : 0;
-            // var failTypeString = AppEventHelper.GetFailTypeAppEventString(failType);
-            // var totalTryCount = 1 + PDManager.Data.Stage.FailStackCount;
-            // var tryCountInSession = 1 + PDManager.Data.Stage.FailStackCountThisSession;
-            // var playTimeInSeconds = (int)playTime;
-            // var sreakBonus = AppEventHelper.GetStreakBonusAppEvent();
-            // var sreakBonusGrade = sreakBonus;
-            // var feverActivated = 0;//BattleSpecialAbilityManager.Inst.FeverCount;
-            // var feverTime = 0;//(int) BattleSpecialAbilityManager.Inst.FeverTime;
-            // var feverBomb = 0;//BattleSpecialAbilityManager.Inst.FeverEatBombCount;
-            // var itemSpeedUpUsed = UIBattleItem.ItemUseCountSpeedUp;
-            // var itemMagnifierUsed = UIBattleItem.ItemUseCountNavigation;
-            // var itemShrinkUsed = UIBattleItem.ItemUseCountSmallize;
-            // var itemStopWatchUsed = UIBattleItem.ItemUseCountStopWatch;
-            // var totalItemUsed = itemSpeedUpUsed + itemMagnifierUsed + itemShrinkUsed + itemStopWatchUsed;
-            // var continueCount = RetryCount;
-            // var movesLeft = (int) limitTime;
-            // var goalsLeftTypeCount = Missions.Count(x => !x.IsComplete);
-            // var goalsLeft = Missions.Sum(x => x.MissionCount - x.CurrentCount);
-            // var eventGoodsEarned = new List<string>();
-            // // var boosterGoodsEarned = new List<string>();
-            // var coinEarned = Facade.LobbyInitStageClearGold.Value;
-            // var userCoinBalance = (int) ItemSystem.GetAmount(eItem.GOLD);
+            var stageData = UserDataManager.Instance.GetStageData();
+            var basicData = UserDataManager.Instance.GetBasicData();
+            var result = failType == InGameFailType.UserQuit ? "quit" : "fail";
+            var resultGrade = failType == InGameFailType.None ? GetCurrentStarCount() : 0;
+            var failTypeString = AppEventHelper.GetFailTypeAppEventString(failType);
+            var totalTryCount = 1 + stageData.FailStackCount;
+            var tryCountInSession = 1 + stageData.FailStackCountThisSession;
+            var playTimeInSeconds = (int)playTime;
+            var streakBonus = basicData.WinStreak;
+            var streakBonusGrade = Math.Clamp(streakBonus, 0, SpecDataManager.Instance.SpecStreak.All.Max(x => x.streak_step));
+            var feverActivated = 0;//BattleSpecialAbilityManager.Inst.FeverCount;
+            var feverTime = 0;//(int) BattleSpecialAbilityManager.Inst.FeverTime;
+            var feverBomb = 0;//BattleSpecialAbilityManager.Inst.FeverEatBombCount;
+            var itemSpeedUpUsed = itemUseCountDict[AssetType.InGameItem1];
+            var itemMagnifierUsed  = itemUseCountDict[AssetType.InGameItem2];
+            var itemShrinkUsed  = itemUseCountDict[AssetType.InGameItem3];
+            var itemStopWatchUsed  = itemUseCountDict[AssetType.InGameItem4];
+            var totalItemUsed = GetTotalItemUseCount();
+            var continueCount = RetryCount;
+            var movesLeft = (int) limitTime;
+            var goalsLeftTypeCount = Missions.Count(x => !x.IsComplete);
+            var goalsLeft = Missions.Sum(x => x.MissionCount - x.CurrentCount);
+            var eventGoodsEarned = new List<string>();
+            // var boosterGoodsEarned = new List<string>();ss
+            var coinEarned = 0;
+            var userCoinBalance = UserDataManager.Instance.GetAssetData().GetAssetAmount(AssetType.Coin);
+            
+            
+            if (ticketGatheredCount > 0) eventGoodsEarned.Add($"ticket {ticketGatheredCount}");
+            // if (BonusGold > 0) eventGoodsEarned.Add($"coin {BonusGold}");
+            // if (AnimalEatenCount > 0) eventGoodsEarned.Add($"animal {AnimalEatenCount}");
+            
+            // var dic = BattleSpecialAbilityManager.Inst.DicSpecialPropEatenCount;
+            // if (dic[eSpecialProp.Special_Clock] > 0) boosterGoodsEarned.Add($"clock {dic[eSpecialProp.Special_Clock]}");
+            // if (dic[eSpecialProp.Special_Lightning] > 0) boosterGoodsEarned.Add($"lightning {dic[eSpecialProp.Special_Lightning]}");
+            // if (dic[eSpecialProp.Special_Fever] > 0) boosterGoodsEarned.Add($"fever {dic[eSpecialProp.Special_Fever]}");
             //
+            var eventGoodsEarnedString = string.Join(",", eventGoodsEarned);
+            var boosterGoodsEarnedString = string.Empty;//string.Join(",", boosterGoodsEarned);
             //
-            // if (ticketGatheredCount > 0) eventGoodsEarned.Add($"ticket {ticketGatheredCount}");
-            // // if (BonusGold > 0) eventGoodsEarned.Add($"coin {BonusGold}");
-            // // if (AnimalEatenCount > 0) eventGoodsEarned.Add($"animal {AnimalEatenCount}");
-            //
-            // // var dic = BattleSpecialAbilityManager.Inst.DicSpecialPropEatenCount;
-            // // if (dic[eSpecialProp.Special_Clock] > 0) boosterGoodsEarned.Add($"clock {dic[eSpecialProp.Special_Clock]}");
-            // // if (dic[eSpecialProp.Special_Lightning] > 0) boosterGoodsEarned.Add($"lightning {dic[eSpecialProp.Special_Lightning]}");
-            // // if (dic[eSpecialProp.Special_Fever] > 0) boosterGoodsEarned.Add($"fever {dic[eSpecialProp.Special_Fever]}");
-            // //
-            // var eventGoodsEarnedString = string.Join(",", eventGoodsEarned);
-            // var boosterGoodsEarnedString = string.Empty;//string.Join(",", boosterGoodsEarned);
-            // //
-            // LogManager.STAGE_END(result, resultGrade, failTypeString, totalTryCount,
-            //  tryCountInSession, playTimeInSeconds, sreakBonus, sreakBonusGrade,
-            //   feverActivated, feverTime, feverBomb, itemSpeedUpUsed,
-            //   itemMagnifierUsed, itemShrinkUsed, itemStopWatchUsed, totalItemUsed,
-            //   continueCount, movesLeft, goalsLeftTypeCount, goalsLeft, eventGoodsEarnedString,
-            //   boosterGoodsEarnedString, coinEarned, userCoinBalance);
+            LogManager.STAGE_END(result, resultGrade, failTypeString, totalTryCount,
+             tryCountInSession, playTimeInSeconds, streakBonus, streakBonusGrade,
+              feverActivated, feverTime, feverBomb, itemSpeedUpUsed,
+              itemMagnifierUsed, itemShrinkUsed, itemStopWatchUsed, totalItemUsed,
+              continueCount, movesLeft, goalsLeftTypeCount, goalsLeft, eventGoodsEarnedString,
+              boosterGoodsEarnedString, coinEarned, userCoinBalance);
         }
 
         internal void SendAppEventContinue(InGameFailType failType, int continueCost)
         {
-            // var difficulty = AppEventHelper.GetDifficultyAppEventString(EnterInfo.StageInfo.Difficulty);
-            // var failTypeString = AppEventHelper.GetFailTypeAppEventString(failType);
-            // var continueInRow = RetryCount;
-            // var cost = continueCost;
-            // var totalTryCount = 1 + PDManager.Data.Stage.FailStackCount;
-            // var tryCountInSession = 1 + PDManager.Data.Stage.FailStackCountThisSession;
-            // var userCoinBalance = (int) ItemSystem.GetAmount(eItem.GOLD);
-            //
-            // LogManager.STAGE_CONTINUE(difficulty, failTypeString, continueInRow, cost, totalTryCount, tryCountInSession, userCoinBalance);
+            var stageData = UserDataManager.Instance.GetStageData();
+            var difficulty = AppEventHelper.GetDifficultyAppEventString(EnterInfo.StageInfo.Difficulty);
+            var failTypeString = AppEventHelper.GetFailTypeAppEventString(failType);
+            var continueInRow = RetryCount;
+            var cost = continueCost;
+            var totalTryCount = 1 + stageData.FailStackCount;
+            var tryCountInSession = 1 + stageData.FailStackCountThisSession;
+            var userCoinBalance = UserDataManager.Instance.GetAssetData().GetAssetAmount(AssetType.Coin);
+            
+            LogManager.STAGE_CONTINUE(difficulty, failTypeString, continueInRow, cost, totalTryCount, tryCountInSession, userCoinBalance);
         }
     }
 }

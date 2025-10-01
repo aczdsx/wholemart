@@ -42,7 +42,7 @@ namespace WholeMart
         ChallengeCollection6 = 14,
         Paint = 15,
         LevelBoxPoint = 16,
-        ColorBoxPoint = 17,
+        StarBoxPoint = 17,
         SeasonPassPremium = 18,
         MaxHeart = 50,
         InfiniteHeart = 52,

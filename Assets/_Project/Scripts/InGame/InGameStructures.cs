@@ -49,7 +49,7 @@ namespace WholeMart.InGame
     public class InGameEnterInfo
     {
         public IStageInfo StageInfo;
-        public Dictionary<AssetType, bool> Boosters;
+        public Dictionary<AssetType, int> Boosters;
         public bool IsAdBoost;
         public int CurrentStreakCount;
         public InGameChallengeInfo CurrentChallengeInfo;

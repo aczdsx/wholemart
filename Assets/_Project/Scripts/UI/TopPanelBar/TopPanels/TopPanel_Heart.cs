@@ -52,9 +52,9 @@ public class TopPanel_Heart : TopPanelBase
         Refresh();
     }
 
-    private void HeartChanged(UserAsset asset)
+    private void HeartChanged(AssetType type)
     {
-        if (asset.AssetType != AssetType.Heart)
+        if (type != AssetType.Heart)
             return;
         Refresh();
     }

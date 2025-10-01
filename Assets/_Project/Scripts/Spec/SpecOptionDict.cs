@@ -109,7 +109,6 @@ namespace WholeMart
         private static int? mileStoneUnlockStage;
         public static int MileStoneUnlockStage => mileStoneUnlockStage ??= GetOptionFromSpec_Int("MILESTONE_UNLOCK_STAGE", 10);
 
-
         #region GetMethods
         
         private static string GetOptionFromSpec_String(string optionName, string defaultData)

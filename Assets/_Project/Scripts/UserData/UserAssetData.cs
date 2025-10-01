@@ -12,6 +12,40 @@ namespace WholeMart
         public AssetType AssetType { get; set; }
         public int Amount { get; set; }
         public int Extra { get; set; }
+
+        private const int ExtraLowMask = 0x0000FFFF; // Extra의 하위 16비트
+
+        public short ExtraLow
+        {
+            get => unchecked((short)(Extra & ExtraLowMask));
+            set
+            {
+                var lowBits = (int)(ushort)value;
+                Extra = (Extra & ~ExtraLowMask) | lowBits;
+            }
+        }
+
+        public short ExtraHigh
+        {
+            get => unchecked((short)((Extra >> 16) & ExtraLowMask));
+            set
+            {
+                var highBits = ((int)(ushort)value) << 16;
+                Extra = (Extra & ExtraLowMask) | highBits;
+            }
+        }
+
+        public void SetExtraShorts(short low, short high)
+        {
+            var highBits = ((int)(ushort)high) << 16;
+            var lowBits = (int)(ushort)low;
+            Extra = highBits | lowBits;
+        }
+
+        public (short low, short high) GetExtraShorts()
+        {
+            return (ExtraLow, ExtraHigh);
+        }
     }
 
     [MemoryPackable]
@@ -37,12 +71,11 @@ namespace WholeMart
             CreateNewAsset(AssetType.InGameItem2, 3);
             CreateNewAsset(AssetType.InGameItem3, 3);
             CreateNewAsset(AssetType.InGameItem4, 3);
-            CreateNewAsset(AssetType.LevelBoxPoint, 1);
 
             GetAsset(AssetType.Coin).Extra = 0;
         }
         
-        public static event Action<UserAsset> OnAssetDataChanged;
+        public static event Action<AssetType> OnAssetDataChanged;
 
         private UserAsset CreateNewAsset(AssetType assetType, int amount = 0, int extra = 0)
         {
@@ -58,11 +91,15 @@ namespace WholeMart
                 Amount = amount,
                 Extra = extra
             };
+            if (assetType is AssetType.LevelBoxPoint or AssetType.StarBoxPoint)
+            {
+                asset.ExtraHigh = 1; // box_step 시작은 1
+            }
             data.assets.Add(asset);
             return asset;
         }
 
-        public UserAsset GetAsset(AssetType assetType)
+        private UserAsset GetAsset(AssetType assetType)
         {
             for (var i = 0; i < data.assets.Count; i++)
             {
@@ -83,13 +120,52 @@ namespace WholeMart
         {
             return GetAsset(assetType).Extra;
         }
-        
+
+        public (short low, short high) GetAssetExtraShorts(AssetType assetType)
+        {
+            return GetAsset(assetType).GetExtraShorts();
+        }
+
+        public short GetAssetExtraLow(AssetType assetType)
+        {
+            return GetAsset(assetType).ExtraLow;
+        }
+
+        public short GetAssetExtraHigh(AssetType assetType)
+        {
+            return GetAsset(assetType).ExtraHigh;
+        }
+
         public void SetExtra(AssetType assetType, int extra)
         {
             var asset = GetAsset(assetType);
             asset.Extra = extra;
             isDirty = true;
-            OnAssetDataChanged?.Invoke(asset);
+            OnAssetDataChanged?.Invoke(assetType);
+        }
+
+        public void SetExtraShorts(AssetType assetType, short low, short high)
+        {
+            var asset = GetAsset(assetType);
+            asset.SetExtraShorts(low, high);
+            isDirty = true;
+            OnAssetDataChanged?.Invoke(assetType);
+        }
+
+        public void SetExtraLow(AssetType assetType, short value)
+        {
+            var asset = GetAsset(assetType);
+            asset.ExtraLow = value;
+            isDirty = true;
+            OnAssetDataChanged?.Invoke(assetType);
+        }
+
+        public void SetExtraHigh(AssetType assetType, short value)
+        {
+            var asset = GetAsset(assetType);
+            asset.ExtraHigh = value;
+            isDirty = true;
+            OnAssetDataChanged?.Invoke(assetType);
         }
 
         public void DecreaseExtra(AssetType assetType, int amount)
@@ -97,7 +173,7 @@ namespace WholeMart
             var asset = GetAsset(assetType);
             asset.Extra = amount;
             isDirty = true;
-            OnAssetDataChanged?.Invoke(asset);
+            OnAssetDataChanged?.Invoke(assetType);
         }
 
         public bool CanUseAsset(AssetType assetType, int amount)
@@ -122,7 +198,7 @@ namespace WholeMart
             }
 
             asset.Amount -= amount;
-            OnAssetDataChanged?.Invoke(asset);
+            OnAssetDataChanged?.Invoke(assetType);
             isDirty = true;
             return true;
         }
@@ -161,10 +237,8 @@ namespace WholeMart
             if (amount <= 0)
                 return;
             
-            UserAsset asset = null;
             if (assetType.IsBuffType())
             {
-                asset = GetAsset(assetType.GetBuffTargetType());
                 var timerType = assetType.GetBuffTimerType();
                 if (assetType == AssetType.MaxHeart)
                 {
@@ -177,14 +251,18 @@ namespace WholeMart
             }
             else
             {
-                asset = GetAsset(assetType);
+                var asset = GetAsset(assetType);
                 asset.Amount += amount;
                 if (asset.AssetType == AssetType.Coin)
                 {
                     asset.Extra += amount; // 누적 코인 수익
                 }
+                else if (assetType == AssetType.LevelBoxPoint || assetType == AssetType.StarBoxPoint)
+                {
+                    asset.ExtraLow += (short)amount;
+                }
             }
-            OnAssetDataChanged?.Invoke(asset);
+            OnAssetDataChanged?.Invoke(assetType);
             isDirty = true;
         }
         

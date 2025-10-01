@@ -9,14 +9,14 @@ namespace WholeMart.Common
     {
         [SerializeField] private TMP_Text text;
         
-        public void SetValue(float cur, float max, bool isClearText = false)
+        public void SetValue(float cur, float max, string customText = null)
         {
             Value = cur / max;
             if (text != null)
             {
-                if (isClearText)
+                if (!string.IsNullOrEmpty(customText))
                 {
-                    text.text = string.Empty;
+                    text.text = customText;
                 }
                 else
                 {

@@ -208,7 +208,7 @@ namespace WholeMart.InGame
             }
         }
         
-        public static void InGameFailProcess(InGameContext context)
+        public static void InGameFailProcess(InGameContext context, InGameFailType failType)
         {
             var stageData = UserDataManager.Instance.GetStageData();
             stageData.FailStage();
@@ -220,6 +220,7 @@ namespace WholeMart.InGame
                 basicData.AddWinStreak();
             }
             
+            context.SendAppEventStageEnd(failType);
         }
         
         public static async Awaitable EndScene(LobbyEnterInfo lobbyEnterInfo)
@@ -277,7 +278,7 @@ namespace WholeMart.InGame
             NotEnoughPreBooster1,
             NotEnoughPreBooster2,
         }
-        public static MakeResult MakeInGameEnterInfo(Dictionary<AssetType, bool> boosterList, out InGameEnterInfo enterInfo)
+        public static MakeResult MakeInGameEnterInfo(Dictionary<AssetType, int> boosterList, out InGameEnterInfo enterInfo)
         {
             enterInfo = null;
             var assetData = UserDataManager.Instance.GetAssetData();
@@ -285,7 +286,7 @@ namespace WholeMart.InGame
             {
                 foreach (var kv in boosterList)
                 {
-                    if (kv.Value)
+                    if (kv.Value != 1)
                         continue;
 
                     if (!assetData.CanUseAsset(kv.Key, 1))
@@ -304,7 +305,7 @@ namespace WholeMart.InGame
             {
                 foreach (var kv in boosterList)
                 {
-                    if (kv.Value)
+                    if (kv.Value != 1)
                         continue;
                     
                     assetData.UseAsset(kv.Key, 1);

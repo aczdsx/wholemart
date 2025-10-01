@@ -31,9 +31,9 @@ public class PreBoosterNode : CachedMonoBehaviour
         UserAssetDataContainer.OnAssetDataChanged -= OnItemChanged;
     }
 
-    private void OnItemChanged(UserAsset asset)
+    private void OnItemChanged(AssetType assetType)
     {
-        if (assetType == asset.AssetType)
+        if (this.assetType == assetType)
         {
             UpdateUI();
         }

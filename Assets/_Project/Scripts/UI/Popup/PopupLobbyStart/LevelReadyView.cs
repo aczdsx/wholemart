@@ -107,12 +107,12 @@ namespace WholeMart.UI
         
         public void OnClickStart()
         {
-            var boosterDict = new Dictionary<AssetType, bool>();
+            var boosterDict = new Dictionary<AssetType, int>();
             foreach (var node in preBoosterNodes)
             {
                 if (node.IsSelected)
                 {
-                    boosterDict.Add(node.AssetType, node.IsInfinite);
+                    boosterDict.Add(node.AssetType, node.IsInfinite ? 2 : 1);
                 }
             }
             var result = InGameSession.MakeInGameEnterInfo(boosterDict, out var enterInfo);

@@ -104,8 +104,7 @@ public class PopupPauseExit : UILayer
         stageData.FailStage();
         
         bool isUseHeart = context.EnterInfo.IsInfHeart;
-        InGameSession.InGameFailProcess(context);
-        context.SendAppEventStageEnd("exit", InGameFailType.UserQuit);
+        InGameSession.InGameFailProcess(context, InGameFailType.UserQuit);
 
         InGameSession.EndScene(new LobbyEnterInfo
         {
