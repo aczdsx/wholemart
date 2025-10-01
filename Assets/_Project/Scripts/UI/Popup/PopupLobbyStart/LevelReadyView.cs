@@ -37,20 +37,15 @@ namespace WholeMart.UI
         [SerializeField] private List<GameObject> goMultMileStones;
         [SerializeField] private TMP_Text txtMileStoneBoostTime;
         [SerializeField] private TMP_Text txtPlayBtn;
-        
-        [SerializeField] private AssetReferenceGameObject[] tutorialGuides;
+
 
         private bool isRetryPopup;
         private AsyncOperationHandle<GameObject> _winningStreakImgHandle;
-        private AsyncOperationHandle<GameObject> _tutorialGuideHandle;
 
         private void OnDestroy()
         {
             if (_winningStreakImgHandle.IsValid())
                 _winningStreakImgHandle.Release();
-            
-            if (_tutorialGuideHandle.IsValid())
-                _tutorialGuideHandle.Release();
         }
 
         public void UpdateView(bool isRetryPopup)
@@ -100,17 +95,8 @@ namespace WholeMart.UI
             {
                 preBoosterNodes[i].UpdateUI();
             }
-            // UpdateTimer();
-
-            // var adRemainCount = PeriodicHelper.GetRemainCount(ePeriodicId.AdRocket);
-            // var isAdOn = Facade.stage >= (int) SpecCall.Option(eOption.LOCK_AD_BOOSTER) && adRemainCount > 0;
-            // var isFree = !PDManager.Data.Tutorial.HasId(eTutorialType.BOOSTER_AD_ROCKET);
-            // goPlayWithAdBtn.SetActiveGo(isAdOn);
-            // goFreeAd.SetActiveGo(isFree);
-            // goAdRemainRoot.SetActiveGo(!isFree);
-            // adRemainText.SetTextFormat("{0}/{1}", adRemainCount, (int) SpecCall.Option(eOption.AD_BOOSTER_DAILY_COUNT));
         }
-        
+
         public void OnClickStart()
         {
             var boosterDict = new Dictionary<AssetType, int>();
