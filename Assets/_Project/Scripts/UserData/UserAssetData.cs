@@ -263,7 +263,11 @@ namespace WholeMart
             {
                 var asset = GetAsset(assetType);
                 asset.Amount += amount;
-                if (asset.AssetType == AssetType.Coin)
+                if (asset.AssetType == AssetType.Heart)
+                {
+                    asset.Amount = Mathf.Min(asset.Amount, GetMaxHeart());
+                }
+                else if (asset.AssetType == AssetType.Coin)
                 {
                     asset.Extra += amount; // 누적 코인 수익
                 }

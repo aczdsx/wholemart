@@ -41,8 +41,8 @@ namespace WholeMart.Common
         };
         public static void PlaySoftHaptic()
         {
-            // if (!Facade.IsVibrate)
-            //     return;
+            if (!SettingOptions.IsVibrate)
+                return;
 
             PlayHaptic(soft);
         }
@@ -55,8 +55,8 @@ namespace WholeMart.Common
         };
         public static void PlayHardHaptic()
         {
-            // if (!Facade.IsVibrate)
-            //     return;
+            if (!SettingOptions.IsVibrate)
+                return;
 
             PlayHaptic(hard);
         }

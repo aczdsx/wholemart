@@ -9,12 +9,21 @@ using WholeMart.UI;
 
 public static class SettingOptions
 {
+    static SettingOptions()
+    {
+        IsBGM = BgmPrefs;
+        IsSFX = SfxPrefs;
+        IsVibrate = VibratePrefs;
+        IsAlarm = AlarmPrefs;
+        IsHint = HintPrefs;
+    }
+    
     //설정
-    public static bool IsBGM = true;
-    public static bool IsSFX = true;
-    public static bool IsVibrate = true;
-    public static bool IsAlarm = true;
-    public static bool IsHint = true;
+    public static bool IsBGM;
+    public static bool IsSFX;
+    public static bool IsVibrate;
+    public static bool IsAlarm;
+    public static bool IsHint;
 
     public static bool BgmPrefs
     {
@@ -105,11 +114,7 @@ public class PopupSetting : UILayer
         UpdateView();
 
         SoundManager.PlayClick();
-
-        if (SettingOptions.IsVibrate)
-        {
-            HapticPatternsHelper.PlayHardHaptic();
-        }
+        HapticPatternsHelper.PlayHardHaptic();
     }
 
     public void OnClickAlarm()
@@ -126,7 +131,7 @@ public class PopupSetting : UILayer
 
     public void OnClickHelp()
     {
-        Application.OpenURL("mailto:holeexpress_support@cookapps.com?subject=&body=");
+        Application.OpenURL($"mailto:{SpecOptionDict.SupportEmail}?subject=&body=");
     }
 
     public void OnClickPrivacy()

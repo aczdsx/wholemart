@@ -130,8 +130,8 @@ namespace WholeMart.InGame
 
         public void Update(float dt)
         {
-            // if (!Facade.IsHint)
-            //     return;
+            if (!SettingOptions.IsHint)
+                return;
 
             if (isBlockHint)
                 return;

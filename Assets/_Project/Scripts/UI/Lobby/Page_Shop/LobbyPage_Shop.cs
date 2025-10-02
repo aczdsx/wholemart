@@ -16,7 +16,7 @@ namespace WholeMart.UI
         public override void OnEnter()
         {
             base.OnEnter();
-            lobbyMain.TopPanelBar.AttachTo(topPanelAttachPoint);
+            lobbyMain.TopPanelBar.AttachTo(CachedTr);
             TopPanelSingleUseHelper.Instance.GetPanel(TopPanelType.Heart).gameObject.SetActive(false);
             shopView.Init(true, false);
             //Appsflyer 앱이벤트
