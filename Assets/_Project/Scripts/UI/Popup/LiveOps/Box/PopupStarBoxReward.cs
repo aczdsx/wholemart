@@ -2,7 +2,7 @@ using RabbitDog.UIManagements;
 
 namespace WholeMart.UI
 {
-    [RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupStarBoxReward)]
+    [RegisterUILayer(UILayerType.Overlay, UILayerAddressConstants.PopupStarBoxReward)]
     public class PopupStarBoxReward : PopupBoxReward
     {
         protected override AssetType AssetType => AssetType.StarBoxPoint;

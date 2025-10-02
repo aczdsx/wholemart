@@ -1,9 +1,13 @@
+using System;
 using System.Collections.Generic;
+using Cysharp.Text;
 using UnityEngine;
 using RabbitDog.UIManagements;
+using RabbitDog.Utility;
 using TMPro;
 using WholeMart;
 using WholeMart.UI;
+using Random = UnityEngine.Random;
 
 [RegisterUILayer(UILayerType.Overlay, UILayerAddressConstants.PopupItemRewardEffect)]
 public class PopupItemRewardEffect : UILayer
@@ -32,6 +36,7 @@ public class PopupItemRewardEffect : UILayer
     [SerializeField] private CellItemViewCommon itemViewOrigin;
 
     private List<CellItemViewCommon> itemViews = new ();
+    private bool isRunning = false;
     
     protected override void OnPreEnter(object param)
     {
@@ -62,7 +67,26 @@ public class PopupItemRewardEffect : UILayer
             var assetType = (AssetType)reward.Reward.RewardId;
             if (assetType == AssetType.Coin && hasCoinPanel)
             {
-                
+                var moverCount = Mathf.Clamp(Mathf.Log(reward.Amount, 2), 1, 15);
+                for (var j = 0; j < moverCount; j++)
+                {
+                    var moverGo = Instantiate(coinMoverOrigin.CachedGo, CachedRectTr);
+                    moverGo.SetActive(true);
+                    var coinMover = moverGo.GetComponent<UIBezierMover>();
+                    if (data.hasSrcPos)
+                    {
+                        coinMover.startPoint = data.srcPos;
+                    }
+                    else
+                    {
+                        coinMover.startPoint = coinMoverOrigin.CachedTr.position;
+                    }
+                    coinMover.endPoint = coinPanel.CachedRectTr.position;
+                    coinLauncher.movers.Add(coinMover);
+                }
+                coinText.SetText(reward.Amount);
+                coinText.gameObject.SetActive(true);
+                coinLauncher.Launch().Forget();
                 continue;
             }
             var itemViewGo = Instantiate(itemViewOrigin.gameObject, CachedRectTr);
@@ -96,6 +120,32 @@ public class PopupItemRewardEffect : UILayer
             }
             
             bezierLauncher.movers.Add(mover);
+        }
+
+        bezierLauncher.Launch().Forget();
+        isRunning = true;
+    }
+
+    public void Update()
+    {
+        if (!isRunning)
+            return;
+        
+        var allDone = true;
+        for (var i = 0; i < coinLauncher.movers.Count; i++)
+        {
+            allDone &= coinLauncher.movers[i] == null;
+        }
+        
+        for (var i = 0; i < bezierLauncher.movers.Count; i++)
+        {
+            allDone &= bezierLauncher.movers[i] == null;
+        }
+        
+        if (allDone)
+        {
+            isRunning = false;
+            CloseThisUILayer();
         }
     }
 }

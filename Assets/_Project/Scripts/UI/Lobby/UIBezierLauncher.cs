@@ -39,7 +39,7 @@ public class UIBezierLauncher : MonoBehaviour
     }
 #endif
 
-    private async Awaitable Launch()
+    public async Awaitable Launch()
     {
         foreach (var mover in movers)
         {

@@ -1,6 +1,7 @@
+using RabbitDog;
 using UnityEngine;
 
-public class UIBezierMover : MonoBehaviour
+public class UIBezierMover : CachedMonoBehaviour
 {
     [Header("UI Bezier Movement")]
     public Vector3 startPoint;
@@ -50,7 +51,7 @@ public class UIBezierMover : MonoBehaviour
         _ = CalculateBezierPoint(0.5f, Vector2.zero, Vector2.one * 0.5f, Vector2.one);
         _ = curve.Evaluate(0.5f) * Vector2.one;
     }
-
+    
     void Update()
     {
         if (isMoving)
@@ -93,7 +94,9 @@ public class UIBezierMover : MonoBehaviour
                     effRt.position = endPoint;
                 pooledEffect.SetActive(true);
             }
-            Destroy(gameObject);
+            isMoving = false;
+            gameObject.SetActive(false);
+            Destroy(gameObject, 0.5f);
         }
     }
 

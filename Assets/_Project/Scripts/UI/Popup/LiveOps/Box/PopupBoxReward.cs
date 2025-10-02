@@ -7,6 +7,7 @@ namespace WholeMart.UI
 {
     public abstract class PopupBoxReward : UILayer
     {
+        [SerializeField] private RectTransform root;
         [SerializeField] private Animator levelBoxAnimator;
         [SerializeField] private List<CellItemViewCommon> rewardViews;
         
@@ -59,9 +60,15 @@ namespace WholeMart.UI
             SoundManager.PlaySFX("sfx_rewards");
         }
         
-        public void OnClickClose()
+        public async void OnClickClose()
         {
             CloseThisUILayer();
+            var data = new PopupItemRewardEffect.PopupItemRewardEffectParam();
+            for (var i = 0; i < rewards.Count; i++)
+            {
+                data.AddReward(rewards[i], rewardViews[i].transform.position);
+            }
+            var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupItemRewardEffect>(data);
         }
 
         protected override void OnBackButton(ref bool offPrevUI) { }

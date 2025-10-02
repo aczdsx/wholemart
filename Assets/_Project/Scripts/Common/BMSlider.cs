@@ -8,6 +8,7 @@ namespace WholeMart.Common
     public class BMSlider : RDSlider
     {
         [SerializeField] private TMP_Text text;
+        [SerializeField] private string format = "{0:N0}/{1:N0}";
         
         public void SetValue(float cur, float max, string customText = null)
         {
@@ -20,7 +21,7 @@ namespace WholeMart.Common
                 }
                 else
                 {
-                    text.SetTextFormat("{0}/{1}", cur, max);
+                    text.SetTextFormat(format, cur, max);
                 }
             }
         }
