@@ -12,7 +12,9 @@ public static class SettingOptions
     static SettingOptions()
     {
         IsBGM = BgmPrefs;
+        SoundManager.Instance.SetBGMVolume(IsBGM ? 1f : 0f);
         IsSFX = SfxPrefs;
+        SoundManager.Instance.SetSFXVolume(IsSFX ? 1f : 0f);
         IsVibrate = VibratePrefs;
         IsAlarm = AlarmPrefs;
         IsHint = HintPrefs;
