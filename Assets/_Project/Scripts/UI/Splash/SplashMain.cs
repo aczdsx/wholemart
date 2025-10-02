@@ -28,7 +28,7 @@ public class SplashMain : UILayer
     private async Awaitable EnterAsync()
     {
         await Awaitable.NextFrameAsync();
-        SceneTransition.FadeOutAsync().Forget();
+        await SceneTransition.FadeOutAsync();
  
         var audioControllerLoadingHandle = audioControllerRef.InstantiateAsync();
         TimerManager.Instance.Initialize(new TimerDataSourceImpl());
