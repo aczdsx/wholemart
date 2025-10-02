@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using CookApps.AnalyticsLite;
+using CookApps.Iap.Result;
 using UnityEngine;
 using Firebase.Analytics;
 using Firebase.Crashlytics;
@@ -387,10 +388,7 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
     }
 
     public static void inapp_purchase_failed(
-        CookApps.Iap.FailReason reason, // 실패 발생 원인
-        string at, // 결제 시도 위치
-        string id, // 결제 시도 상품
-        string order_id) // 오더 번호(영수증 id, 존재시)
+        PurchaseResult result)
     {
         Dictionary<string, object> parameters = null;
         try
@@ -398,7 +396,7 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
             AddCommonParameters(parameters);
-            // CAppEventLite.ReportInAppPurchase((UnityEngine.Purchasing.PurchaseFailureReason) reason.Code, id, at, order_id);
+            CAppEventLite.ReportInAppPurchase(result.OrderId, result.ProductId, result.CurrencyCode, (double)result.LocalizedPrice, result.Receipt);
         }
         catch (Exception e)
         {

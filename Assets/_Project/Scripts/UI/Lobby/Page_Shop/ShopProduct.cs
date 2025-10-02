@@ -1,6 +1,7 @@
 using CookApps.Iap.Result;
 using Cysharp.Threading.Tasks;
 using RabbitDog;
+using RabbitDog.Utility;
 using UnityEngine;
 using WholeMart;
 
@@ -31,6 +32,12 @@ public class ShopProduct : CachedMonoBehaviour
                 var assetData = UserDataManager.Instance.GetAssetData();
                 assetData.AddReward(spec.RewardGroups[i]);
             }
+            
+            LogManager.IN_APP_PURCHASE(result.LocalizedPrice.ToInvariantString(), "Shop", "Shop", "Shop", spec.id.ToString(), spec.group.ToString(), result.OrderId);
+        }
+        else
+        {
+            LogManager.inapp_purchase_failed(result);
         }
     }
 }
