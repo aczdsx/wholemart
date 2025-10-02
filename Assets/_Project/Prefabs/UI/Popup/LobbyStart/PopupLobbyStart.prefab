@@ -5668,7 +5668,6 @@ GameObject:
   - component: {fileID: 2448937665546173331}
   - component: {fileID: 8886989645979977754}
   - component: {fileID: 7105854050112624161}
-  - component: {fileID: 2568337182414003555}
   m_Layer: 5
   m_Name: PopupLobbyStart
   m_TagString: Untagged
@@ -5775,6 +5774,7 @@ MonoBehaviour:
   baseAnimator: {fileID: 2448937665546173331}
   preloadAddressables: []
   view: {fileID: 7105854050112624161}
+  finger: {fileID: 3375309963973235695}
   tutorialHighlightGos:
   - {fileID: 6864737975477610635}
   - {fileID: 5797408399092984235}
@@ -5875,22 +5875,6 @@ MonoBehaviour:
   - {fileID: 4480257822567964842}
   txtMileStoneBoostTime: {fileID: 324323118655853698}
   txtPlayBtn: {fileID: 8746523058293148251}
---- !u!114 &2568337182414003555
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2312610262597299367}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0832190c18ef4b0ba2f70668fb1c4ea0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isControlTop: 1
-  isControlBottom: 1
-  isControlLeft: 1
-  isControlRight: 1
 --- !u!1 &3058797184710781250
 GameObject:
   m_ObjectHideFlags: 0
@@ -6060,7 +6044,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 80
+  m_fontSize: 71.05
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -7040,7 +7024,6 @@ MonoBehaviour:
   isBlockDrag: 0
   useDefaultClickSound: 1
   defaultClickSoundType: 0
-  forceClickable: 0
 --- !u!95 &7617692129667245834
 Animator:
   serializedVersion: 7
@@ -9968,7 +9951,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6220552014611561237, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
       propertyPath: m_fontSize
-      value: 80
+      value: 78.9
       objectReference: {fileID: 0}
     - target: {fileID: 6220552014611561237, guid: 94ead21d980978e40b3f4b181210f3e3, type: 3}
       propertyPath: m_fontSizeMax

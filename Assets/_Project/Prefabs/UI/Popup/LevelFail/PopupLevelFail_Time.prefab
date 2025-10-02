@@ -507,7 +507,6 @@ GameObject:
   - component: {fileID: 3878346260349519202}
   - component: {fileID: 982721793679851339}
   - component: {fileID: 2375786691077363004}
-  - component: {fileID: 6182170858334669175}
   m_Layer: 5
   m_Name: PopupLevelFail_Time
   m_TagString: Untagged
@@ -598,22 +597,6 @@ MonoBehaviour:
   goFree: {fileID: 6467783942283511797}
   step1Root: {fileID: 4521324255994609908}
   step2View: {fileID: 2720787648925406400}
---- !u!114 &6182170858334669175
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2312610262597299367}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0832190c18ef4b0ba2f70668fb1c4ea0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isControlTop: 1
-  isControlBottom: 1
-  isControlLeft: 1
-  isControlRight: 1
 --- !u!1 &2330335728695972534
 GameObject:
   m_ObjectHideFlags: 0
@@ -707,7 +690,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 120
+  m_fontSize: 114.05
   m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -2673,10 +2656,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1810743343475549612, guid: 467f087eff60983449ecae5a4d48fd88, type: 3}
-      propertyPath: m_fontSize
-      value: 120
-      objectReference: {fileID: 0}
     - target: {fileID: 2312610262597299367, guid: 467f087eff60983449ecae5a4d48fd88, type: 3}
       propertyPath: m_Name
       value: LevelFail_Step2
@@ -3571,7 +3550,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7463797094301032502, guid: 334063e6e77325d46bece9c4c340fb9c, type: 3}
       propertyPath: m_fontSize
-      value: 83.05
+      value: 80.3
       objectReference: {fileID: 0}
     - target: {fileID: 7463797094301032502, guid: 334063e6e77325d46bece9c4c340fb9c, type: 3}
       propertyPath: m_fontAsset
