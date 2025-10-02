@@ -213,7 +213,7 @@ namespace WholeMart.UI
         {
             cellRewardAnim.SetData(_rewardBundle.rewards[0], null);
             rewardAnim.gameObject.SetActive(true);
-            if (_rewardBundle.rewards[0].Reward.RewardType == RewardType.Asset && _rewardBundle.rewards[0].Reward.RewardId == (int)AssetType.Coin))
+            if (_rewardBundle.rewards[0].Reward.RewardType == RewardType.Asset && _rewardBundle.rewards[0].Reward.RewardId == (int)AssetType.Coin)
             {
                 UserDataManager.Instance.GetAssetData().DecreaseExtra(AssetType.Coin, (int)_rewardBundle.rewards[0].Amount);
             }
