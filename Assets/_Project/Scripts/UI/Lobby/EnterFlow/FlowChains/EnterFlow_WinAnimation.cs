@@ -12,7 +12,11 @@ public class EnterFlow_WinAnimation : LobbyEnterFlowBase
         this.lobbyMain = lobbyMain;
     }
 
-    public override void Prepare() { }
+    public override void Prepare()
+    {
+        var homePage = lobbyMain.GetPage<LobbyPage_Home>();
+        homePage.PrepareHudWinAnimation();
+    }
 
     public override bool IsRunnable()
     {

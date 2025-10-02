@@ -1533,6 +1533,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6600307950154722390, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
+      objectReference: {fileID: 0}
     - target: {fileID: 8274654613358569497, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
       propertyPath: m_SizeDelta.x
       value: 498.1
@@ -1586,6 +1590,17 @@ MonoBehaviour:
 --- !u!114 &4493785815940516544 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2364613534290302227, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
+  m_PrefabInstance: {fileID: 2201672085794103251}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1156821595468384ab1bcc838e479ff6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &5719632889780563622 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5903619705455014261, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
   m_PrefabInstance: {fileID: 2201672085794103251}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -1660,6 +1675,8 @@ MonoBehaviour:
   goLock: {fileID: 480604840576729843}
   txtLock: {fileID: 6259027131942498959}
   button: {fileID: 1848781799365182529}
+  rewardAnim: {fileID: 0}
+  cellRewardAnim: {fileID: 5719632889780563622}
 --- !u!114 &7846320239958183740 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8245620013492130031, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
