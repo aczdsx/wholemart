@@ -118,7 +118,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   movers: []
   repeatKey: 107
-  interval: 0.2
+  interval: 0.1
 --- !u!1 &6377017440197002611
 GameObject:
   m_ObjectHideFlags: 0
@@ -679,10 +679,10 @@ MonoBehaviour:
   controlPointOffsetMin: {x: -5, y: -5}
   controlPointOffsetMax: {x: 5, y: 5}
   controlPointDeadZone: {x: 1, y: 1}
-  startScale: {x: 0, y: 0, z: 0}
-  endScale: {x: 1, y: 1, z: 1}
+  startScale: {x: 2, y: 2, z: 2}
+  endScale: {x: 0.5, y: 0.5, z: 0.5}
   arrivalEffectPrefab: {fileID: 8349318476485862986, guid: fe12c8d1cd2cc5349991c29288c5c8f2, type: 3}
-  duration: 1
+  duration: 0.5
   curve:
     serializedVersion: 2
     m_Curve:
@@ -907,13 +907,13 @@ MonoBehaviour:
   startPoint: {x: 0, y: 0, z: 0}
   endPoint: {x: 0, y: 0, z: 0}
   controlPointOffsetRatio: 0.5
-  controlPointOffsetMin: {x: -5, y: -5}
-  controlPointOffsetMax: {x: 5, y: 5}
+  controlPointOffsetMin: {x: -10, y: 10}
+  controlPointOffsetMax: {x: -10, y: 10}
   controlPointDeadZone: {x: 1, y: 1}
   startScale: {x: 1, y: 1, z: 1}
-  endScale: {x: 1, y: 1, z: 1}
-  arrivalEffectPrefab: {fileID: 0}
-  duration: 1
+  endScale: {x: 0.5, y: 0.5, z: 0.5}
+  arrivalEffectPrefab: {fileID: 8349318476485862986, guid: fe12c8d1cd2cc5349991c29288c5c8f2, type: 3}
+  duration: 0.75
   curve:
     serializedVersion: 2
     m_Curve:
@@ -929,11 +929,11 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 1
       value: 1
-      inSlope: 0
-      outSlope: 0
+      inSlope: 2.541834
+      outSlope: 2.541834
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0
+      inWeight: 0.061971843
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
