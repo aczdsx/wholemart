@@ -2,9 +2,12 @@ using System.Collections.Generic;
 using System.Linq;
 using CookApps.Iap.Result;
 using RabbitDog.UIExtensions;
+using RabbitDog.UIManagements;
+using RabbitDog.Utility;
 using UnityEngine;
 using UnityEngine.Pool;
 using WholeMart;
+using WholeMart.UI;
 
 public class ShopView : MonoBehaviour
 {
@@ -138,21 +141,27 @@ public class ShopView : MonoBehaviour
 
         InitView();
         
+        PurchaseProcess(shopInfo).Forget();
+    }
+    
+    public async Awaitable PurchaseProcess(SpecShop shopInfo)
+    {
         // 연출
+        var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupPurchaseResult>();
         if (_isShowSequence)
         {
-            if (shopInfo.group is ShopGroupType.CoinPack)
+            if (shopInfo.group is not ShopGroupType.CoinPack)
             {
-                // 코인팩은 바로 보여주기
-            }
-            else
-            {
-                // 그 외에는 로비로 가서 띄우기
+                var lobbyMain = SceneUILayerManager.Instance.GetUILayer<LobbyMain>();
+                lobbyMain.GoTo(LobbyPageType.Lobby);
             }
         }
-        else
+        await popup.WaitForExit();
+        var data = new PopupItemRewardEffect.PopupItemRewardEffectParam();
+        for (var i = 0; i < shopInfo.RewardGroups.Count; i++)
         {
-            // SceneUILayerManager.Instance.PushUILayerAsync<PopupShopReward>(rewardBundle);
+            data.AddReward(new RewardData(shopInfo.RewardGroups[i], shopInfo.RewardGroups[i].RewardAmount));
         }
+        await SceneUILayerManager.Instance.PushUILayerAsync<PopupItemRewardEffect>(data);
     }
 }
