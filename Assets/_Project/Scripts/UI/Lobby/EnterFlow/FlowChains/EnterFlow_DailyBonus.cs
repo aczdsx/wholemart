@@ -23,6 +23,10 @@ public class EnterFlow_DailyBonus : LobbyEnterFlowBase
 
     private bool CanReceive()
     {
+        var stage = UserDataManager.Instance.GetStageData().NextStage;
+        if (stage < SpecOptionDict.LockDailyGift)
+            return false;
+        
         var assetData = UserDataManager.Instance.GetAssetData();
         var nextReceiveTime = assetData.GetAssetExtra(AssetType.Attendance);
         var canReceive = nextReceiveTime < ServerTime.GetServerTime().ToIntTimestamp();

@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.AI;
 using WholeMart.Common;
 
 namespace WholeMart
@@ -111,6 +112,9 @@ namespace WholeMart
 
         private static string supportEmail;
         public static string SupportEmail => supportEmail ??= GetOptionFromSpec_String("support_address_mail", "wholemart_support@cookapps.com");
+
+        private static int? lockDailyGift;
+        public static int LockDailyGift => lockDailyGift ??= GetOptionFromSpec_Int("LOCK_DAILY_GIFT", 20);
 
         #region GetMethods
         

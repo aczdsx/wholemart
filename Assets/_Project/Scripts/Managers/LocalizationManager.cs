@@ -1,3 +1,4 @@
+using CookApps.BadWordFilter;
 using Cysharp.Text;
 using RabbitDog;
 using RabbitDog.Utility;
@@ -53,6 +54,8 @@ public class LocalizationManager : SingletonMonoBehaviour<LocalizationManager>
         await h.WaitUntilDone();
         if (h.Result is LocalizedStringDatabase lsd)
             _selectedStringTable = lsd.GetTable(_tableCollectionName, _selectedLocale);
+        
+        CookAppsBadWordFilter.SetLanguage(_currentLanguage);
     }
 
     public async void ChangeLanguage(SystemLanguage language)

@@ -117,6 +117,7 @@ MonoBehaviour:
   baseAnimator: {fileID: 4061390679883830226}
   preloadAddressables: []
   nameInputField: {fileID: 1696219276140536361}
+  warning: {fileID: 8523116393025583994}
 --- !u!1 &5583290108494921443
 GameObject:
   m_ObjectHideFlags: 0
@@ -579,8 +580,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 8426949915252865826}
     m_Modifications:
     - target: {fileID: 1370782012907824829, guid: 0e433b6a126f22f4ebb00dcf16e2bd75, type: 3}
+      propertyPath: m_ContentType
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1370782012907824829, guid: 0e433b6a126f22f4ebb00dcf16e2bd75, type: 3}
+      propertyPath: m_KeyboardType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1370782012907824829, guid: 0e433b6a126f22f4ebb00dcf16e2bd75, type: 3}
       propertyPath: m_CharacterLimit
       value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1370782012907824829, guid: 0e433b6a126f22f4ebb00dcf16e2bd75, type: 3}
+      propertyPath: m_CharacterValidation
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1370782012907824829, guid: 0e433b6a126f22f4ebb00dcf16e2bd75, type: 3}
       propertyPath: m_OnEndEdit.m_PersistentCalls.m_Calls.Array.size
@@ -595,6 +608,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1370782012907824829, guid: 0e433b6a126f22f4ebb00dcf16e2bd75, type: 3}
+      propertyPath: m_OnEndEdit.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4265893066141475275}
+    - target: {fileID: 1370782012907824829, guid: 0e433b6a126f22f4ebb00dcf16e2bd75, type: 3}
       propertyPath: m_OnEndEdit.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -604,7 +621,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1370782012907824829, guid: 0e433b6a126f22f4ebb00dcf16e2bd75, type: 3}
       propertyPath: m_OnEndEdit.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: CheckNickName
+      value: OnValueChangedName
       objectReference: {fileID: 0}
     - target: {fileID: 1370782012907824829, guid: 0e433b6a126f22f4ebb00dcf16e2bd75, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
@@ -616,7 +633,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1370782012907824829, guid: 0e433b6a126f22f4ebb00dcf16e2bd75, type: 3}
       propertyPath: m_OnEndEdit.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: PopupNickName, Assembly-CSharp
+      value: WholeMart.UI.PopupChangeName, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 1370782012907824829, guid: 0e433b6a126f22f4ebb00dcf16e2bd75, type: 3}
       propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
