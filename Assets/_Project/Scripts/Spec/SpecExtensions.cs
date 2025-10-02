@@ -185,13 +185,8 @@ namespace WholeMart
                 PropType.Booster_Rocket => string.Empty,
                 PropType.Booster_Rocket_AD => string.Empty,
                 PropType.Booster_Time => string.Empty,
-                _ => ZString.Format("Textures/NonAtlas/PropIcon/{0}.png", propType.ToString().ToLower()),
+                _ => ZString.Format("Textures/NonAtlas/PropIcon/{0}.png", propType.ToString()),
             };
-        }
-        
-        public static string GetSpriteName(this PropType propType)
-        {
-            return $"1_{propType.ToString()}";
         }
         
         public static string GetLocalizedName(this AssetType assetType)
