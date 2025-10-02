@@ -1,5 +1,6 @@
 using System;
 using System.Threading;
+using DG.Tweening;
 using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using TMPro;
@@ -18,7 +19,7 @@ namespace WholeMart.UI
         [SerializeField] private GameObject goLock;
         [SerializeField] private TMP_Text txtLock;
         [SerializeField] private BMButton button;
-        [SerializeField] private Animator rewardAnim;
+        [SerializeField] private DOTweenAnimation rewardAnim;
         [SerializeField] private CellItemViewCommon cellRewardAnim;
 
         private bool _isRewarding = false;
@@ -31,6 +32,7 @@ namespace WholeMart.UI
         {
             _mileStoneData = UserDataManager.Instance.GetMileStoneData();
             RefreshUI();
+            rewardAnim.gameObject.SetActive(false);
         }
 
         private void RefreshUI()
@@ -211,7 +213,7 @@ namespace WholeMart.UI
         {
             cellRewardAnim.SetData(_rewardBundle.rewards[0], null);
             rewardAnim.gameObject.SetActive(true);
-            rewardAnim.Play("UI_MilestoneReward_Out");
+            rewardAnim.DOGotoAndPlay(0f);
         }
 
         private void ResetSequenceToken()
