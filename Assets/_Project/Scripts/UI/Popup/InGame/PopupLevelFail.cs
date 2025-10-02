@@ -66,7 +66,7 @@ namespace WholeMart.UI
 
             var assetData = UserDataManager.Instance.GetAssetData();
             var coin = SpecOptionDict.LevelFailCost;
-            if (assetData.UseAsset(AssetType.Coin, coin))
+            if (!assetData.UseAsset(AssetType.Coin, coin))
             {
                 SceneUILayerManager.Instance.PushUILayerAsync<PopupShop>().Forget();
                 return;
