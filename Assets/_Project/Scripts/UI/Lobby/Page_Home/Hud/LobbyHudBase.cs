@@ -9,6 +9,10 @@ namespace WholeMart.UI
         {
             return false;
         }
+        
+        public virtual void PrepareEnterFlow(LobbyMain lobbyMain)
+        {
+        }
 
         public virtual Awaitable ShowEnterFlow(CancellationToken ctx)
         {

@@ -78,7 +78,15 @@ namespace WholeMart.UI
         {
             cart.OnCartTouched();
         }
-         
+        
+        public void PrepareHudWinAnimation()
+        {
+            foreach (var hud in huds)
+            {
+                hud.PrepareEnterFlow(lobbyMain);
+            }
+        }
+        
         public async Awaitable PlayCartClearAnimation(CancellationToken token)
         {
             await cart.RunClearAnimationAsync(token);

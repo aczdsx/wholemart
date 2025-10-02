@@ -4,7 +4,6 @@ using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using TMPro;
 using UnityEngine;
-using WholeMart;
 using WholeMart.Common;
 
 namespace WholeMart.UI
@@ -19,11 +18,14 @@ namespace WholeMart.UI
         [SerializeField] private GameObject goLock;
         [SerializeField] private TMP_Text txtLock;
         [SerializeField] private BMButton button;
+        [SerializeField] private Animator rewardAnim;
+        [SerializeField] private CellItemViewCommon cellRewardAnim;
 
         private bool _isRewarding = false;
         private RewardBundle _rewardBundle;
         private UserMileStoneDataContainer _mileStoneData;
         private CancellationTokenSource _sequenceCts;
+        private LobbyMain _lobbyMain;
 
         private void Awake()
         {
@@ -102,6 +104,15 @@ namespace WholeMart.UI
             return unclaimedPoint > 0;
         }
         
+        public override void PrepareEnterFlow(LobbyMain lobbyMain)
+        {
+            _lobbyMain = lobbyMain;
+            if (_mileStoneData.UnclaimedPoint >= _mileStoneData.NeedPoint - _mileStoneData.TrimmedPoint)
+            {
+                lobbyMain.AddTouchBlockRef();
+            }
+        }
+        
         public override async Awaitable ShowEnterFlow(CancellationToken token)
         {
             await PlayUnclaimedSequenceAsync(token);
@@ -143,6 +154,7 @@ namespace WholeMart.UI
                         if (!_mileStoneData.TryClaimCurrentMileStone(_rewardBundle))
                             break;
 
+                        ShowRewardAnim();
                         RefreshUI();
                         await Awaitable.NextFrameAsync(linkedCts.Token);
                         continue;
@@ -155,6 +167,7 @@ namespace WholeMart.UI
                         if (!_mileStoneData.TryClaimCurrentMileStone(_rewardBundle))
                             break;
 
+                        ShowRewardAnim();
                         RefreshUI();
                         await Awaitable.NextFrameAsync(linkedCts.Token);
                         continue;
@@ -173,7 +186,10 @@ namespace WholeMart.UI
 
                     if (Mathf.Approximately(targetValue, needPoint))
                     {
-                        _mileStoneData.TryClaimCurrentMileStone(_rewardBundle);
+                        if (_mileStoneData.TryClaimCurrentMileStone(_rewardBundle))
+                        {
+                            ShowRewardAnim();
+                        }
                         RefreshUI();
                         await Awaitable.NextFrameAsync(linkedCts.Token);
                     }
@@ -185,9 +201,17 @@ namespace WholeMart.UI
             finally
             {
                 _isRewarding = false;
+                _lobbyMain?.ReleaseTouchBlockRef();
                 RefreshUI();
                 ClearSequenceToken();
             }
+        }
+
+        private void ShowRewardAnim()
+        {
+            cellRewardAnim.SetData(_rewardBundle.rewards[0], null);
+            rewardAnim.gameObject.SetActive(true);
+            rewardAnim.Play("UI_MilestoneReward_Out");
         }
 
         private void ResetSequenceToken()
