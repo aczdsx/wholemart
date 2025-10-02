@@ -33,6 +33,7 @@ public class PopupItemRewardEffect : UILayer
     [SerializeField] private TMP_Text coinText;
     [SerializeField] private RectTransform srcPositionRoot;
     [SerializeField] private float radius;
+    [SerializeField] private float radiusHole;
     [SerializeField] private CellItemViewCommon itemViewOrigin;
 
     private List<CellItemViewCommon> itemViews = new ();
@@ -105,6 +106,7 @@ public class PopupItemRewardEffect : UILayer
             {
                 srcPositionRoot.position = originPos;
                 srcPositionRoot.anchoredPosition += Random.insideUnitCircle * radius;
+                srcPositionRoot.anchoredPosition += Vector2.one * radiusHole;
                 mover.startPoint = srcPositionRoot.position;
             }
 
