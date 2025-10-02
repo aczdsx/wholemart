@@ -20,14 +20,15 @@ public class EnterFlow_WinAnimation : LobbyEnterFlowBase
 
     public override bool IsRunnable()
     {
-        return lobbyMain.LobbyEnterInfo?.enterState == LobbyEnterInfo.EnterState.Win;
+        return true;
     }
 
     public override async Awaitable Run(Action runNextCallback, Action runKilledCallback)
     {
         cts = new CancellationTokenSource();
         var homePage = lobbyMain.GetPage<LobbyPage_Home>();
-        await homePage.PlayCartClearAnimation(cts.Token);
+        if (lobbyMain.LobbyEnterInfo?.enterState == LobbyEnterInfo.EnterState.Win)
+            await homePage.PlayCartClearAnimation(cts.Token);
         await homePage.PlayHudWinAnimation(cts.Token);
         if (cts.IsCancellationRequested)
             return;

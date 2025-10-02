@@ -14,13 +14,14 @@ namespace WholeMart.UI
         [SerializeField] private TMP_Text txtTime;
         [SerializeField] private BMSlider sliderGauge;
         [SerializeField] private CellItemViewCommon cellReward;
-        [SerializeField] private SimpleSwapper ticket;
+        [SerializeField] private SimpleSwapper[] tickets;
         [SerializeField] private GameObject goActive;
         [SerializeField] private GameObject goLock;
         [SerializeField] private TMP_Text txtLock;
         [SerializeField] private BMButton button;
         [SerializeField] private DOTweenAnimation rewardAnim;
         [SerializeField] private CellItemViewCommon cellRewardAnim;
+        [SerializeField] private UIFlyToTargetCurved flyAnim;
 
         private bool _isRewarding = false;
         private RewardBundle _rewardBundle;
@@ -33,6 +34,7 @@ namespace WholeMart.UI
             _mileStoneData = UserDataManager.Instance.GetMileStoneData();
             RefreshUI();
             rewardAnim.gameObject.SetActive(false);
+            flyAnim.gameObject.SetActive(false);
         }
 
         private void RefreshUI()
@@ -74,7 +76,7 @@ namespace WholeMart.UI
                 cellReward.SetData(new RewardData(reward, reward.RewardAmount), null);
             }
 
-            ticket.Swap(SimpleSwapType.Custom_0 + milestoneData.Season - 1);
+            tickets.Swap(SimpleSwapType.Custom_0 + milestoneData.Season - 1);
         }
 
         private float elapsedTime = 0f;
@@ -101,13 +103,14 @@ namespace WholeMart.UI
 
         public override bool IsNeedToShowEnterFlow()
         {
-            var assetData = UserDataManager.Instance.GetAssetData();
-            var unclaimedPoint = assetData.GetAssetExtraLow(AssetType.LevelBoxPoint);
-            return unclaimedPoint > 0;
+            return _mileStoneData.UnclaimedPoint > 0;
         }
         
         public override void PrepareEnterFlow(LobbyMain lobbyMain)
         {
+            if (_mileStoneData.UnclaimedPoint <= 0)
+                return;
+
             _lobbyMain = lobbyMain;
             if (_mileStoneData.UnclaimedPoint >= _mileStoneData.NeedPoint - _mileStoneData.TrimmedPoint)
             {
@@ -122,25 +125,33 @@ namespace WholeMart.UI
 
         public async Awaitable PlayUnclaimedSequenceAsync(CancellationToken token = default)
         {
-            if (_isRewarding)
-                return;
-
-            _mileStoneData ??= UserDataManager.Instance.GetMileStoneData();
-            if (_mileStoneData == null)
-                return;
-
-            if (_mileStoneData.UnclaimedPoint <= 0)
-                return;
-
-            _rewardBundle ??= new RewardBundle();
-            _rewardBundle.rewards.Clear();
-
-            _isRewarding = true;
-            ResetSequenceToken();
-            using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, _sequenceCts.Token);
-
             try
             {
+                if (_isRewarding)
+                    return;
+
+                _mileStoneData ??= UserDataManager.Instance.GetMileStoneData();
+                if (_mileStoneData == null)
+                    return;
+
+                if (_mileStoneData.UnclaimedPoint <= 0)
+                    return;
+                
+                flyAnim.gameObject.SetActive(true);
+                flyAnim.Launch();
+                
+                while (flyAnim.IsFlying)
+                {
+                    await Awaitable.NextFrameAsync(token);
+                }
+
+                _rewardBundle ??= new RewardBundle();
+                _rewardBundle.rewards.Clear();
+
+                _isRewarding = true;
+                ResetSequenceToken();
+                using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, _sequenceCts.Token);
+
                 while (_mileStoneData.UnclaimedPoint > 0 && !linkedCts.IsCancellationRequested)
                 {
                     var currentMileStone = _mileStoneData.CurrentMileStone;
@@ -156,7 +167,8 @@ namespace WholeMart.UI
                         if (!_mileStoneData.TryClaimCurrentMileStone(_rewardBundle))
                             break;
 
-                        ShowRewardAnim();
+                        ShowRewardAnim(_rewardBundle.rewards[0]);
+                        _rewardBundle.rewards.Clear();
                         RefreshUI();
                         await Awaitable.NextFrameAsync(linkedCts.Token);
                         continue;
@@ -168,8 +180,8 @@ namespace WholeMart.UI
                     {
                         if (!_mileStoneData.TryClaimCurrentMileStone(_rewardBundle))
                             break;
-
-                        ShowRewardAnim();
+                        ShowRewardAnim(_rewardBundle.rewards[0]);
+                        _rewardBundle.rewards.Clear();
                         RefreshUI();
                         await Awaitable.NextFrameAsync(linkedCts.Token);
                         continue;
@@ -190,7 +202,8 @@ namespace WholeMart.UI
                     {
                         if (_mileStoneData.TryClaimCurrentMileStone(_rewardBundle))
                         {
-                            ShowRewardAnim();
+                            ShowRewardAnim(_rewardBundle.rewards[0]);
+                            _rewardBundle.rewards.Clear();
                         }
                         RefreshUI();
                         await Awaitable.NextFrameAsync(linkedCts.Token);
@@ -209,13 +222,13 @@ namespace WholeMart.UI
             }
         }
 
-        private void ShowRewardAnim()
+        private void ShowRewardAnim(RewardData reward)
         {
-            cellRewardAnim.SetData(_rewardBundle.rewards[0], null);
+            cellRewardAnim.SetData(reward, null);
             rewardAnim.gameObject.SetActive(true);
-            if (_rewardBundle.rewards[0].Reward.RewardType == RewardType.Asset && _rewardBundle.rewards[0].Reward.RewardId == (int)AssetType.Coin)
+            if (reward.Reward.RewardType == RewardType.Asset && reward.Reward.RewardId == (int)AssetType.Coin)
             {
-                UserDataManager.Instance.GetAssetData().DecreaseExtra(AssetType.Coin, (int)_rewardBundle.rewards[0].Amount);
+                UserDataManager.Instance.GetAssetData().DecreaseExtra(AssetType.Coin, (int)reward.Amount);
             }
         }
 

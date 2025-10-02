@@ -42,6 +42,8 @@ public class UIFlyToTargetCurved : MonoBehaviour
     private bool isFlying;
     private Image imageComp;
     
+    public bool IsFlying => isFlying;
+    
     public float Duration => duration;
 
     private void Awake()

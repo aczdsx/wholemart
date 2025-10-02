@@ -114,7 +114,7 @@ namespace WholeMart
         public static string SupportEmail => supportEmail ??= GetOptionFromSpec_String("support_address_mail", "wholemart_support@cookapps.com");
 
         private static int? lockDailyGift;
-        public static int LockDailyGift => lockDailyGift ??= GetOptionFromSpec_Int("LOCK_DAILY_GIFT", 20);
+        public static int LockDailyGift => lockDailyGift ??= GetOptionFromSpec_Int("LOCK_DAILYGIFT", 20);
 
         #region GetMethods
         

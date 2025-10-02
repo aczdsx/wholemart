@@ -36,6 +36,8 @@ public class PopupMileStoneIntro : UILayer
         SceneUILayerManager.Instance.PushUILayerAsync<PopupLobbyStart>().Forget();
     }
 
+    protected override void OnBackButton(ref bool offPrevUI) { }
+
     private void UpdateTimer()
     {
         var mileStoneData = UserDataManager.Instance.GetMileStoneData();

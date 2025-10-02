@@ -129,6 +129,10 @@ namespace WholeMart.UI
 
             _animator.enabled = true;
             userData.AddReward(_earnedReward);
+            if (_earnedReward.RewardType == RewardType.Asset && (AssetType)_earnedReward.RewardId == AssetType.Coin)
+            {
+                userData.DecreaseExtra(AssetType.Coin, (int)_earnedReward.RewardAmount);
+            }
             userData.AddAsset(AssetType.Attendance, 1);
             userData.SetExtra(AssetType.Attendance, TimeSystem.Instance.NextDayUtc10.ToIntTimestamp());
         }
