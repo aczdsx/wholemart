@@ -105,8 +105,9 @@ public class PopupItemRewardEffect : UILayer
             else
             {
                 srcPositionRoot.position = originPos;
-                srcPositionRoot.anchoredPosition += Random.insideUnitCircle * radius;
-                srcPositionRoot.anchoredPosition += Vector2.one * radiusHole;
+                var vector = Random.insideUnitCircle * radius;
+                srcPositionRoot.anchoredPosition += vector;
+                srcPositionRoot.anchoredPosition += vector.normalized * radiusHole;
                 mover.startPoint = srcPositionRoot.position;
             }
 
