@@ -105,8 +105,9 @@ public class PopupItemRewardEffect : UILayer
             else
             {
                 srcPositionRoot.position = originPos;
-                srcPositionRoot.anchoredPosition += Random.insideUnitCircle * radius;
-                srcPositionRoot.anchoredPosition += Vector2.one * radiusHole;
+                var vector = Random.insideUnitCircle * radius;
+                srcPositionRoot.anchoredPosition += vector;
+                srcPositionRoot.anchoredPosition += vector.normalized * radiusHole;
                 mover.startPoint = srcPositionRoot.position;
             }
 
@@ -144,7 +145,15 @@ public class PopupItemRewardEffect : UILayer
             if (!isCoinChecked && coinLauncher.movers[i] != null && !coinLauncher.movers[i].IsMoving)
             {
                 isCoinChecked = true;
-                UserDataManager.Instance.GetAssetData().SetExtra(AssetType.Coin, 0);
+                var coinAmount = 0;
+                foreach (var (reward, _, _) in effectData.dataList)
+                {
+                    if (reward.Reward.RewardType == RewardType.Asset && (AssetType)reward.Reward.RewardId == AssetType.Coin)
+                    {
+                        coinAmount += (int)reward.Amount;
+                    }
+                }
+                UserDataManager.Instance.GetAssetData().DecreaseExtra(AssetType.Coin, coinAmount);
             }
         }
         

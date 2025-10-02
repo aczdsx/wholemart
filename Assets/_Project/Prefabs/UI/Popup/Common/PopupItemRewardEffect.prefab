@@ -62,8 +62,8 @@ MonoBehaviour:
   coinMoverOrigin: {fileID: 2638195414409289981}
   coinText: {fileID: 7004236983637002732}
   srcPositionRoot: {fileID: 5908932812525983567}
-  radius: 150
-  radiusHole: 150
+  radius: 200
+  radiusHole: 200
   itemViewOrigin: {fileID: 3384511539922633773}
 --- !u!223 &3878346260349519202
 Canvas:
@@ -855,6 +855,18 @@ PrefabInstance:
     - target: {fileID: 1316726703514544732, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5920429846670642966, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 5920429846670642966, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 5920429846670642966, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.65
       objectReference: {fileID: 0}
     - target: {fileID: 8361686858692228117, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
       propertyPath: m_Name
