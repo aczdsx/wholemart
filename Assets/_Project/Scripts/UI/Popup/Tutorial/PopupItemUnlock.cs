@@ -35,6 +35,7 @@ namespace WholeMart.UI
             if (itemDesc2)
                 itemDesc2.text = LocalizationManager.Instance.GetString($"Asset_Desc_{assetType}");
         }
+
         public async void OnClickClaim()
         {
             var reward = new RewardData(new FakeReward
@@ -47,5 +48,7 @@ namespace WholeMart.UI
             await SceneUILayerManager.Instance.PushUILayerAsync<PopupItemRewardEffect>(popupData);
             CloseThisUILayer();
         }
+
+        protected override void OnBackButton(ref bool offPrevUI) { }
     }
 }
