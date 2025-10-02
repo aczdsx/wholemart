@@ -90,5 +90,20 @@ namespace WholeMart
 
             return null;
         }
+        
+
+        public SpecPack GetPackByStage(int stage)
+        {
+            for (var i = 0; i < SpecPack.All.Count; i++)
+            {
+                var item = SpecPack.All[i];
+                if (item.stage_start <= stage && item.stage_end >= stage)
+                {
+                    return item;
+                }
+            }
+
+            return null;
+        }
     }
 }

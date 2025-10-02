@@ -23,13 +23,26 @@ public class EnterFlow_PackUnlock : LobbyEnterFlowBase
 
     public override bool IsRunnable()
     {
-        return false;
+        if (lobbyMain.LobbyEnterInfo.enterState != LobbyEnterInfo.EnterState.Win)
+            return false;
+
+        var clearedStage = UserDataManager.Instance.GetStageData().ClearedStage;
+        var spec = SpecDataManager.Instance.GetPackByStage(clearedStage);
+        if (spec == null)
+            return false;
+
+        if (spec.stage_end != clearedStage)
+            return false;
+
+        return true;
     }
 
     public override async Awaitable Run(Action runNextCallback, Action runKilledCallback)
     {
         cts = new CancellationTokenSource();
-        var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupPackUnlock>();
+        var clearedStage = UserDataManager.Instance.GetStageData().ClearedStage;
+        var spec = SpecDataManager.Instance.GetPackByStage(clearedStage);
+        var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupPackUnlock>(spec);
         await popup.WaitForExit();
         lobbyMain.ReleaseTouchBlockRef();
         runNextCallback?.Invoke();

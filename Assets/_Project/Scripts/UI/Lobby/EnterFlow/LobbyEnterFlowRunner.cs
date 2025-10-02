@@ -15,7 +15,7 @@ public class LobbyEnterFlowRunner
         flows.Add(flow);
     }
 
-    public void PrepareAllFlows()
+    private void PrepareAllFlows()
     {
         for (int i = 0; i < flows.Count; i++)
         {

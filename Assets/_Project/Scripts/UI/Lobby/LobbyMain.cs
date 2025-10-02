@@ -276,6 +276,7 @@ namespace WholeMart.UI
             flowRunner.AddFlow(new EnterFlow_BoxReward(this, AssetType.LevelBoxPoint));
             flowRunner.AddFlow(new EnterFlow_BoxReward(this, AssetType.StarBoxPoint));
             flowRunner.AddFlow(new EnterFlow_ItemTutorial(this));
+            flowRunner.AddFlow(new EnterFlow_PackUnlock(this));
             flowRunner.AddFlow(new EnterFlow_DailyBonus(this));
             flowRunner.StartRunFlow(() =>
             {
