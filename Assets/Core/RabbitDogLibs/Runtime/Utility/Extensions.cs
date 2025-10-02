@@ -280,4 +280,24 @@ namespace RabbitDog.Utility
             }
         }
     }
+    
+    public static class TransformExtensions
+    {
+        public static List<Transform> GetAllChildRecursive(this Transform tr)
+        {
+            var children = new List<Transform>();
+            GetAllChildRecursive(tr, children);
+            return children;
+        }
+
+        private static void GetAllChildRecursive(Transform parent, List<Transform> children)
+        {
+            for (int i = 0; i < parent.childCount; i++)
+            {
+                Transform child = parent.GetChild(i);
+                children.Add(child);
+                GetAllChildRecursive(child, children); // 재귀 호출로 자식의 자식들도 추가
+            }
+        }
+    }
 }

@@ -5,7 +5,7 @@ using WholeMart;
 using WholeMart.Common;
 using WholeMart.UI;
 
-[RegisterUILayer(UILayerType.Cover, UILayerAddressConstants.PopupPackUnlock)]
+[RegisterUILayer(UILayerType.Overlay, UILayerAddressConstants.PopupPackUnlock)]
 public class PopupPackUnlock : UILayer 
 {
     [SerializeField] private CellPack cellPack;

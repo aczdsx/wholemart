@@ -67,6 +67,8 @@ public class EnterFlow_ItemTutorial : LobbyEnterFlowBase
         var assetType = GetTutorialAssetType();
         var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupItemUnlock>(assetType);
         await popup.WaitForExit();
+        if (cts.IsCancellationRequested)
+            return;
         lobbyMain.ReleaseTouchBlockRef();
         runNextCallback?.Invoke();
     }

@@ -9,6 +9,7 @@ using UnityEngine.Pool;
 using WholeMart;
 using WholeMart.Common;
 
+[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupMileStone)]
 public class PopupMileStone : UILayer
 {
     public static bool IsShowGuide
@@ -65,10 +66,7 @@ public class PopupMileStone : UILayer
         tableViewPool = new ObjectPool<GameObject>(
             () =>
             {
-                var go = new GameObject("ShopProductNode", typeof(ShopProductNode), typeof(RectTransform));
-                var rectTr = go.GetComponent<RectTransform>();
-                rectTr.sizeDelta = new Vector2(1000, 200);
-                go.transform.SetParent(tableView.content, false);
+                var go = Instantiate(prefabSlotMileStone.CachedGo, tableView.content);
                 return go;
             },
             obj => obj.SetActive(true),
@@ -93,6 +91,11 @@ public class PopupMileStone : UILayer
     {
         base.OnPreEnter(param);
         UpdateView();
+    }
+
+    protected override void OnPostEnter()
+    {
+        base.OnPostEnter();
         WaitGuide().Forget();
     }
 

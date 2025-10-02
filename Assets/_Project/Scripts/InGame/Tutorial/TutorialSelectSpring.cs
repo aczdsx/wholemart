@@ -7,7 +7,6 @@ using RabbitDog.Utility;
 using SRF;
 using WholeMart.Common;
 using WholeMart.InGame.Prop;
-using WholeMart.InGame.UI;
 
 namespace WholeMart.InGame.Tutorial
 {
@@ -37,6 +36,7 @@ namespace WholeMart.InGame.Tutorial
             subscription = Disposable.Combine(sub1, sub2);
         }
 
+        List<Transform> allBoosterChildren;
         private void FocusBooster()
         {
             step = 1;
@@ -48,7 +48,12 @@ namespace WholeMart.InGame.Tutorial
             var boosterNode = InGameTutorial.BoosterTutorialTargets.boosterNodes[assetType];
             prevLayer = boosterNode.gameObject.layer;
             boosterNode.ShowFingerArrow(true);
-            boosterNode.gameObject.SetLayerRecursive(layer);
+            allBoosterChildren = boosterNode.transform.GetAllChildRecursive();
+            foreach (var child in allBoosterChildren)
+            {
+                child.gameObject.layer = layer;
+            }
+            boosterNode.gameObject.layer = layer;
             subscription = Context.Events.OnBoosterUsed.Where(x => x == AssetType.InGameItem2).Take(1).Subscribe(this, (_, self) => self.BoosterClicked().Forget());
         }
 
@@ -58,9 +63,14 @@ namespace WholeMart.InGame.Tutorial
             IsDone = true;
             Context.EventPublisher.PropClickBlocked.Value = false;
             var boosterNode = InGameTutorial.BoosterTutorialTargets.boosterNodes[assetType];
-            boosterNode.gameObject.layer = prevLayer;
             boosterNode.ShowFingerArrow(false);
-            boosterNode.gameObject.SetLayerRecursive(prevLayer);
+            boosterNode.gameObject.layer = prevLayer;
+            foreach (var child in allBoosterChildren)
+            {
+                child.gameObject.layer = prevLayer;
+            }
+            allBoosterChildren.Clear();
+            allBoosterChildren = null;
             InGameTutorial.WorldTextDialog.Hide();
             InGameTutorial.HideWorldDimmed();
             await Awaitable.WaitForSecondsAsync(0.25f);
@@ -86,7 +96,12 @@ namespace WholeMart.InGame.Tutorial
                 Context.EventPublisher.PropClickBlocked.Value = false;
                 var boosterNode = InGameTutorial.BoosterTutorialTargets.boosterNodes[assetType];
                 boosterNode.gameObject.layer = prevLayer;
-                boosterNode.gameObject.SetLayerRecursive(prevLayer);
+                foreach (var child in allBoosterChildren)
+                {
+                    child.gameObject.layer = prevLayer;
+                }
+                allBoosterChildren.Clear();
+                allBoosterChildren = null;
                 InGameTutorial.WorldTextDialog.Hide();
                 InGameTutorial.HideWorldDimmed();
                 InGameTutorial.SetUICanvasRenderMode(RenderMode.ScreenSpaceOverlay);
