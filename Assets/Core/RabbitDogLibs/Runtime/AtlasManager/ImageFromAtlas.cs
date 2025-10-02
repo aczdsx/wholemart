@@ -27,6 +27,7 @@ namespace RabbitDog
             if (this.spriteName == spriteName)
                 return;
 
+            enabled = false;
             if (!string.IsNullOrEmpty(this.spriteName))
             {
                 AtlasManager.Instance.UnloadSprite(this.spriteName);
@@ -46,6 +47,7 @@ namespace RabbitDog
 
             this.spriteName = spriteName;
             this.sprite = sprite;
+            enabled = true;
         }
     }
 }

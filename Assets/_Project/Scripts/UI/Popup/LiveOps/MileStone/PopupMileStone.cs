@@ -143,7 +143,7 @@ public class PopupMileStone : UILayer
 
         ticketSwappers.Swap(SimpleSwapType.Custom_0 + (mileStoneData.Season - 1));
 
-        tableView.RefreshAll();
+        tableView.RefreshAll(true, mileStoneData.CurrentLevel, 0.3f);
         UpdateTimer();
     }
 
