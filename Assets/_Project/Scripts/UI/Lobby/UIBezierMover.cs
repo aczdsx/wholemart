@@ -29,6 +29,7 @@ public class UIBezierMover : CachedMonoBehaviour
     public float duration = 1f;
     public AnimationCurve curve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
+    
     private RectTransform rectTransform;
     private bool isMoving;
     private float elapsedTime;
@@ -74,6 +75,7 @@ public class UIBezierMover : CachedMonoBehaviour
         float offsetY = GenerateOffset(controlPointOffsetMin.y, controlPointOffsetMax.y, controlPointDeadZone.y);
         controlPoint = midPoint + new Vector2(offsetX, offsetY);
         isMoving = true;
+        SoundManager.PlaySFX("sfx_stage_clear_gold_start");
     }
 
     void MoveAlongBezier()
@@ -98,6 +100,7 @@ public class UIBezierMover : CachedMonoBehaviour
             }
             isMoving = false;
             gameObject.SetActive(false);
+            SoundManager.PlaySFX("sfx_stage_clear_gold_end");
             Destroy(gameObject, 1.5f);
         }
     }
