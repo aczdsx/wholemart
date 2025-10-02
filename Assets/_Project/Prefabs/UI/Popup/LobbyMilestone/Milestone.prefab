@@ -722,15 +722,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1402222665718921595, guid: 2cd7a7c89d2e9414dbf5c0b164fd6010, type: 3}
       propertyPath: m_SortingLayer
-      value: 32711
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1582582831905573419, guid: 2cd7a7c89d2e9414dbf5c0b164fd6010, type: 3}
       propertyPath: m_SortingLayer
-      value: 32711
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2979117046352341335, guid: 2cd7a7c89d2e9414dbf5c0b164fd6010, type: 3}
       propertyPath: m_SortingLayer
-      value: 32711
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3417446612443073679, guid: 2cd7a7c89d2e9414dbf5c0b164fd6010, type: 3}
       propertyPath: m_LocalScale.x
@@ -830,7 +830,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7602137384522974744, guid: 2cd7a7c89d2e9414dbf5c0b164fd6010, type: 3}
       propertyPath: m_SortingLayer
-      value: 32711
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1804,7 +1804,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 45533061773082322, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
       propertyPath: m_fontColor32.rgba
-      value: 16777215
+      value: 4294967295
       objectReference: {fileID: 0}
     - target: {fileID: 1316726703514544732, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
       propertyPath: m_Pivot.x
@@ -1909,8 +1909,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8361686858692228117, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3906760522934094580}
   m_SourcePrefab: {fileID: 100100000, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+--- !u!1 &3400896036184221329 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8361686858692228117, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+  m_PrefabInstance: {fileID: 6573220295600870020}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &3906760522934094580
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3400896036184221329}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: ed47981831bf1f743a9c0cfaa8d49b30, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!224 &5295449199946299608 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1316726703514544732, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
@@ -2197,7 +2227,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7313729774459421604, guid: 4bb751aa87c6eab4385660a02c5948e5, type: 3}
       propertyPath: m_fontSize
-      value: 18
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 7382585219267701118, guid: 4bb751aa87c6eab4385660a02c5948e5, type: 3}
       propertyPath: m_Pivot.x
