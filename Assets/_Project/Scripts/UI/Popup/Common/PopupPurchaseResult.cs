@@ -20,7 +20,6 @@ public class PopupPurchaseResult : UILayer
     protected override void OnPreEnter(object param)
     {
         base.OnPreEnter(param);
-        var _result = (EnumResult)param;
         InitData();
     }
 
