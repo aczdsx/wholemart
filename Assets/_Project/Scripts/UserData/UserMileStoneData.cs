@@ -84,7 +84,6 @@ namespace WholeMart
         public override void InitData()
         {
             Load();
-            data._unclaimedPoint = 0;
             CheckSeason();
             TimerManager.Instance.AddTimer(TimerType.Milestone, data._endTimestamp.ToDateTime());
             TimerManager.Instance.AddListener(TimerType.Milestone, TimerEventType.TimerEnd, SeasonEnded);
