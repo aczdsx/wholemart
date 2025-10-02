@@ -8,6 +8,9 @@ using WholeMart.UI;
 
 public class TopPanel_Coin : TopPanelBase
 {
+    [SerializeField] private Transform icon;
+    
+    public Transform Icon => icon;
     public override TopPanelType PanelType => TopPanelType.Coin;
 
     private AnimateInt animateInt = new AnimateInt();

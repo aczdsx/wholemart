@@ -1,12 +1,15 @@
 using System.Collections.Generic;
+using DG.Tweening;
 using RabbitDog.UIManagements;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace WholeMart.UI
 {
     public abstract class PopupBoxReward : UILayer
     {
+        [SerializeField] private Image dim;
         [SerializeField] private RectTransform root;
         [SerializeField] private Animator levelBoxAnimator;
         [SerializeField] private List<CellItemViewCommon> rewardViews;
@@ -62,13 +65,14 @@ namespace WholeMart.UI
         
         public async void OnClickClose()
         {
-            CloseThisUILayer();
+            dim.DOFade(0, 0.25f);
             var data = new PopupItemRewardEffect.PopupItemRewardEffectParam();
             for (var i = 0; i < rewards.Count; i++)
             {
                 data.AddReward(rewards[i], rewardViews[i].transform.position);
             }
             var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupItemRewardEffect>(data);
+            CloseThisUILayer();
         }
 
         protected override void OnBackButton(ref bool offPrevUI) { }

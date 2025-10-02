@@ -37,12 +37,14 @@ public class PopupItemRewardEffect : UILayer
 
     private List<CellItemViewCommon> itemViews = new ();
     private bool isRunning = false;
+    public PopupItemRewardEffectParam effectData;
+    private bool isCoinChecked = false;
     
     protected override void OnPreEnter(object param)
     {
         base.OnPreEnter(param);
         var originPos = srcPositionRoot.position;
-        var effectData = param as PopupItemRewardEffectParam;
+        effectData = param as PopupItemRewardEffectParam;
 
         var lobbyMain = SceneUILayerManager.Instance.GetUILayer<LobbyMain>();
         bool hasPlayButton = false;
@@ -73,20 +75,20 @@ public class PopupItemRewardEffect : UILayer
                     var moverGo = Instantiate(coinMoverOrigin.CachedGo, CachedRectTr);
                     moverGo.SetActive(true);
                     var coinMover = moverGo.GetComponent<UIBezierMover>();
-                    if (data.hasSrcPos)
+                    if (!data.hasSrcPos)
                     {
-                        coinMover.startPoint = data.srcPos;
+                        data.srcPos = coinMoverOrigin.CachedTr.position;
                     }
-                    else
-                    {
-                        coinMover.startPoint = coinMoverOrigin.CachedTr.position;
-                    }
+                    coinMover.startPoint = data.srcPos;
                     coinMover.endPoint = coinPanel.CachedRectTr.position;
                     coinLauncher.movers.Add(coinMover);
                 }
-                coinText.SetText(reward.Amount);
+                coinText.SetTextFormat("+{0}", reward.Amount);
+                coinText.transform.position = data.srcPos;
+                coinText.transform.SetAsLastSibling();
                 coinText.gameObject.SetActive(true);
                 coinLauncher.Launch().Forget();
+                
                 continue;
             }
             var itemViewGo = Instantiate(itemViewOrigin.gameObject, CachedRectTr);
@@ -105,6 +107,8 @@ public class PopupItemRewardEffect : UILayer
                 srcPositionRoot.anchoredPosition += Random.insideUnitCircle * radius;
                 mover.startPoint = srcPositionRoot.position;
             }
+
+            mover.CachedTr.position = mover.startPoint;
             
             if (assetType is AssetType.Heart or AssetType.InfiniteHeart)
             {
@@ -135,6 +139,11 @@ public class PopupItemRewardEffect : UILayer
         for (var i = 0; i < coinLauncher.movers.Count; i++)
         {
             allDone &= coinLauncher.movers[i] == null;
+            if (!isCoinChecked && coinLauncher.movers[i] != null && !coinLauncher.movers[i].IsMoving)
+            {
+                isCoinChecked = true;
+                UserDataManager.Instance.GetAssetData().SetExtra(AssetType.Coin, 0);
+            }
         }
         
         for (var i = 0; i < bezierLauncher.movers.Count; i++)

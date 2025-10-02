@@ -34,6 +34,8 @@ public class UIBezierMover : CachedMonoBehaviour
     private float elapsedTime;
     private Vector2 controlPoint;
     private GameObject pooledEffect;
+    
+    public bool IsMoving => isMoving;
 
     void Awake()
     {
@@ -96,7 +98,7 @@ public class UIBezierMover : CachedMonoBehaviour
             }
             isMoving = false;
             gameObject.SetActive(false);
-            Destroy(gameObject, 0.5f);
+            Destroy(gameObject, 1.5f);
         }
     }
 

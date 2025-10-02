@@ -9,7 +9,7 @@ using WholeMart.UI;
 
 public static class SettingOptions
 {
-    static SettingOptions()
+    public static void Initialize()
     {
         IsBGM = BgmPrefs;
         SoundManager.Instance.SetBGMVolume(IsBGM ? 1f : 0f);

@@ -11,6 +11,9 @@ public class TopPanel_Heart : TopPanelBase
 {
     [SerializeField] private TMP_Text timerText;
     [SerializeField] private GameObject plusBtn;
+    [SerializeField] private Transform icon;
+    
+    public Transform Icon => icon;
     
     public override TopPanelType PanelType => TopPanelType.Heart;
     private List<(TimerType type, int id)> timerListenerInfos = new();

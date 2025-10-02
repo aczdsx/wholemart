@@ -37,7 +37,6 @@ public class SplashMain : UILayer
 
         LocalNotificationManager.Initialize();
         LocalNotificationManager.RequestPermission();
-        
         // 앱이벤트 UID 세팅
         CAppEventLite.UID = (long)SystemInfo.deviceUniqueIdentifier.djb2Hash();
 
@@ -91,6 +90,7 @@ public class SplashMain : UILayer
         var audioController = await audioControllerLoadingHandle.WaitUntilDone();
         audioController.name = "AudioController";
         DontDestroyOnLoad(audioController);
+        SettingOptions.Initialize();
 
         if (stageData.NextStage < 3)
         {
