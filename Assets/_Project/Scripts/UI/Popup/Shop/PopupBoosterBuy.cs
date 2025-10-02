@@ -71,6 +71,7 @@ public class PopupBoosterBuy : UILayer
         if (assetData.UseAsset(consume.CostAssetType, (int)consume.CostAmount))
         {
             assetData.AddAsset(spec.AssetType, (int)spec.AssetAmount);
+            CloseThisUILayer();
         }
         else
         {

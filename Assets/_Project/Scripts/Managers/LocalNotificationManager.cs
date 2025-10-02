@@ -78,15 +78,10 @@ public static class LocalNotificationManager
     {
         //출석 미수령
         var stageData = UserDataManager.Instance.GetStageData();
-        var nextReceiveTime = UserDataManager.Instance.GetAssetData().GetAssetExtra(AssetType.Attendance);
-        var canReceive = nextReceiveTime < ServerTime.GetServerTime().ToIntTimestamp();
-        if (stageData.NextStage >= SpecOptionDict.LockDailyGift && canReceive)
+        if (stageData.NextStage >= SpecOptionDict.LockDailyGift)
         {
-            var curTime = ServerTime.GetServerTime();
-            var isOver12 = curTime.Hour >= 12;
-            var unitTime = isOver12
-                ? new DateTime(curTime.Year, curTime.Month, curTime.Day, 12, 0, 0, 0, DateTimeKind.Local).AddDays(1)
-                : new DateTime(curTime.Year, curTime.Month, curTime.Day, 12, 0, 0, 0, DateTimeKind.Local);
+            var curTime = TimeSystem.Instance.TodayUtc10;
+            var unitTime = new DateTime(curTime.Year, curTime.Month, curTime.Day, 12, 0, 0, 0, DateTimeKind.Local).AddDays(1);
             for (var i = 0; i < days; i++)
             {
                 CreateMealTimeNotification(CommonCategory, unitTime.AddDays(i), 0);

@@ -65,7 +65,7 @@ namespace WholeMart.UI
             var earnedDays = userData.GetAssetAmount(AssetType.Attendance);
             var nextReceiveTime = userData.GetAssetExtra(AssetType.Attendance);
             var days = earnedDays % 7;
-            var canReceive = nextReceiveTime < ServerTime.GetServerTime().ToIntTimestamp();
+            var canReceive = nextReceiveTime < TimeSystem.Instance.TodayUtc10.ToIntTimestamp();
             // 7일 주기
             if (days == _dayIndex && canReceive)
             {
@@ -123,7 +123,7 @@ namespace WholeMart.UI
             
             var userData = UserDataManager.Instance.GetAssetData();
             var nextReceiveTime = userData.GetAssetExtra(AssetType.Attendance);
-            var canReceive = nextReceiveTime < ServerTime.GetServerTime().ToIntTimestamp();
+            var canReceive = nextReceiveTime < TimeSystem.Instance.TodayUtc10.ToIntTimestamp();
             if (!canReceive)
                 return;
 
