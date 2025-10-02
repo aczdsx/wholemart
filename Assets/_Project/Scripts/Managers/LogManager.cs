@@ -9,6 +9,7 @@ using Firebase;
 using Firebase.Extensions;
 using Cysharp.Threading.Tasks;
 using RabbitDog;
+using RabbitDog.UIManagements;
 using WholeMart;
 
 public class LogManager : SingletonMonoBehaviour<LogManager>
@@ -219,57 +220,63 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
     /// <summary>
     /// CAppEvent.ReportCustom 고정값 설정
     /// </summary>
-    private static void SetCustomFixedValue()
+    private static void AddCommonParameters(Dictionary<string, object> dicParam)
     {
-        // if (!PDManager.Inst.IsInitialized)
-        // {
-        //     return;
-        // }
-        //
-        // //uid
-        // CAppEvent.SetCustomFixedValue("user_id", GrpcManager.Uid);
-        //
-        // //uid
-        // CAppEvent.SetCustomFixedValue("player_id", GrpcManager.Uid);
-        //
-        // //server
-        // CAppEvent.SetCustomFixedValue("server", "WW");
-        //
-        // //누적 결제 횟수
-        // CAppEvent.SetCustomFixedValue("pay_count", PDManager.Data.Shop.PayCount);
-        //
-        // //USD 가격으로 상품의 가격을 소수점 2째자리로 보냄 *반드시 두자리 1.1인 경우 1.10 으로 전송
-        // CAppEvent.SetCustomFixedValue("pay_amount", Math.Round(PDManager.Data.Shop.GetTotalPurchasePrice(), 2).ToString("N2"));
-        //
-        // //광고 시청 횟수
-        // CAppEvent.SetCustomFixedValue("ad_count", PDManager.Data.Info.AdWatchCount);
-        //
-        // //누적 플레이 타임(분), 세션타임과 다른 값
-        // CAppEvent.SetCustomFixedValue("total_play_time", PDManager.Data.Info.TotalPlaySec / 60);
-        //
-        // //몇 번째 접속인지
-        // CAppEvent.SetCustomFixedValue("total_session_count", PDManager.Data.Info.TotalSessionCount);
-        //
-        // //실제 유저가 접속한 횟수를 카운트 (가입 이후 접속한 모든 일 수)
-        // CAppEvent.SetCustomFixedValue("daily_visit_count", PDManager.Data.Info.DailyVisitCount);
-        //
-        // //현재 스테이지 (플레이 할 수 있는 가장 높은 진행도의 스테이지)
-        // CAppEvent.SetCustomFixedValue("best_stage", Math.Clamp(PDManager.Data.Stage.ClearedStage + 1, 1, PDManager.Data.Stage.MaxStage));
-        //
-        // //현재 플레이 중인 스테이지(레벨), 인게임이 아닌 경우 (로비 등) 0
-        // CAppEvent.SetCustomFixedValue("current_stage", Facade.IsGameStart ? Facade.stage : 0);
-        //
-        // //플레이어의 "로컬 타임" 기준 요일
-        // CAppEvent.SetCustomFixedValue("time_stamp_day", (int) DateTime.Now.DayOfWeek);
-        //
-        // //현재 스펙 정보
-        // CAppEvent.SetCustomFixedValue("current_spec_id", GrpcManager.Instance.Spec.GetCachedVersion(Tech.Hive.V1.SpecType.Game));
-        //
-        // //AB테스트 정보
-        // CAppEvent.SetCustomFixedValue("ab_test_tag", ABTestWrapper.Inst.GetGroup().ToString());
-        //
-        // CAppEvent.SetCustomFixedValue("current_coin", (int) ItemSystem.GetAmount(eItem.GOLD));
-        // CAppEvent.SetCustomFixedValue("current_heart", (int) ItemSystem.GetAmount(eItem.HEART));
+        if (!UserDataManager.IsAlive())
+        {
+            return;
+        }
+
+        var basicData = UserDataManager.Instance.GetBasicData();
+        var assetData = UserDataManager.Instance.GetAssetData();
+        var shopData = UserDataManager.Instance.GetShopData();
+        var stageData = UserDataManager.Instance.GetStageData();
+        
+        //uid
+        dicParam.Add("user_id", CAppEventLite.UID);
+        
+        //uid
+        dicParam.Add("player_id", CAppEventLite.UID);
+        
+        //server
+        dicParam.Add("server", "WW");
+        
+        //누적 결제 횟수
+        dicParam.Add("pay_count", shopData.GetTotalPurchaseCount().ToString());
+        
+        //USD 가격으로 상품의 가격을 소수점 2째자리로 보냄 *반드시 두자리 1.1인 경우 1.10 으로 전송
+        dicParam.Add("pay_amount", Math.Round(shopData.GetTotalPurchaseAmountUSD(), 2).ToString("N2"));
+        
+        //광고 시청 횟수
+        dicParam.Add("ad_count", basicData.AdWatchCount.ToString());
+        
+        //누적 플레이 타임(분), 세션타임과 다른 값
+        dicParam.Add("total_play_time", (basicData.TotalPlaySec / 60).ToString());
+        
+        //몇 번째 접속인지
+        dicParam.Add("total_session_count", basicData.TotalSessionCount.ToString());
+        
+        //실제 유저가 접속한 횟수를 카운트 (가입 이후 접속한 모든 일 수)
+        dicParam.Add("daily_visit_count", basicData.DailyVisitCount.ToString());
+        
+        //현재 스테이지 (플레이 할 수 있는 가장 높은 진행도의 스테이지)
+        dicParam.Add("best_stage", Math.Clamp(stageData.ClearedStage + 1, 1, stageData.MaxStage).ToString());
+        
+        //현재 플레이 중인 스테이지(레벨), 인게임이 아닌 경우 (로비 등) 0
+        var isLobby = SceneUILayerManager.Instance.CurrentSceneName == "Lobby";
+        dicParam.Add("current_stage", isLobby ? "0" : stageData.NextStage.ToString());
+        
+        //플레이어의 "로컬 타임" 기준 요일
+        dicParam.Add("time_stamp_day", ((int) DateTime.Now.DayOfWeek).ToString());
+        
+        //현재 스펙 정보
+        dicParam.Add("current_spec_id", "0");
+        
+        //AB테스트 정보
+        dicParam.Add("ab_test_tag", "None");
+        
+        dicParam.Add("current_coin", assetData.GetAssetAmount(AssetType.Coin).ToString());
+        dicParam.Add("current_heart", assetData.GetAssetAmount(AssetType.Heart).ToString());
     }
 
     /// <summary>
@@ -385,14 +392,21 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         string id, // 결제 시도 상품
         string order_id) // 오더 번호(영수증 id, 존재시)
     {
+        Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
+            parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
+            parameters.Clear();
+            AddCommonParameters(parameters);
             // CAppEventLite.ReportInAppPurchase((UnityEngine.Purchasing.PurchaseFailureReason) reason.Code, id, at, order_id);
         }
         catch (Exception e)
         {
             APPEVENT_CRASH("inapp_purchase_failed");
+        }
+        finally
+        {
+            if (parameters != null) UnityEngine.Pool.DictionaryPool<string, object>.Release(parameters);
         }
     }
 
@@ -430,10 +444,9 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
             parameters["result"] = result;
             parameters["result_grade"] = result_grade;
             parameters["fail_type"] = fail_type;
@@ -496,10 +509,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["difficulty"] = difficulty;
             parameters["total_booster_used"] = total_booster_used;
             // parameters["total_bomb_used"] = total_bomb_used;
@@ -537,10 +550,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["difficulty"] = difficulty;
             parameters["fail_type"] = fail_type;
             parameters["continue_in_a_row"] = continue_in_a_row;
@@ -577,15 +590,11 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
-#if WHOLE_MART
-            parameters["type"] = type.ToWholeMartString();
-#else
+            AddCommonParameters(parameters);
+
             parameters["type"] = type;
-#endif
             parameters["amount"] = amount;
             parameters["property"] = property;
             parameters["property_result"] = property_result;
@@ -615,15 +624,11 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
-#if WHOLE_MART
-            parameters["type"] = type.ToWholeMartString();
-#else
+            AddCommonParameters(parameters);
+
             parameters["type"] = type;
-#endif
             parameters["amount"] = amount;
             parameters["property"] = property;
             parameters["property_result"] = property_result;
@@ -655,15 +660,11 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
-#if WHOLE_MART
-            parameters["type"] = type.ToWholeMartString();
-#else
+            AddCommonParameters(parameters);
+
             parameters["type"] = type;
-#endif
             parameters["amount"] = amount;
             parameters["property"] = property;
             parameters["property_result"] = property_result;
@@ -697,15 +698,11 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
-#if WHOLE_MART
-            parameters["type"] = type.ToWholeMartString();
-#else
+            AddCommonParameters(parameters);
+
             parameters["type"] = type;
-#endif
             parameters["amount"] = amount;
             parameters["property"] = property;
             parameters["property_result"] = property_result;
@@ -737,15 +734,11 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
-#if WHOLE_MART
-            parameters["type"] = type.ToWholeMartString();
-#else
+            AddCommonParameters(parameters);
+
             parameters["type"] = type;
-#endif
             parameters["amount"] = amount;
             parameters["property"] = property;
             parameters["property_result"] = property_result;
@@ -776,15 +769,11 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
-#if WHOLE_MART
-            parameters["type"] = type.ToWholeMartString();
-#else
+            AddCommonParameters(parameters);
+
             parameters["type"] = type;
-#endif
             parameters["amount"] = amount;
             parameters["property"] = property;
             parameters["property_result"] = property_result;
@@ -817,15 +806,11 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
-#if WHOLE_MART
-            parameters["type"] = type.ToWholeMartString();
-#else
+            AddCommonParameters(parameters);
+
             parameters["type"] = type;
-#endif
             parameters["amount"] = amount;
             parameters["property"] = property;
             parameters["property_result"] = property_result;
@@ -859,15 +844,11 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
-#if WHOLE_MART
-            parameters["type"] = type.ToWholeMartString();
-#else
+            AddCommonParameters(parameters);
+
             parameters["type"] = type;
-#endif
             parameters["amount"] = amount;
             parameters["property"] = property;
             parameters["property_result"] = property_result;
@@ -901,15 +882,11 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
-#if WHOLE_MART
-            parameters["type"] = type.ToWholeMartString();
-#else
+            AddCommonParameters(parameters);
+
             parameters["type"] = type;
-#endif
             parameters["amount"] = amount;
             parameters["property"] = property;
             parameters["property_result"] = property_result;
@@ -946,10 +923,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["step"] = step;
             parameters["time_remain_seconds"] = time_remain_seconds;
             parameters["event_name"] = event_name;
@@ -978,10 +955,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["step"] = step;
             parameters["time_remain_minutes"] = time_remain_minutes;
             parameters["pass_type"] = pass_type;
@@ -1011,10 +988,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["race_id"] = race_id;
             parameters["chapter"] = chapter;
             parameters["participants"] = participants;
@@ -1049,10 +1026,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["race_id"] = race_id;
             parameters["type"] = type;
             parameters["rank_before"] = rank_before;
@@ -1090,10 +1067,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["race_id"] = race_id;
             parameters["user_rank"] = user_rank;
             parameters["rank_1_persona"] = rank_1_persona;
@@ -1126,10 +1103,9 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
 
             ReportCustom("LOGIN", parameters);
         }
@@ -1149,10 +1125,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["user_coin_balance"] = user_coin_balance;
 
             ReportCustom("STATE_INFO", parameters);
@@ -1185,10 +1161,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["price"] = price;
             parameters["at"] = at;
             parameters["at_detail"] = at_detail;
@@ -1219,10 +1195,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["reason"] = reason;
             parameters["type"] = type;
             parameters["id"] = id;
@@ -1249,10 +1225,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["shop_id"] = shop_id;
             parameters["at_loc"] = at_loc;
             parameters["at_detail"] = at_detail;
@@ -1277,10 +1253,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["ad_type"] = ad_type;
             parameters["at"] = at;
 
@@ -1309,10 +1285,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
             var count = UnityEngine.PlayerPrefs.GetInt($"{ad_type}_{at}", 0);
             count++;
             UnityEngine.PlayerPrefs.SetInt($"{ad_type}_{at}", count);
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["ad_type"] = ad_type;
             parameters["at"] = at;
             parameters["reward"] = reward;
@@ -1339,10 +1315,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["ad_type"] = ad_type;
             parameters["at"] = at;
 
@@ -1370,10 +1346,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["ad_platform"] = ad_platform;
             parameters["ad_source"] = ad_source;
             parameters["ad_unit_name"] = ad_unit_name;
@@ -1405,10 +1381,10 @@ public class LogManager : SingletonMonoBehaviour<LogManager>
         Dictionary<string, object> parameters = null;
         try
         {
-            SetCustomFixedValue();
-
             parameters = UnityEngine.Pool.DictionaryPool<string, object>.Get();
             parameters.Clear();
+            AddCommonParameters(parameters);
+
             parameters["type"] = type;
 
             ReportCustom("ISSUE_CHECK", parameters);

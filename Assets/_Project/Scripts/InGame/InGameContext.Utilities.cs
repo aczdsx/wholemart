@@ -303,7 +303,12 @@ namespace WholeMart.InGame
         {
             var stageData = UserDataManager.Instance.GetStageData();
             var basicData = UserDataManager.Instance.GetBasicData();
-            var result = failType == InGameFailType.UserQuit ? "quit" : "fail";
+            var result = failType switch
+            {
+                InGameFailType.UserQuit => "quit",
+                InGameFailType.None => "clear",
+                _ => "fail"
+            };
             var resultGrade = failType == InGameFailType.None ? GetCurrentStarCount() : 0;
             var failTypeString = AppEventHelper.GetFailTypeAppEventString(failType);
             var totalTryCount = 1 + stageData.FailStackCount;

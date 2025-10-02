@@ -99,9 +99,6 @@ public class PopupPauseExit : UILayer
 
     public void OnClickGoToLobby()
     {
-        var stageData = UserDataManager.Instance.GetStageData();
-        stageData.FailStage();
-        
         InGameSession.InGameFailProcess(context, InGameFailType.UserQuit);
 
         InGameSession.EndScene(new LobbyEnterInfo

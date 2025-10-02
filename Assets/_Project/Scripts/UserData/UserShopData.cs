@@ -71,5 +71,29 @@ namespace WholeMart
             data.assets.Clear();
             isDirty = true;
         }
+        
+        public int GetTotalPurchaseCount()
+        {
+            int total = 0;
+            foreach (var history in data.assets)
+            {
+                total += history.purchaseCount;
+            }
+            return total;
+        }
+        
+        public decimal GetTotalPurchaseAmountUSD()
+        {
+            decimal total = 0;
+            foreach (var history in data.assets)
+            {
+                var product = CookAppsIapWrapper.Instance.GetProduct(history.productId);
+                if (product != null)
+                {
+                    total += product.metadata.localizedPrice * history.purchaseCount;
+                }
+            }
+            return total;
+        }
     }
 }

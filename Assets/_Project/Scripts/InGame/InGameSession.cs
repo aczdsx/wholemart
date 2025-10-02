@@ -207,6 +207,7 @@ namespace WholeMart.InGame
                     case 100: LogManager.progress(12); break;
                 }
             }
+            context.SendAppEventStageEnd(InGameFailType.None);
         }
         
         public static void InGameFailProcess(InGameContext context, InGameFailType failType)

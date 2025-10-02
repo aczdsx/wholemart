@@ -49,6 +49,7 @@ namespace WholeMart
                     GetAssetData().UseAsset(AssetType.Heart, 1);
                 }
                 stageData.FailStage();
+                stageData.ResetFailStackCountThisSession();
                 GetBasicData().ResetWinStreak();
                 AppEventHelper.SendAppEventStageEndForceQuit();
             }
