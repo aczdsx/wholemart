@@ -12,9 +12,9 @@ public static class SettingOptions
     public static void Initialize()
     {
         IsBGM = BgmPrefs;
-        SoundManager.Instance.SetBGMVolume(IsBGM ? 1f : 0f);
+        SoundManager.Instance.SetBGMVolume(IsBGM ? 1f : 0.001f);
         IsSFX = SfxPrefs;
-        SoundManager.Instance.SetSFXVolume(IsSFX ? 1f : 0f);
+        SoundManager.Instance.SetSFXVolume(IsSFX ? 1f : 0.001f);
         IsVibrate = VibratePrefs;
         IsAlarm = AlarmPrefs;
         IsHint = HintPrefs;
@@ -33,7 +33,8 @@ public static class SettingOptions
         set
         {
             PlayerPrefs.SetInt("BGM", value ? 1 : 0);
-            SoundManager.Instance.SetBGMVolume(IsBGM ? 1f : 0f);
+            
+            SoundManager.Instance.SetBGMVolume(IsBGM ? 1f : 0.001f);
             IsBGM = value;
         }
     }
@@ -44,7 +45,7 @@ public static class SettingOptions
         set
         {
             PlayerPrefs.SetInt("SFX", value ? 1 : 0);
-            SoundManager.Instance.SetSFXVolume(IsSFX ? 1f : 0f);
+            SoundManager.Instance.SetSFXVolume(IsSFX ? 1f : 0.001f);
             IsSFX = value;
         }
     }
@@ -101,14 +102,14 @@ public class PopupSetting : UILayer
     public void OnClickBGM()
     {
         SettingOptions.BgmPrefs = !SettingOptions.BgmPrefs;
-        SoundManager.Instance.SetBGMVolume(SettingOptions.IsBGM ? 1f : 0f);
+        SoundManager.Instance.SetBGMVolume(SettingOptions.IsBGM ? 1f : 0.001f);
         UpdateView();
     }
 
     public void OnClickSFX()
     {
         SettingOptions.SfxPrefs = !SettingOptions.SfxPrefs;
-        SoundManager.Instance.SetSFXVolume(SettingOptions.IsSFX ? 1f : 0f);
+        SoundManager.Instance.SetSFXVolume(SettingOptions.IsSFX ? 1f : 0.001f);
         UpdateView();
     }
 
