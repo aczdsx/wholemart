@@ -104,11 +104,11 @@ public class ShopView : MonoBehaviour
     private void InitView()
     {
         InitData();
-        if (goFoldBtn != null)
-        {
-            goFoldBtn.SetActive(_isFolded);
-            goFoldBtn.transform.SetAsLastSibling();
-        }
+        // if (goFoldBtn != null)
+        // {
+        //     goFoldBtn.SetActive(_isFolded);
+        //     goFoldBtn.transform.SetAsLastSibling();
+        // }
         tableView.RefreshAll();
     }
 

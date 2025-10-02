@@ -35,6 +35,13 @@ namespace WholeMart.UI
             SelectableBlockerManager.Instance.RemoveBlocker(this);
         }
 
+        protected override void OnBackButton(ref bool offPrevUI)
+        {
+            if (isRetryPopup)
+                return;
+            base.OnBackButton(ref offPrevUI);
+        }
+
         public void OnClickClose()
         {
             if (isRetryPopup)

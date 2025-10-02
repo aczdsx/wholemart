@@ -15084,6 +15084,7 @@ GameObject:
   - component: {fileID: 3878346260349519202}
   - component: {fileID: 982721793679851339}
   - component: {fileID: 2046264520130112002}
+  - component: {fileID: 2802102826605444879}
   m_Layer: 5
   m_Name: PopupLevelChestOpen
   m_TagString: Untagged
@@ -15170,6 +15171,24 @@ MonoBehaviour:
   - {fileID: 5524644160127070172}
   - {fileID: 7766847958514645108}
   - {fileID: 5074509361542541595}
+--- !u!114 &2802102826605444879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2312610262597299367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 332fe23e84c0ac74ba6b14a6f1485a61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  movers:
+  - {fileID: 5330379069537719583}
+  - {fileID: 6372862358037222256}
+  - {fileID: 1416698181050572032}
+  launchKey: 108
+  interval: 0.2
 --- !u!1 &2420938711562487133
 GameObject:
   m_ObjectHideFlags: 0
@@ -50553,6 +50572,7 @@ MonoBehaviour:
   isBlockDrag: 0
   useDefaultClickSound: 1
   defaultClickSoundType: 0
+  forceClickable: 0
 --- !u!114 &3710712528074881369
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70716,7 +70736,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 91.55
+  m_fontSize: 100
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -76016,14 +76036,68 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8361686858692228117, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5330379069537719583}
   m_SourcePrefab: {fileID: 100100000, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+--- !u!1 &3635755843412064312 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8361686858692228117, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+  m_PrefabInstance: {fileID: 5079604393327103021}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5330379069537719583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3635755843412064312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f76deab7245c84aac349ff0afd0999, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startPoint: {fileID: 6069606265448294001}
+  endPoint: {fileID: 0}
+  controlPointOffsetRatio: 0.5
+  controlPointOffsetMin: {x: -5, y: -5}
+  controlPointOffsetMax: {x: 5, y: 5}
+  controlPointDeadZone: {x: 1, y: 1}
+  startScale: {x: 1, y: 1, z: 1}
+  endScale: {x: 1, y: 1, z: 1}
+  arrivalEffectPrefab: {fileID: 0}
+  duration: 1
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &5524644160127070172 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 780560757779194865, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
   m_PrefabInstance: {fileID: 5079604393327103021}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 3635755843412064312}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1156821595468384ab1bcc838e479ff6, type: 3}
@@ -76129,14 +76203,68 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8361686858692228117, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1416698181050572032}
   m_SourcePrefab: {fileID: 100100000, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+--- !u!1 &4085874656111503103 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8361686858692228117, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+  m_PrefabInstance: {fileID: 5528551994142937834}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1416698181050572032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4085874656111503103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f76deab7245c84aac349ff0afd0999, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startPoint: {fileID: 6844538268750166198}
+  endPoint: {fileID: 0}
+  controlPointOffsetRatio: 0.5
+  controlPointOffsetMin: {x: -5, y: -5}
+  controlPointOffsetMax: {x: 5, y: 5}
+  controlPointDeadZone: {x: 1, y: 1}
+  startScale: {x: 1, y: 1, z: 1}
+  endScale: {x: 1, y: 1, z: 1}
+  arrivalEffectPrefab: {fileID: 0}
+  duration: 1
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &5074509361542541595 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 780560757779194865, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
   m_PrefabInstance: {fileID: 5528551994142937834}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 4085874656111503103}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1156821595468384ab1bcc838e479ff6, type: 3}
@@ -76475,14 +76603,68 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8361686858692228117, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6372862358037222256}
   m_SourcePrefab: {fileID: 100100000, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+--- !u!1 &1519636307726610320 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8361686858692228117, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
+  m_PrefabInstance: {fileID: 6997600751257279365}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6372862358037222256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1519636307726610320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7f76deab7245c84aac349ff0afd0999, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startPoint: {fileID: 8311827673210106329}
+  endPoint: {fileID: 0}
+  controlPointOffsetRatio: 0.5
+  controlPointOffsetMin: {x: -5, y: -5}
+  controlPointOffsetMax: {x: 5, y: 5}
+  controlPointDeadZone: {x: 1, y: 1}
+  startScale: {x: 1, y: 1, z: 1}
+  endScale: {x: 1, y: 1, z: 1}
+  arrivalEffectPrefab: {fileID: 0}
+  duration: 1
+  curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &7766847958514645108 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 780560757779194865, guid: a126bcad8ec40b34b9359a33795322e3, type: 3}
   m_PrefabInstance: {fileID: 6997600751257279365}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1519636307726610320}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1156821595468384ab1bcc838e479ff6, type: 3}

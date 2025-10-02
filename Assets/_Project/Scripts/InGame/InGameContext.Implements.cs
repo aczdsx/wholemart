@@ -86,7 +86,7 @@ namespace WholeMart.InGame
 
             SlotController.Initialize(this);
             Events.OnBoosterUsed.Subscribe(this, (_, self) => self.HintStatus.CancelHint()).AddTo(ref disposableBag);
-            Events.OnPropSlotted.Subscribe(this, (arg, self) => { if (arg.Item2) self.OnPropSlotted(arg.Item1); }).AddTo(ref disposableBag);
+            Events.OnPropClicked.Subscribe(this, (arg, self) => { self.OnPropClicked(arg); }).AddTo(ref disposableBag);
             // 슬롯 상태 변화 시 안정화 후 스냅샷 저장 요청
             // Events.OnPropSlotted.Subscribe(this, (_, self) => self.RequestSnapshotAfterStable()).AddTo(ref disposableBag);
         }
@@ -650,7 +650,7 @@ namespace WholeMart.InGame
             return true;
         }
 
-        private void OnPropSlotted(PropBase prop)
+        private void OnPropClicked(PropBase prop)
         {
             if (isRestoringSnapshot)
                 return;

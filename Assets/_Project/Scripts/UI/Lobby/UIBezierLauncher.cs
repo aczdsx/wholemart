@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using CookApps.Inspector;
+using RabbitDog.Utility;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,24 +12,16 @@ public class UIBezierLauncher : MonoBehaviour
     public List<UIBezierMover> movers = new List<UIBezierMover>();
 
     [Header("Launch Settings")]
-    public KeyCode launchKey = KeyCode.L;
+    [SerializeField, ReadOnly] private KeyCode repeatKey = KeyCode.K;
     public float interval = 0.2f;
-
-    // ÀÌ ·±Ã³°¡ ºÙÀº GameObject À§¿¡ ÀÚµ¿À¸·Î ºÙÀ» Canvas
-    private Canvas moverCanvas;
 
     void Awake()
     {
-        // 1) ÀÚ½Å(GameObject)¿¡ Canvas¸¦ ºÙ¿©µÎ°í º°µµ Canvas·Î »ç¿ë
-        moverCanvas = GetComponent<Canvas>();
-        moverCanvas.overrideSorting = true;
-        moverCanvas.sortingOrder = 100;    // ¸ÞÀÎº¸´Ù À§¿¡ º¸ÀÌ°Ô
-
-        // 2) Raycaster´Â ÇÊ¿äÇÏ´Ù¸é ÄÑµÎ¼¼¿ä
+        // 2) Raycasterï¿½ï¿½ ï¿½Ê¿ï¿½ï¿½Ï´Ù¸ï¿½ ï¿½ÑµÎ¼ï¿½ï¿½ï¿½
         if (GetComponent<GraphicRaycaster>() == null)
             gameObject.AddComponent<GraphicRaycaster>();
 
-        // 3) ¸ðµç mover¸¦ ÀÌ CanvasÀÇ ÀÚ½ÄÀ¸·Î ¿Å±â±â
+        // 3) ï¿½ï¿½ï¿½ moverï¿½ï¿½ ï¿½ï¿½ Canvasï¿½ï¿½ ï¿½Ú½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Å±ï¿½ï¿½
         foreach (var m in movers)
         {
             if (m != null)
@@ -35,19 +29,23 @@ public class UIBezierLauncher : MonoBehaviour
         }
     }
 
-    void Update()
+#if UNITY_EDITOR
+    private void Update()
     {
-        if (Input.GetKeyDown(launchKey))
-            StartCoroutine(LaunchRoutine());
+        if (UnityEngine.InputSystem.Keyboard.current == null)
+            return;
+                
+        if (UnityEngine.InputSystem.Keyboard.current.kKey.wasPressedThisFrame)
+            Launch().Forget();
     }
+#endif
 
-    IEnumerator LaunchRoutine()
+    private async Awaitable Launch()
     {
         foreach (var mover in movers)
         {
-            if (mover != null)
-                mover.StartMovement();
-            yield return new WaitForSeconds(interval);
+            mover.StartMovement();
+            await Awaitable.WaitForSecondsAsync(interval);
         }
     }
 }

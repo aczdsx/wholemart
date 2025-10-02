@@ -318,6 +318,15 @@ namespace WholeMart
             return Mathf.Max(0, SpecOptionDict.HeartRecoverTime - diff);
         }
 
+        public int GetRemainHeartFullRecoverSeconds()
+        {
+            int nowTimestamp = ServerTime.GetServerTime().ToIntTimestamp();
+            int remainTime = SpecOptionDict.HeartRecoverTime - (nowTimestamp - GetHeartUseTimestamp());
+            int needRecoverCount = GetMaxHeart() - GetAssetAmount(AssetType.Heart);
+            remainTime += (needRecoverCount - 1) * SpecOptionDict.HeartRecoverTime;
+            return Mathf.Max(0, remainTime);
+        }
+
         public int GetHeartUseTimestamp()
         {
             var heartAsset = GetAsset(AssetType.Heart);

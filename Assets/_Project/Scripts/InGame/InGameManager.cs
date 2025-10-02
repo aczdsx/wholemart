@@ -39,9 +39,6 @@ namespace WholeMart.InGame
                 context.Tutorial.TutorialCamera.GetComponent<Outliner>(),
             };
             
-            TouchManager.AddBlocker(this);
-            SelectableBlockerManager.Instance.AddBlocker(this);
-            
             float aspect = (float)Screen.width / Screen.height;
             float currentHeight = baseAspectWidth / aspect; // 9:20 → 높이를 20으로 정의한 것과 동일
 
@@ -52,6 +49,12 @@ namespace WholeMart.InGame
 
             MainCamera.orthographicSize = newSize;
             context.Tutorial.TutorialCamera.orthographicSize = newSize;
+        }
+        
+        protected void Start()
+        {
+            TouchManager.AddBlocker(this);
+            SelectableBlockerManager.Instance.AddBlocker(this);
         }
 
         protected void OnDestroy()

@@ -29,7 +29,11 @@ public class PopupDeleteAccount : UILayer
         else
         {
             PlayerPrefs.DeleteAll();
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;    
+#else
             Application.Quit();
+#endif
         }
     }
 

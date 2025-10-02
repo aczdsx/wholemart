@@ -96,6 +96,7 @@ namespace WholeMart.InGame
 
             ((IStateMachine)manager).AddNextState<FlowStateInGameStart>();
 
+            SoundManager.StopAll();
             SoundManager.PlayInGameBGM();
         }
 
