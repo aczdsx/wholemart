@@ -8,6 +8,7 @@ using WholeMart;
 using WholeMart.Common;
 using WholeMart.UI;
 
+[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupMileStoneIntro)]
 public class PopupMileStoneIntro : UILayer
 {
     [SerializeField] private TMP_Text txtTime;

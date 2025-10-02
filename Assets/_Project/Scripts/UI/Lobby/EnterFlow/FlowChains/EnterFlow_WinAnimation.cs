@@ -25,6 +25,8 @@ public class EnterFlow_WinAnimation : LobbyEnterFlowBase
         var homePage = lobbyMain.GetPage<LobbyPage_Home>();
         await homePage.PlayCartClearAnimation(cts.Token);
         await homePage.PlayHudWinAnimation(cts.Token);
+        if (cts.IsCancellationRequested)
+            return;
         runNextCallback?.Invoke();
     }
 

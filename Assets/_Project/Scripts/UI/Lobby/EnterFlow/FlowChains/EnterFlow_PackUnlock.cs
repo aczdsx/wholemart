@@ -44,6 +44,8 @@ public class EnterFlow_PackUnlock : LobbyEnterFlowBase
         var spec = SpecDataManager.Instance.GetPackByStage(clearedStage);
         var popup = await SceneUILayerManager.Instance.PushUILayerAsync<PopupPackUnlock>(spec);
         await popup.WaitForExit();
+        if (cts.IsCancellationRequested)
+            return;
         lobbyMain.ReleaseTouchBlockRef();
         runNextCallback?.Invoke();
     }

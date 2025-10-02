@@ -52,6 +52,8 @@ namespace WholeMart.UI
         private LobbyEnterInfo lobbyEnterInfo;
         public LobbyEnterInfo LobbyEnterInfo => lobbyEnterInfo;
         
+        LobbyEnterFlowRunner flowRunner;
+        
         private int touchBlockRefCount = 0;
         public void AddTouchBlockRef()
         {
@@ -127,6 +129,7 @@ namespace WholeMart.UI
         {
             base.OnPreExit();
             TopPanelBar.AttachTo(TopPanelBar.CachedRectTr);
+            flowRunner.Clear();
         }
 
         protected override void OnPostExit()
@@ -271,7 +274,7 @@ namespace WholeMart.UI
                 
         private void RunEnterFlow()
         {
-            var flowRunner = new LobbyEnterFlowRunner();
+            flowRunner = new LobbyEnterFlowRunner();
             flowRunner.AddFlow(new EnterFlow_WinAnimation(this));
             flowRunner.AddFlow(new EnterFlow_BoxReward(this, AssetType.LevelBoxPoint));
             flowRunner.AddFlow(new EnterFlow_BoxReward(this, AssetType.StarBoxPoint));
@@ -281,6 +284,7 @@ namespace WholeMart.UI
             flowRunner.StartRunFlow(() =>
             {
                 GetPage<LobbyPage_Home>().ActivatePlayPointer();
+                flowRunner = null;
             });
         }
     }
