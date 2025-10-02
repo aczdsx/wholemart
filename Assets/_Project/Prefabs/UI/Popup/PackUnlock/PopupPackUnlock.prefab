@@ -14940,7 +14940,8 @@ GameObject:
   m_Component:
   - component: {fileID: 9016512146754703982}
   - component: {fileID: 3878346260349519202}
-  - component: {fileID: 1751456824845524093}
+  - component: {fileID: 8605061495312165533}
+  - component: {fileID: 2906951295956878578}
   m_Layer: 5
   m_Name: PopupPackUnlock
   m_TagString: Untagged
@@ -14992,7 +14993,7 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
---- !u!114 &1751456824845524093
+--- !u!114 &8605061495312165533
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -15001,20 +15002,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 2312610262597299367}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 1
-  m_ReferencePixelsPerUnit: 100
-  m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 1080, y: 1920}
-  m_ScreenMatchMode: 1
-  m_MatchWidthOrHeight: 0
-  m_PhysicalUnit: 3
-  m_FallbackScreenDPI: 96
-  m_DefaultSpriteDPI: 96
-  m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &2906951295956878578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2312610262597299367}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e284234531774d4692282c266d938ee0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseAnimator: {fileID: 0}
+  preloadAddressables: []
+  cellPack: {fileID: 3897203815953286035}
+  txtTitle: {fileID: 5948060721571424391}
 --- !u!1 &2615128872879055565
 GameObject:
   m_ObjectHideFlags: 0
@@ -35423,6 +35434,7 @@ MonoBehaviour:
   isBlockDrag: 0
   useDefaultClickSound: 1
   defaultClickSoundType: 0
+  forceClickable: 0
 --- !u!1 &7318715688726242642
 GameObject:
   m_ObjectHideFlags: 0
@@ -55496,6 +55508,38 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5829793358658230453, guid: 11f3926b94ee0784daeadd4667d2ceba, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5829793358658230453, guid: 11f3926b94ee0784daeadd4667d2ceba, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5829793358658230453, guid: 11f3926b94ee0784daeadd4667d2ceba, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5829793358658230453, guid: 11f3926b94ee0784daeadd4667d2ceba, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6747481376275778408, guid: 11f3926b94ee0784daeadd4667d2ceba, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6747481376275778408, guid: 11f3926b94ee0784daeadd4667d2ceba, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6747481376275778408, guid: 11f3926b94ee0784daeadd4667d2ceba, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6747481376275778408, guid: 11f3926b94ee0784daeadd4667d2ceba, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8476362993866193773, guid: 11f3926b94ee0784daeadd4667d2ceba, type: 3}
       propertyPath: m_text
       value: Pack Name
@@ -55563,6 +55607,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5d839d9103d4d4a8b8830da61d4a8661, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &3897203815953286035 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3404280260908904438, guid: 11f3926b94ee0784daeadd4667d2ceba, type: 3}
+  m_PrefabInstance: {fileID: 1813764159618690149}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2f00ebb2ae4a8fa8fd2d2aa424afc4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!224 &4603423394248724249 stripped

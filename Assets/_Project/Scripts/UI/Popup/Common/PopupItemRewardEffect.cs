@@ -61,7 +61,9 @@ public class PopupItemRewardEffect : UILayer
                 
                 continue;
             }
-            var itemView = Instantiate(itemViewOrigin, CachedRectTr);
+            var itemViewGo = Instantiate(itemViewOrigin.gameObject, CachedRectTr);
+            var itemView = itemViewGo.GetComponent<CellItemViewCommon>();
+            itemViewGo.SetActive(true);
             itemView.SetData(reward, null);
             itemViews.Add(itemView);
             var mover = itemView.GetComponent<UIBezierMover>();
