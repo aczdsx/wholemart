@@ -17,6 +17,7 @@ namespace WholeMart.UI
         [SerializeField] private GameObject goActive;
         [SerializeField] private GameObject goLock;
         [SerializeField] private TMP_Text txtLock;
+        [SerializeField] private BMButton button;
 
         private bool _isRewarding = false;
         private RewardBundle _rewardBundle;
@@ -35,13 +36,12 @@ namespace WholeMart.UI
                 goActive.SetActive(false);
                 goLock.SetActive(true);
                 txtLock.text = "Unlock_Level".Localize(SpecOptionDict.MileStoneUnlockStage);
+                button.interactable = false;
                 return;
             }
-            
             goActive.SetActive(true);
             goLock.SetActive(false);
-            
-            var milestoneData = UserDataManager.Instance.GetMileStoneData();
+            button.interactable = true;
             var currLevel = milestoneData.CurrentLevel;
             var maxLevel = milestoneData.MaxLevel;
             bool isMaxLevel = currLevel >= maxLevel;
@@ -53,16 +53,11 @@ namespace WholeMart.UI
             }
             else
             {
-                
                 var currentMileStone = milestoneData.CurrentMileStone;
                 sliderGauge.SetValue(milestoneData.TrimmedPoint, milestoneData.NeedPoint);
                 cellReward.gameObject.SetActive(true);
                 var reward = currentMileStone.Spec.RewardGroups[0];
                 cellReward.SetData(new RewardData(reward, reward.RewardAmount), null);
-
-                if (!_isRewarding)
-                {
-                }
             }
 
             ticket.Swap(SimpleSwapType.Custom_0 + milestoneData.Season - 1);

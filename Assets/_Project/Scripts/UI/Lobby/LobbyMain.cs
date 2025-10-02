@@ -129,7 +129,7 @@ namespace WholeMart.UI
         {
             base.OnPreExit();
             TopPanelBar.AttachTo(TopPanelBar.CachedRectTr);
-            flowRunner.Clear();
+            flowRunner?.Clear();
         }
 
         protected override void OnPostExit()
