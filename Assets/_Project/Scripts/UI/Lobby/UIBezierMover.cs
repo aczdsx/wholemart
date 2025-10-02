@@ -29,7 +29,6 @@ public class UIBezierMover : MonoBehaviour
     public AnimationCurve curve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
     private RectTransform rectTransform;
-    private Canvas parentCanvas;
     private bool isMoving;
     private float elapsedTime;
     private Vector2 controlPoint;
@@ -38,7 +37,6 @@ public class UIBezierMover : MonoBehaviour
     void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
-        parentCanvas = GetComponentInParent<Canvas>();
 
         // Preload arrival effect
         if (arrivalEffectPrefab != null && rectTransform.parent != null)
@@ -51,10 +49,6 @@ public class UIBezierMover : MonoBehaviour
         _ = Vector2.Lerp(Vector2.zero, Vector2.one, 0.5f);
         _ = CalculateBezierPoint(0.5f, Vector2.zero, Vector2.one * 0.5f, Vector2.one);
         _ = curve.Evaluate(0.5f) * Vector2.one;
-
-        // Force a one-time canvas rebuild
-        if (parentCanvas != null)
-            Canvas.ForceUpdateCanvases();
     }
 
     void Update()

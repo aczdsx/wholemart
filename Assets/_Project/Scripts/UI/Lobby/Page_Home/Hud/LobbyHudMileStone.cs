@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using RabbitDog.UIManagements;
 using RabbitDog.Utility;
 using TMPro;
@@ -21,9 +22,12 @@ namespace WholeMart.UI
 
         private bool _isRewarding = false;
         private RewardBundle _rewardBundle;
+        private UserMileStoneDataContainer _mileStoneData;
+        private CancellationTokenSource _sequenceCts;
 
         private void Awake()
         {
+            _mileStoneData = UserDataManager.Instance.GetMileStoneData();
             RefreshUI();
         }
 
@@ -42,6 +46,12 @@ namespace WholeMart.UI
             goActive.SetActive(true);
             goLock.SetActive(false);
             button.interactable = true;
+
+            _mileStoneData ??= UserDataManager.Instance.GetMileStoneData();
+            var milestoneData = _mileStoneData;
+            if (milestoneData == null)
+                return;
+
             var currLevel = milestoneData.CurrentLevel;
             var maxLevel = milestoneData.MaxLevel;
             bool isMaxLevel = currLevel >= maxLevel;
@@ -83,6 +93,146 @@ namespace WholeMart.UI
         public void OnClick()
         {
             SceneUILayerManager.Instance.PushUILayerAsync<PopupMileStone>().Forget();
+        }
+
+        public override bool IsNeedToShowEnterFlow()
+        {
+            var assetData = UserDataManager.Instance.GetAssetData();
+            var unclaimedPoint = assetData.GetAssetExtraLow(AssetType.LevelBoxPoint);
+            return unclaimedPoint > 0;
+        }
+        
+        public override async Awaitable ShowEnterFlow(CancellationToken token)
+        {
+            await PlayUnclaimedSequenceAsync(token);
+        }
+
+        public async Awaitable PlayUnclaimedSequenceAsync(CancellationToken token = default)
+        {
+            if (_isRewarding)
+                return;
+
+            _mileStoneData ??= UserDataManager.Instance.GetMileStoneData();
+            if (_mileStoneData == null)
+                return;
+
+            if (_mileStoneData.UnclaimedPoint <= 0)
+                return;
+
+            _rewardBundle ??= new RewardBundle();
+            _rewardBundle.rewards.Clear();
+
+            _isRewarding = true;
+            ResetSequenceToken();
+            using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(token, _sequenceCts.Token);
+
+            try
+            {
+                while (_mileStoneData.UnclaimedPoint > 0 && !linkedCts.IsCancellationRequested)
+                {
+                    var currentMileStone = _mileStoneData.CurrentMileStone;
+                    if (currentMileStone == null)
+                    {
+                        _mileStoneData.SubtractUnclaimedPoint(_mileStoneData.UnclaimedPoint);
+                        break;
+                    }
+
+                    var needPoint = _mileStoneData.NeedPoint;
+                    if (needPoint <= 0)
+                    {
+                        if (!_mileStoneData.TryClaimCurrentMileStone(_rewardBundle))
+                            break;
+
+                        RefreshUI();
+                        await Awaitable.NextFrameAsync(linkedCts.Token);
+                        continue;
+                    }
+
+                    var trimmedPoint = _mileStoneData.TrimmedPoint;
+                    var remainToFill = Mathf.Max(needPoint - trimmedPoint, 0);
+                    if (remainToFill <= 0)
+                    {
+                        if (!_mileStoneData.TryClaimCurrentMileStone(_rewardBundle))
+                            break;
+
+                        RefreshUI();
+                        await Awaitable.NextFrameAsync(linkedCts.Token);
+                        continue;
+                    }
+
+                    var consume = Math.Min(remainToFill, _mileStoneData.UnclaimedPoint);
+                    if (consume <= 0)
+                        break;
+
+                    var startValue = trimmedPoint;
+                    var targetValue = Mathf.Min(needPoint, trimmedPoint + consume);
+
+                    _mileStoneData.SubtractUnclaimedPoint(consume);
+
+                    await AnimateGaugeAsync(startValue, targetValue, needPoint, linkedCts.Token);
+
+                    if (Mathf.Approximately(targetValue, needPoint))
+                    {
+                        _mileStoneData.TryClaimCurrentMileStone(_rewardBundle);
+                        RefreshUI();
+                        await Awaitable.NextFrameAsync(linkedCts.Token);
+                    }
+                }
+            }
+            catch (OperationCanceledException)
+            {
+            }
+            finally
+            {
+                _isRewarding = false;
+                RefreshUI();
+                ClearSequenceToken();
+            }
+        }
+
+        private void ResetSequenceToken()
+        {
+            ClearSequenceToken();
+            _sequenceCts = new CancellationTokenSource();
+        }
+
+        private void ClearSequenceToken()
+        {
+            if (_sequenceCts == null)
+                return;
+
+            _sequenceCts.Cancel();
+            _sequenceCts.Dispose();
+            _sequenceCts = null;
+        }
+
+        private async Awaitable AnimateGaugeAsync(float from, float to, float max, CancellationToken token)
+        {
+            if (max <= 0f)
+            {
+                sliderGauge.SetValue(0f, 1f);
+                return;
+            }
+
+            if (Mathf.Approximately(from, to))
+            {
+                sliderGauge.SetValue(to, max);
+                return;
+            }
+
+            var duration = Mathf.Abs(to / max - from / max);
+            var elapsed = 0f;
+
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                var t = Mathf.Clamp01(elapsed / duration);
+                var current = Mathf.Lerp(from, to, t);
+                sliderGauge.SetValue(current, max);
+                await Awaitable.NextFrameAsync(token);
+            }
+
+            sliderGauge.SetValue(to, max);
         }
     }
 }

@@ -2345,13 +2345,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3854509356303502665}
+  - component: {fileID: 7045434100152871750}
   m_Layer: 0
   m_Name: GetCoinPivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &3854509356303502665
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2386,6 +2387,36 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &7045434100152871750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8161622442834166508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 332fe23e84c0ac74ba6b14a6f1485a61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  movers:
+  - {fileID: 5700553224097452401}
+  - {fileID: 4579063630657150253}
+  - {fileID: 3144585446530161079}
+  - {fileID: 1069042755338636115}
+  - {fileID: 5706045912359290397}
+  - {fileID: 4220054087337729686}
+  - {fileID: 4880381956923904256}
+  - {fileID: 2081771028871519418}
+  - {fileID: 4756220817257460204}
+  - {fileID: 5502193493450679490}
+  - {fileID: 3446160231867322348}
+  - {fileID: 3860253166377555798}
+  - {fileID: 1024264710394795300}
+  - {fileID: 2212796522609941926}
+  - {fileID: 8315215192802531023}
+  repeatKey: 107
+  interval: 0.1
 --- !u!1 &8242270653579229577
 GameObject:
   m_ObjectHideFlags: 0
@@ -2543,8 +2574,6 @@ GameObject:
   - component: {fileID: 5967980711241978450}
   - component: {fileID: 6382088422419677880}
   - component: {fileID: 8918235781552781373}
-  - component: {fileID: 6986443885328751935}
-  - component: {fileID: 3946152764943168082}
   m_Layer: 0
   m_Name: Icon_Coin
   m_TagString: Untagged
@@ -2624,59 +2653,6 @@ MonoBehaviour:
   m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
   m_EffectDistance: {x: 0, y: -4}
   m_UseGraphicAlpha: 1
---- !u!223 &6986443885328751935
-Canvas:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8606532687725806909}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_RenderMode: 2
-  m_Camera: {fileID: 0}
-  m_PlaneDistance: 100
-  m_PixelPerfect: 0
-  m_ReceivesEvents: 1
-  m_OverrideSorting: 0
-  m_OverridePixelPerfect: 0
-  m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
-  m_AdditionalShaderChannelsFlag: 0
-  m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
-  m_TargetDisplay: 0
---- !u!114 &3946152764943168082
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8606532687725806909}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 332fe23e84c0ac74ba6b14a6f1485a61, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  movers:
-  - {fileID: 5700553224097452401}
-  - {fileID: 4579063630657150253}
-  - {fileID: 3144585446530161079}
-  - {fileID: 1069042755338636115}
-  - {fileID: 5706045912359290397}
-  - {fileID: 4220054087337729686}
-  - {fileID: 4880381956923904256}
-  - {fileID: 2081771028871519418}
-  - {fileID: 4756220817257460204}
-  - {fileID: 5502193493450679490}
-  - {fileID: 3446160231867322348}
-  - {fileID: 3860253166377555798}
-  - {fileID: 1024264710394795300}
-  - {fileID: 2212796522609941926}
-  - {fileID: 8315215192802531023}
-  repeatKey: 107
-  interval: 0.1
 --- !u!1 &8665530346447247448
 GameObject:
   m_ObjectHideFlags: 0

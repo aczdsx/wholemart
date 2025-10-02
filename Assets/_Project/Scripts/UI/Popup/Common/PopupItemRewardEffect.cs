@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using RabbitDog.UIManagements;
+using TMPro;
 using WholeMart;
 using WholeMart.UI;
 
@@ -23,6 +24,9 @@ public class PopupItemRewardEffect : UILayer
     }
     
     [SerializeField] private UIBezierLauncher bezierLauncher;
+    [SerializeField] private UIBezierLauncher coinLauncher;
+    [SerializeField] private UIBezierMover coinMoverOrigin;
+    [SerializeField] private TMP_Text coinText;
     [SerializeField] private RectTransform srcPositionRoot;
     [SerializeField] private float radius;
     [SerializeField] private CellItemViewCommon itemViewOrigin;

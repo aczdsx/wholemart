@@ -187,5 +187,32 @@ namespace WholeMart
             data._isShowIntro = true;
             isDirty = true;
         }
+
+        internal bool TryClaimCurrentMileStone(RewardBundle rewardBundle = null)
+        {
+            var currentMileStone = CurrentMileStone;
+            if (currentMileStone == null)
+                return false;
+
+            if (!currentMileStone.CanReward(Point))
+                return false;
+
+            currentMileStone._isRewarded = true;
+            isDirty = true;
+
+            var rewards = currentMileStone.Spec?.RewardGroups;
+            if (rewards != null)
+            {
+                var assetData = UserDataManager.Instance.GetAssetData();
+                for (var i = 0; i < rewards.Count; i++)
+                {
+                    var reward = rewards[i];
+                    assetData.AddReward(reward);
+                    rewardBundle?.Add(reward, reward.RewardAmount);
+                }
+            }
+
+            return true;
+        }
     }
 }

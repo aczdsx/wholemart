@@ -5,7 +5,6 @@ using RabbitDog.Utility;
 using UnityEngine;
 using UnityEngine.UI;
 
-[RequireComponent(typeof(Canvas))]
 public class UIBezierLauncher : MonoBehaviour
 {
     [Header("Movers to Launch (Assign your UIBezierMover components)")]
