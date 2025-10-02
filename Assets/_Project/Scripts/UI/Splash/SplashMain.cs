@@ -28,12 +28,10 @@ public class SplashMain : UILayer
     private async Awaitable EnterAsync()
     {
         await Awaitable.NextFrameAsync();
-        await SceneTransition.FadeOutAsync();
+        SceneTransition.FadeOutAsync().Forget();
  
-        var handle = audioControllerRef.InstantiateAsync();
-        var audioController = await handle.WaitUntilDone();
-        audioController.name = "AudioController";
-        DontDestroyOnLoad(audioController);
+        var audioControllerLoadingHandle = audioControllerRef.InstantiateAsync();
+        TimerManager.Instance.Initialize(new TimerDataSourceImpl());
         SpecDataManager.Instance.LoadFromResource();
         UserDataManager.Instance.Initialize();
 
@@ -48,12 +46,11 @@ public class SplashMain : UILayer
 
         // 앱이벤트
         LogManager.progress(0);
-
         LogManager.LOGIN();
+
         var handles = new List<Awaitable>();
         handles.Add(LocalizationManager.Instance.Initialize("Localization"));
         handles.Add(AlertMessageManager.Instance.Initialize());
-        TimerManager.Instance.Initialize(new TimerDataSourceImpl());
         
         //AppsFlyer 초기화
         AppsflyerManager.Instance.AppsflyerInit();
@@ -89,9 +86,11 @@ public class SplashMain : UILayer
         {
             await handles[i];
         }
-        
         await TopPanelSingleUseHelper.Instance.Initialize("Prefabs/UI/Common/TopPanelBar/TopPanelContainer.prefab");
         await iapTask;
+        var audioController = await audioControllerLoadingHandle.WaitUntilDone();
+        audioController.name = "AudioController";
+        DontDestroyOnLoad(audioController);
 
         if (stageData.NextStage < 3)
         {
