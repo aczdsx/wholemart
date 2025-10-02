@@ -12,7 +12,10 @@ public partial class TimerData
 
 public class TimerDataSourceImpl : Preference<TimerType, TimerData>, ITimerDataSource
 {
-    public TimerDataSourceImpl() : base(PreferenceGetterSetter.Default) { }
+    public TimerDataSourceImpl() : base(PreferenceGetterSetter.Default)
+    {
+        base.Load();
+    }
 
     public bool GetTimer(TimerType type, out DateTime startTime, out DateTime endTime)
     {
@@ -21,12 +24,12 @@ public class TimerDataSourceImpl : Preference<TimerType, TimerData>, ITimerDataS
         {
             startTime = DateTime.MinValue;
             endTime = DateTime.MinValue;
-            return true;
+            return false;
         }
         
         startTime = timerData.StartTimeUnix.ToDateTime();
         endTime = timerData.EndTimeUnix.ToDateTime();
-        return false;
+        return true;
     }
 
     public void SaveTimer(TimerType type, DateTime startTime, DateTime endTime)
