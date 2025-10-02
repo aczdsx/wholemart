@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Cysharp.Text;
-using DG.Tweening;
+using PrimeTween;
+using R3;
 using SRF;
 using TMPro;
 using UnityEngine;
@@ -12,8 +13,6 @@ using UnityEngine.Timeline;
 using Random = UnityEngine.Random;
 using WholeMart.Common;
 using WholeMart.InGame.Prop;
-using Ease = PrimeTween.Ease;
-using Tween = PrimeTween.Tween;
 
 namespace WholeMart.UI
 {
@@ -22,6 +21,23 @@ namespace WholeMart.UI
     {
         Cart_Eat,
         Cart_Touch
+    }
+    
+    public class TweenDisposer : IDisposable
+    {
+        private Tween tween;
+        public TweenDisposer(Tween tween)
+        {
+            this.tween = tween;
+        }
+
+        public void Dispose()
+        {
+            if (tween.isAlive)
+            {
+                tween.Stop();
+            }
+        }
     }
 
     public class Cart : MonoBehaviour
@@ -42,15 +58,18 @@ namespace WholeMart.UI
         [SerializeField] private AnimationEventHandler animationEventHandler;
 
         private bool _isClearAnimationRunning = false;
+        private DisposableBag _disposableBag;
 
         private void Awake()
         {
             animationEventHandler.OnEvent += OnAnimationTriggerFired;
+            _disposableBag.Clear();
         }
 
         private void OnDestroy()
         {
             animationEventHandler.OnEvent -= OnAnimationTriggerFired;
+            _disposableBag.Dispose();
         }
 
         public void OnCartTouched()
@@ -206,19 +225,17 @@ namespace WholeMart.UI
                     Random.Range(destBounds.min.z, destBounds.max.z));
                 // 균일 간격으로 떨어지도록 딜레이 설정 (0 ~ maxDelay)
                 var delay = i * interval;
-                var seq = DOTween.Sequence();
-                seq.SetDelay(delay);
-                Tween.PositionX(prop.transform, destPos.x, propDropTime, Ease.Linear, startDelay: delay);
-                Tween.PositionY(prop.transform, destPos.y, propDropTime, Ease.InQuad, startDelay: delay);
-                Tween.PositionZ(prop.transform, destPos.z, propDropTime, Ease.Linear, startDelay: delay);
+                _disposableBag.Add(new TweenDisposer(Tween.PositionX(prop.transform, destPos.x, propDropTime, Ease.Linear, startDelay: delay)));
+                _disposableBag.Add(new TweenDisposer(Tween.PositionY(prop.transform, destPos.y, propDropTime, Ease.InQuad, startDelay: delay)));
+                _disposableBag.Add(new TweenDisposer(Tween.PositionZ(prop.transform, destPos.z, propDropTime, Ease.Linear, startDelay: delay)));
                 var rot = Quaternion.Euler(new Vector3(Random.Range(180, 360), Random.Range(180, 360), 0));
-                Tween.RotationAtSpeed(prop.transform, rot, propDropTime, Ease.Linear, startDelay: delay);
+                _disposableBag.Add(new TweenDisposer(Tween.RotationAtSpeed(prop.transform, rot, propDropTime, Ease.Linear, startDelay: delay)));
                 var scale = prop.transform.localScale;
-                Tween.Scale(prop.transform, scale * 0.5f, propDropTime, Ease.OutCirc, startDelay: delay).OnComplete(prop, p =>
+                _disposableBag.Add(new TweenDisposer(Tween.Scale(prop.transform, scale * 0.5f, propDropTime, Ease.OutCirc, startDelay: delay).OnComplete(prop, p =>
                 {
                     HapticPatternsHelper.PlaySoftHaptic();
                     Destroy(p.gameObject);
-                });
+                })));
             }
 
             await Awaitable.WaitForSecondsAsync(propDropTime, token);

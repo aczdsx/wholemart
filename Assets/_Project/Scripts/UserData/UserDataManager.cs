@@ -13,7 +13,7 @@ namespace WholeMart
         
         public void Initialize()
         {
-            LoadAllDatas().Forget();
+            LoadAllDatas();
         }
         
         protected override void OnDestroy()
@@ -26,7 +26,7 @@ namespace WholeMart
             _userDataMap.Clear();
         }
         
-        private async Awaitable LoadAllDatas()
+        private void LoadAllDatas()
         {
             _userDataMap.Add(typeof(UserBasicDataContainer), new UserBasicDataContainer());
             _userDataMap.Add(typeof(UserAssetDataContainer), new UserAssetDataContainer());
@@ -37,7 +37,6 @@ namespace WholeMart
             foreach (var container in _userDataMap.Values)
             {
                 container.InitData();
-                await Awaitable.NextFrameAsync();
             }
 
             var stageData = GetStageData();
@@ -49,11 +48,11 @@ namespace WholeMart
                     GetAssetData().UseAsset(AssetType.Heart, 1);
                 }
                 stageData.FailStage();
-                stageData.ResetFailStackCountThisSession();
                 GetBasicData().ResetWinStreak();
                 AppEventHelper.SendAppEventStageEndForceQuit();
             }
 
+            stageData.ResetFailStackCountThisSession();
         }
         
         private void LateUpdate()

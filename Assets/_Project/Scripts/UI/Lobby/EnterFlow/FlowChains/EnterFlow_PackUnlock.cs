@@ -23,7 +23,7 @@ public class EnterFlow_PackUnlock : LobbyEnterFlowBase
 
     public override bool IsRunnable()
     {
-        if (lobbyMain.LobbyEnterInfo.enterState != LobbyEnterInfo.EnterState.Win)
+        if (lobbyMain.LobbyEnterInfo?.enterState != LobbyEnterInfo.EnterState.Win)
             return false;
 
         var clearedStage = UserDataManager.Instance.GetStageData().ClearedStage;

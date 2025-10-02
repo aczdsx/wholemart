@@ -357,6 +357,7 @@ MonoBehaviour:
   - {fileID: 114695727055539661}
   - {fileID: 7623358902449242991}
   - {fileID: 4121997808069281364}
+  playButton: {fileID: 2474076078289185578}
 --- !u!114 &6241941527979208794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -610,6 +611,7 @@ MonoBehaviour:
   isBlockDrag: 0
   useDefaultClickSound: 1
   defaultClickSoundType: 0
+  forceClickable: 0
 --- !u!1 &6751191734202175058
 GameObject:
   m_ObjectHideFlags: 0
@@ -1359,6 +1361,34 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1762197419664697131}
     m_Modifications:
+    - target: {fileID: 515055607220804498, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 515055607220804498, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 515055607220804498, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 4121997808069281364}
+    - target: {fileID: 515055607220804498, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 515055607220804498, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 515055607220804498, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: WholeMart.UI.LobbyHudMileStone, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 515055607220804498, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 595764134388594812, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -1538,6 +1568,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1740248277314329888, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
   m_PrefabInstance: {fileID: 2201672085794103251}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1848781799365182529 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 515055607220804498, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
+  m_PrefabInstance: {fileID: 2201672085794103251}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6756934339520775783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87e3efb269f94e28b93f4e785a2adbd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &4493785815940516544 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2364613534290302227, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}
@@ -1614,6 +1655,7 @@ MonoBehaviour:
   goActive: {fileID: 6735526541839480121}
   goLock: {fileID: 480604840576729843}
   txtLock: {fileID: 6259027131942498959}
+  button: {fileID: 1848781799365182529}
 --- !u!114 &7846320239958183740 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8245620013492130031, guid: bba19ed8c5253b04194e237be635fe1b, type: 3}

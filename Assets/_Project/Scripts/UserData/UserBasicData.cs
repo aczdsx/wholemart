@@ -1,4 +1,5 @@
 using MemoryPack;
+using UnityEngine;
 
 namespace WholeMart
 {
@@ -61,7 +62,23 @@ namespace WholeMart
         public long LastLoginTimeSec => data._lastLoginTimeSec;
         public long LastWeeklyResetTimeSec => data._lastWeeklyResetTimeSec;
         public long LastMonthlyResetTimeSec => data._lastMonthlyResetTimeSec;
-        public long TotalPlaySec => data._totalPlaySec;
+        
+        public long TotalPlaySec
+        {
+            get
+            {
+                var currentTimeSec = TimeSystem.Instance.CurrentUnixTimestamp;
+                var diff = currentTimeSec - data._lastSessionSec;
+                if (diff < 1)
+                    return data._totalPlaySec;
+
+                data._totalPlaySec += diff;
+                data._lastSessionSec = currentTimeSec;
+                isDirty = true;
+                return data._totalPlaySec;
+            }
+        }
+
         public long LastLogInAppEventSendTimeSec => data._lastLogInAppEventSendTimeSec;
         public int TotalSessionCount => data._totalSessionCount;
         public int DailyVisitCount => data._dailyVisitCount;
@@ -103,9 +120,6 @@ namespace WholeMart
             {
                 data._appFirstDay = TimeSystem.Instance.CurrentUnixTimestamp;
             }
-    
-            TimeSystem.OnSecond += AddTotalPlaySec;
-
         }
 
         public void CreateData()
@@ -268,13 +282,6 @@ namespace WholeMart
         internal void SetLastMonthlyResetTimeSec(long lastMonthlyResetTimeSec)
         {
             data._lastMonthlyResetTimeSec = lastMonthlyResetTimeSec;
-            isDirty = true;
-        }
-
-        internal void AddTotalPlaySec()
-        {
-            data._totalPlaySec++;
-            data._lastSessionSec = TimeSystem.Instance.CurrentUnixTimestamp;
             isDirty = true;
         }
 
