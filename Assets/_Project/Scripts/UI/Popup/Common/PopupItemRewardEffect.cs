@@ -145,7 +145,15 @@ public class PopupItemRewardEffect : UILayer
             if (!isCoinChecked && coinLauncher.movers[i] != null && !coinLauncher.movers[i].IsMoving)
             {
                 isCoinChecked = true;
-                UserDataManager.Instance.GetAssetData().SetExtra(AssetType.Coin, 0);
+                var coinAmount = 0;
+                foreach (var (reward, _, _) in effectData.dataList)
+                {
+                    if (reward.Reward.RewardType == RewardType.Asset && (AssetType)reward.Reward.RewardId == AssetType.Coin)
+                    {
+                        coinAmount += (int)reward.Amount;
+                    }
+                }
+                UserDataManager.Instance.GetAssetData().DecreaseExtra(AssetType.Coin, coinAmount);
             }
         }
         

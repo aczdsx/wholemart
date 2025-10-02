@@ -181,7 +181,7 @@ namespace WholeMart
         public void DecreaseExtra(AssetType assetType, int amount)
         {
             var asset = GetAsset(assetType);
-            asset.Extra = amount;
+            asset.Extra -= amount;
             isDirty = true;
             OnAssetDataChanged?.Invoke(assetType);
         }
