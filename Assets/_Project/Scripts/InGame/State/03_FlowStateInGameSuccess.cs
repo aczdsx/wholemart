@@ -21,7 +21,7 @@ namespace WholeMart.InGame.State
 
         public async Awaitable StateStartAsync()
         { 
-            await Awaitable.WaitForSecondsAsync(2f);
+            await Awaitable.WaitForSecondsAsync(2.5f);
             InGameSnapshotStorage.Delete(_context.CurrentLevel);
             SceneUILayerManager.Instance.PushUILayerAsync<PopupLevelClear>(_context).Forget();
         }

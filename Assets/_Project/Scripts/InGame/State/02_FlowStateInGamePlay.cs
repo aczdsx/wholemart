@@ -70,11 +70,19 @@ namespace WholeMart.InGame.State
 
         private bool CheckWinCondition()
         {
-            for (int i = 0; i < _context.Missions.Count; i++)
+            for (var i = 0; i < _context.AllProps.Count; i++)
             {
-                InGameMission mission = _context.Missions[i];
-                if (!mission.IsComplete)
+                var prop = _context.AllProps[i];
+                if (!prop.IsMissionProp)
+                    continue;
+                
+                if (prop.IsDestroyed)
+                    continue;
+                
+                if (prop.IsInField)
+                {
                     return false;
+                }
             }
 
             return true;

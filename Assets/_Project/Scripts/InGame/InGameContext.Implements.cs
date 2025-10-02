@@ -582,6 +582,20 @@ namespace WholeMart.InGame
         public bool GetMissionProps(List<InGameNormalProp> ret)
         {
             ret.Clear();
+            
+            var hasIncompleteMission = false;
+            foreach (var m in missions)
+            {
+                if (!m.IsComplete)
+                {
+                    hasIncompleteMission = true;
+                    break;
+                }
+            }
+
+            if (!hasIncompleteMission)
+                return false;
+            
             var index = 0;
             while (true)
             {
