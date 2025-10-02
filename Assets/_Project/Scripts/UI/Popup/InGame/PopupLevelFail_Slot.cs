@@ -8,7 +8,7 @@ namespace WholeMart.UI
     public class PopupLevelFail_Slot : PopupLevelFail
     {
         [SerializeField] private RectTransform outOfSlotHighlight;
-        [SerializeField] private GameObject outOfSlotGuide;
+        [SerializeField] private GameObject firstTimeGuide;
 
         protected override void OnPreEnter(object param)
         {
@@ -19,6 +19,9 @@ namespace WholeMart.UI
             var x = screenPos.x * parentRect.rect.width / Screen.width;
             var y = screenPos.y * parentRect.rect.height / Screen.height;
             outOfSlotHighlight.anchoredPosition = new Vector2(x, y);
+                
+            var basicData = UserDataManager.Instance.GetBasicData();
+            firstTimeGuide.SetActive(basicData.ExtraTryCount == 0);
         }
     }
 }

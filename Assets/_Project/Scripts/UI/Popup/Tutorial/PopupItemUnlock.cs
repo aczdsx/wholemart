@@ -1,5 +1,6 @@
 using RabbitDog;
 using RabbitDog.UIManagements;
+using RabbitDog.Utility;
 using TMPro;
 using UnityEngine;
 
@@ -18,10 +19,9 @@ namespace WholeMart.UI
         {
             base.OnPreEnter(param);
             assetType = (AssetType)param;
-            icon.SetSprite(assetType.GetSpriteName());
+            icon.SetSprite(assetType.GetSpriteName()).Forget();
             if (itemDesc1)
-                itemDesc1.text = LocalizationManager.Instance.GetString("Popup_ItemUnlock_Desc1",
-                    assetType.GetLocalizedName());
+                itemDesc1.text = assetType.GetLocalizedName();
             if (itemDesc2)
                 itemDesc2.text = LocalizationManager.Instance.GetString($"Asset_Desc_{assetType}");
         }

@@ -54,6 +54,7 @@ namespace WholeMart.UI
             var basicData = UserDataManager.Instance.GetBasicData();
             if (basicData.ExtraTryCount == 0)
             {
+                basicData.AddExtraTryCount();
                 popupData.closeCallback?.Invoke(true, false);
                 popupData.context.SendAppEventContinue(popupData.failType, 0);
                 CloseThisUILayer();
