@@ -1,7 +1,10 @@
 using System;
 using Cysharp.Text;
+using RabbitDog.UIManagements;
+using RabbitDog.Utility;
 using UnityEngine;
 using WholeMart;
+using WholeMart.UI;
 
 public class TopPanel_Coin : TopPanelBase
 {
@@ -32,7 +35,15 @@ public class TopPanel_Coin : TopPanelBase
     
     public void OnClick()
     {
-        
+        var lobbyMain = SceneUILayerManager.Instance.GetUILayer<LobbyMain>();
+        if (lobbyMain == null)
+        {
+            SceneUILayerManager.Instance.PushUILayerAsync<PopupShop>().Forget();
+        }
+        else
+        {
+            lobbyMain.GoTo(LobbyPageType.Shop);
+        }
     }
 
     private void Update()

@@ -95,6 +95,8 @@ namespace WholeMart.InGame
             await SceneTransition.FadeOutAsync();
 
             ((IStateMachine)manager).AddNextState<FlowStateInGameStart>();
+
+            SoundManager.PlayInGameBGM();
         }
 
         // public async Awaitable<bool> StartSceneFromSnapshot(InGameSnapshot snapshot)
@@ -177,8 +179,8 @@ namespace WholeMart.InGame
             var milestoneData = UserDataManager.Instance.GetMileStoneData();
             milestoneData.AddPoint(context.TicketGatheredCount);
             var basicData = UserDataManager.Instance.GetBasicData();
-            var stageId = context.EnterInfo.StageInfo.StageId;
-            if (stageId >= SpecOptionDict.LockStageWinningStreak)
+            var nextStageId = stageData.NextStage;
+            if (nextStageId >= SpecOptionDict.LockStageWinningStreak)
             {
                 basicData.AddWinStreak();
             }

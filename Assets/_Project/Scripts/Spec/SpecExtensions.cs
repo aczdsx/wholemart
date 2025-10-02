@@ -191,7 +191,7 @@ namespace WholeMart
         
         public static string GetLocalizedName(this AssetType assetType)
         {
-            return LocalizationManager.Instance.GetString(ZString.Format("AssetName_{0}", assetType));
+            return LocalizationManager.Instance.GetString(ZString.Format("ItemName_{0}", assetType));
         }
         
         public static string GetSpriteName(this AssetType assetType)
