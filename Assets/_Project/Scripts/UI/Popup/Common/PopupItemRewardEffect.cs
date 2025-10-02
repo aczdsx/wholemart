@@ -4,7 +4,7 @@ using RabbitDog.UIManagements;
 using WholeMart;
 using WholeMart.UI;
 
-[RegisterUILayer(UILayerType.Popup, UILayerAddressConstants.PopupPurchaseResult)]
+[RegisterUILayer(UILayerType.Overlay, UILayerAddressConstants.PopupItemRewardEffect)]
 public class PopupItemRewardEffect : UILayer
 {
     public class PopupItemRewardEffectParam
@@ -42,7 +42,6 @@ public class PopupItemRewardEffect : UILayer
         {
             playButton = lobbyMain.GetPage<LobbyPage_Home>().PlayButton;
             hasPlayButton = playButton.gameObject.activeInHierarchy;
-            
         }
 
         var coinPanel = TopPanelSingleUseHelper.Instance.GetPanel(TopPanelType.Coin);
@@ -57,7 +56,7 @@ public class PopupItemRewardEffect : UILayer
             if (reward.Reward.RewardType != RewardType.Asset)
                 continue;
             var assetType = (AssetType)reward.Reward.RewardId;
-            if (assetType == AssetType.Coin)
+            if (assetType == AssetType.Coin && hasCoinPanel)
             {
                 
                 continue;
@@ -80,6 +79,10 @@ public class PopupItemRewardEffect : UILayer
             if (assetType is AssetType.Heart or AssetType.InfiniteHeart)
             {
                 mover.endPoint = hasHeartPanel ? heartPanel.CachedRectTr.position : mover.startPoint;
+            }
+            else if (assetType is AssetType.Coin)
+            {
+                mover.endPoint = mover.startPoint;
             }
             else
             {
