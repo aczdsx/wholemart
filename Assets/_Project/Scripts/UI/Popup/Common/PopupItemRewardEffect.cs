@@ -80,7 +80,7 @@ public class PopupItemRewardEffect : UILayer
                         data.srcPos = coinMoverOrigin.CachedTr.position;
                     }
                     coinMover.startPoint = data.srcPos;
-                    coinMover.endPoint = coinPanel.CachedRectTr.position;
+                    coinMover.endPoint = coinPanel.Icon.transform.position;
                     coinLauncher.movers.Add(coinMover);
                 }
                 coinText.SetTextFormat("+{0}", reward.Amount);
@@ -112,7 +112,7 @@ public class PopupItemRewardEffect : UILayer
             
             if (assetType is AssetType.Heart or AssetType.InfiniteHeart)
             {
-                mover.endPoint = hasHeartPanel ? heartPanel.CachedRectTr.position : mover.startPoint;
+                mover.endPoint = hasHeartPanel ? heartPanel.Icon.transform.position : mover.startPoint;
             }
             else if (assetType is AssetType.Coin)
             {
