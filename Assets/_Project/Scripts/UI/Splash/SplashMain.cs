@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using CookApps.AnalyticsLite;
+using CookApps.BadWordFilter;
 using RabbitDog;
 using UnityEngine;
 using RabbitDog.UIManagements;
@@ -35,6 +36,9 @@ public class SplashMain : UILayer
         DontDestroyOnLoad(audioController);
         SpecDataManager.Instance.LoadFromResource();
         UserDataManager.Instance.Initialize();
+
+        LocalNotificationManager.Initialize();
+        LocalNotificationManager.RequestPermission();
         
         // 앱이벤트 UID 세팅
         CAppEventLite.UID = (long)SystemInfo.deviceUniqueIdentifier.djb2Hash();
@@ -72,7 +76,6 @@ public class SplashMain : UILayer
         var iapTask = CookAppsIapWrapper.Instance.Initialize(items, null);
 
         handles.Add(AtlasManager.Instance.Initialize("Data/AtlasManager.asset"));
-        handles.Add(TopPanelSingleUseHelper.Instance.Initialize("Prefabs/UI/Common/TopPanelBar/TopPanelContainer.prefab"));
         
         UserDataManager.Instance.GetBasicData().CheckSendRetentionEvent();
 #if __DEV && __SRD
@@ -86,7 +89,8 @@ public class SplashMain : UILayer
         {
             await handles[i];
         }
-
+        
+        await TopPanelSingleUseHelper.Instance.Initialize("Prefabs/UI/Common/TopPanelBar/TopPanelContainer.prefab");
         await iapTask;
 
         if (stageData.NextStage < 3)

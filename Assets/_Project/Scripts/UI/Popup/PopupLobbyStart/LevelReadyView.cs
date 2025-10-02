@@ -158,6 +158,8 @@ namespace WholeMart.UI
 
         public void OnClickGuide()
         {
+            if (UserDataManager.Instance.GetStageData().NextStage < SpecOptionDict.LockStageWinningStreak)
+                return;
             SceneUILayerManager.Instance.PushUILayerAsync<PopupWinningStreakInfo>().Forget();
         }
     }

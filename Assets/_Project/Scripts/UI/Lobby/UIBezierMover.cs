@@ -3,8 +3,8 @@ using UnityEngine;
 public class UIBezierMover : MonoBehaviour
 {
     [Header("UI Bezier Movement")]
-    public RectTransform startPoint;
-    public RectTransform endPoint;
+    public Vector3 startPoint;
+    public Vector3 endPoint;
 
     [Header("Bezier Curve Controls")]
     [Range(0f, 1f)]
@@ -68,14 +68,11 @@ public class UIBezierMover : MonoBehaviour
     /// </summary>
     public void StartMovement()
     {
-        if (startPoint == null || endPoint == null)
-            return;
-
         elapsedTime = 0f;
-        rectTransform.position = startPoint.position;
+        rectTransform.position = startPoint;
         rectTransform.localScale = startScale;
 
-        Vector2 midPoint = Vector2.Lerp(startPoint.position, endPoint.position, controlPointOffsetRatio);
+        Vector2 midPoint = Vector2.Lerp(startPoint, endPoint, controlPointOffsetRatio);
         float offsetX = GenerateOffset(controlPointOffsetMin.x, controlPointOffsetMax.x, controlPointDeadZone.x);
         float offsetY = GenerateOffset(controlPointOffsetMin.y, controlPointOffsetMax.y, controlPointDeadZone.y);
         controlPoint = midPoint + new Vector2(offsetX, offsetY);
@@ -89,7 +86,7 @@ public class UIBezierMover : MonoBehaviour
         float ct = curve.Evaluate(t);
 
         // Update position and scale
-        rectTransform.position = CalculateBezierPoint(ct, startPoint.position, controlPoint, endPoint.position);
+        rectTransform.position = CalculateBezierPoint(ct, startPoint, controlPoint, endPoint);
         rectTransform.localScale = Vector3.Lerp(startScale, endScale, t);
 
         if (t >= 1f)
@@ -99,7 +96,7 @@ public class UIBezierMover : MonoBehaviour
             {
                 RectTransform effRt = pooledEffect.GetComponent<RectTransform>();
                 if (effRt != null)
-                    effRt.position = endPoint.position;
+                    effRt.position = endPoint;
                 pooledEffect.SetActive(true);
             }
             Destroy(gameObject);

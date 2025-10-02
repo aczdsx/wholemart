@@ -30,6 +30,7 @@ namespace WholeMart
         public const string PopupPauseExit = "Prefabs/UI/Popup/PauseExit/PopupPause_Exit.prefab"; // PopupPauseExit (Prefab: PopupPause_Exit)
         public const string PopupPurchaseResult = "Prefabs/UI/Popup/Common/PopupPurchaseResult.prefab"; // PopupPurchaseResult (Prefab: PopupPurchaseResult)
         public const string PopupSetting = "Prefabs/UI/Popup/LobbySetting/PopupLobbySetting.prefab"; // PopupSetting (Prefab: PopupLobbySetting)
+        public const string PopupShop = "Prefabs/UI/Popup/Shop/PopupShop.prefab"; // PopupShop (Prefab: PopupShop)
         public const string PopupStarBox = "Prefabs/UI/Popup/Lobby_LevelChest/PopupStarChest.prefab"; // PopupStarBox (Prefab: PopupStarChest)
         public const string PopupStarBoxReward = "Prefabs/UI/Popup/Lobby_LevelChest/PopupStarChestOpen.prefab"; // PopupStarBoxReward (Prefab: PopupStarChestOpen)
         public const string PopupTutorialOrder = "Prefabs/UI/Popup/Tutorial/PopupTutorial_Order.prefab"; // PopupTutorialOrder (Prefab: PopupTutorial_Order)

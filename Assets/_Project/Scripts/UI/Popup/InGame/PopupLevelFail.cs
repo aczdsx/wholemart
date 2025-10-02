@@ -38,6 +38,7 @@ namespace WholeMart.UI
             step2View.gameObject.SetActive(false);
             var basicData = UserDataManager.Instance.GetBasicData();
             goFree.SetActive(basicData.ExtraTryCount == 0);
+            TopPanelBar.AddToUILayer(this, TopPanelType.Coin, TopPanelType.Heart).Forget();
         }
 
         protected override void OnPostExit()
@@ -45,6 +46,8 @@ namespace WholeMart.UI
             base.OnPostExit();
             popupData = null;
         }
+
+        protected override void OnBackButton(ref bool offPrevUI) { }
 
         /// <summary>
         /// 골드 소모 후 이어하기

@@ -17,8 +17,11 @@ namespace WholeMart.UI
         [SerializeField] private LobbyPreview preview;
         [SerializeField] private GameObject goPlayPointer;
         [SerializeField] private LobbyHudBase[] huds;
+        [SerializeField] private RectTransform playButton;
 
         private Cart cart;
+
+        public RectTransform PlayButton => playButton;
 
         private void Awake()
         {

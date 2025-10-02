@@ -47,7 +47,7 @@ namespace WholeMart.Common
             if (heart >= assetData.GetMaxHeart())
             {
                 // heart is full
-                heartTimer.text = "Full";
+                heartTimer.text = "LobbyHome_Heart_Full".Localize();
                 return CurrentHeartState.Full;
             }
 

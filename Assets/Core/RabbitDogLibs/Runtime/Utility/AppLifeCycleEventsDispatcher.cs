@@ -6,6 +6,7 @@ namespace RabbitDog.Utility
     {
         public static event Action OnQuit;
         public static event Action OnPause;
+        public static event Action OnResume;
         public static event Action OnFocus;
 
         private void Awake()
@@ -18,6 +19,10 @@ namespace RabbitDog.Utility
             if (pauseStatus)
             {
                 OnPause?.Invoke();
+            }
+            else
+            {
+                OnResume?.Invoke();
             }
         }
 

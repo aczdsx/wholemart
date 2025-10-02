@@ -31,6 +31,7 @@ public static class SettingOptions
         set
         {
             PlayerPrefs.SetInt("BGM", value ? 1 : 0);
+            SoundManager.Instance.SetBGMVolume(IsBGM ? 1f : 0f);
             IsBGM = value;
         }
     }
@@ -41,6 +42,7 @@ public static class SettingOptions
         set
         {
             PlayerPrefs.SetInt("SFX", value ? 1 : 0);
+            SoundManager.Instance.SetSFXVolume(IsSFX ? 1f : 0f);
             IsSFX = value;
         }
     }
