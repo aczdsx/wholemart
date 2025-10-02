@@ -21,6 +21,7 @@ public class PopupHeartBuy : UILayer
     {
         base.OnPreEnter(param);
         UpdateView();
+        TopPanelBar.AddToUILayer(this, TopPanelType.Coin).Forget();
     }
 
     public void OnClickBuy()
