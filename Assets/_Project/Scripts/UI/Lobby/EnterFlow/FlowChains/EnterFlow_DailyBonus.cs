@@ -29,7 +29,7 @@ public class EnterFlow_DailyBonus : LobbyEnterFlowBase
         
         var assetData = UserDataManager.Instance.GetAssetData();
         var nextReceiveTime = assetData.GetAssetExtra(AssetType.Attendance);
-        var canReceive = nextReceiveTime < TimeSystem.Instance.TodayUtc10.ToIntTimestamp();
+        var canReceive = nextReceiveTime < TimeSystem.Instance.CurrentTimeUtc10.ToIntTimestamp();
         return canReceive;
     }
     

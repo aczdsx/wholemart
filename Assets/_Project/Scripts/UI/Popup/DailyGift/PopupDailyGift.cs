@@ -16,7 +16,7 @@ namespace WholeMart.UI
             base.OnPreEnter(param);
             var assetData = UserDataManager.Instance.GetAssetData();
             var nextReceiveTime = assetData.GetAssetExtra(AssetType.Attendance);
-            var canReceive = nextReceiveTime < TimeSystem.Instance.TodayUtc10.ToIntTimestamp();
+            var canReceive = nextReceiveTime < TimeSystem.Instance.CurrentTimeUtc10.ToIntTimestamp();
             if (canReceive)
             {
                 _buttonClose.gameObject.SetActive(false);
@@ -28,7 +28,7 @@ namespace WholeMart.UI
             // 보상을 받을 수 있는 상태면 닫지 않음
             var assetData = UserDataManager.Instance.GetAssetData();
             var nextReceiveTime = assetData.GetAssetExtra(AssetType.Attendance);
-            var canReceive = nextReceiveTime < TimeSystem.Instance.TodayUtc10.ToIntTimestamp();
+            var canReceive = nextReceiveTime < TimeSystem.Instance.CurrentTimeUtc10.ToIntTimestamp();
             if (canReceive)
                 return;
             
