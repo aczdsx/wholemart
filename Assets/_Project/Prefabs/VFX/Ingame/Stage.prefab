@@ -1894,7 +1894,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 145133484934401636}
-  animationEventHandler: {fileID: 5365208532188838584}
   launchEffectTransform: {fileID: 7796432837860993109}
   assetType: 6
   effectPrefabs: []
@@ -5278,7 +5277,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 1573003095280068434}
-  animationEventHandler: {fileID: 1073433705257723979}
   launchEffectTransform: {fileID: 3086330304281071114}
   assetType: 5
   effectPrefabs:
@@ -5396,7 +5394,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 4592747805368114182}
-  animationEventHandler: {fileID: 372339919841757692}
   launchEffectTransform: {fileID: 6098856240588020683}
   assetType: 8
   effectPrefabs:
@@ -7040,7 +7037,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 8861279225552870203}
-  animationEventHandler: {fileID: 6168040059359198009}
   launchEffectTransform: {fileID: 0}
   assetType: 7
   effectPrefabs:
@@ -7100,6 +7096,30 @@ PrefabInstance:
     - target: {fileID: 122542946541329733, guid: 67bca8d37924cc7458cc4507658ccf88, type: 3}
       propertyPath: m_Layer
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 245226828475211121, guid: 67bca8d37924cc7458cc4507658ccf88, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 245226828475211121, guid: 67bca8d37924cc7458cc4507658ccf88, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 800598118029070504}
+    - target: {fileID: 245226828475211121, guid: 67bca8d37924cc7458cc4507658ccf88, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 245226828475211121, guid: 67bca8d37924cc7458cc4507658ccf88, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AnimationCallback
+      objectReference: {fileID: 0}
+    - target: {fileID: 245226828475211121, guid: 67bca8d37924cc7458cc4507658ccf88, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: WholeMart.InGame.UI.BoosterNode, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 245226828475211121, guid: 67bca8d37924cc7458cc4507658ccf88, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 287188558793782326, guid: 67bca8d37924cc7458cc4507658ccf88, type: 3}
       propertyPath: m_Name
@@ -7283,17 +7303,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 67bca8d37924cc7458cc4507658ccf88, type: 3}
---- !u!114 &372339919841757692 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 245226828475211121, guid: 67bca8d37924cc7458cc4507658ccf88, type: 3}
-  m_PrefabInstance: {fileID: 454276076897866893}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 756ed27320834df8b7fec93efcd79946, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &1079304231945599489 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 628143109079166604, guid: 67bca8d37924cc7458cc4507658ccf88, type: 3}
@@ -10291,6 +10300,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: -0.000013620911
       objectReference: {fileID: 0}
+    - target: {fileID: 2403549862924305150, guid: 9f30abc64a2a36842a80d9a42187529f, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2403549862924305150, guid: 9f30abc64a2a36842a80d9a42187529f, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1588526217672630972}
+    - target: {fileID: 2403549862924305150, guid: 9f30abc64a2a36842a80d9a42187529f, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2403549862924305150, guid: 9f30abc64a2a36842a80d9a42187529f, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AnimationCallback
+      objectReference: {fileID: 0}
+    - target: {fileID: 2403549862924305150, guid: 9f30abc64a2a36842a80d9a42187529f, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: WholeMart.InGame.UI.BoosterNode, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2403549862924305150, guid: 9f30abc64a2a36842a80d9a42187529f, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 3554592423721854563, guid: 9f30abc64a2a36842a80d9a42187529f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: -0.000013551642
@@ -10458,17 +10491,6 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 7578869075259946530, guid: 9f30abc64a2a36842a80d9a42187529f, type: 3}
   m_PrefabInstance: {fileID: 7723131740877256774}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5365208532188838584 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2403549862924305150, guid: 9f30abc64a2a36842a80d9a42187529f, type: 3}
-  m_PrefabInstance: {fileID: 7723131740877256774}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 756ed27320834df8b7fec93efcd79946, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &7796432837860993109 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 512404568914350099, guid: 9f30abc64a2a36842a80d9a42187529f, type: 3}
@@ -10526,6 +10548,30 @@ PrefabInstance:
     - target: {fileID: 2516193656965843715, guid: 7989f4f9f3365f9438224621942ae139, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2749139046039797641, guid: 7989f4f9f3365f9438224621942ae139, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2749139046039797641, guid: 7989f4f9f3365f9438224621942ae139, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 7879422236967593108}
+    - target: {fileID: 2749139046039797641, guid: 7989f4f9f3365f9438224621942ae139, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2749139046039797641, guid: 7989f4f9f3365f9438224621942ae139, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AnimationCallback
+      objectReference: {fileID: 0}
+    - target: {fileID: 2749139046039797641, guid: 7989f4f9f3365f9438224621942ae139, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: WholeMart.InGame.UI.BoosterNode, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2749139046039797641, guid: 7989f4f9f3365f9438224621942ae139, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 3075832709923378239, guid: 7989f4f9f3365f9438224621942ae139, type: 3}
       propertyPath: m_Layer
@@ -10630,17 +10676,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7432283647693843650, guid: 7989f4f9f3365f9438224621942ae139, type: 3}
   m_PrefabInstance: {fileID: 8340561663549785264}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6168040059359198009 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2749139046039797641, guid: 7989f4f9f3365f9438224621942ae139, type: 3}
-  m_PrefabInstance: {fileID: 8340561663549785264}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 756ed27320834df8b7fec93efcd79946, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!95 &8861279225552870203 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 668281127814881163, guid: 7989f4f9f3365f9438224621942ae139, type: 3}
@@ -11083,6 +11118,30 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 8376577259636681720, guid: 29c5197381c0c4c4d92a37992f0a695d, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8376577259636681720, guid: 29c5197381c0c4c4d92a37992f0a695d, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2982209827874760667}
+    - target: {fileID: 8376577259636681720, guid: 29c5197381c0c4c4d92a37992f0a695d, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8376577259636681720, guid: 29c5197381c0c4c4d92a37992f0a695d, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: AnimationCallback
+      objectReference: {fileID: 0}
+    - target: {fileID: 8376577259636681720, guid: 29c5197381c0c4c4d92a37992f0a695d, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: WholeMart.InGame.UI.BoosterNode, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8376577259636681720, guid: 29c5197381c0c4c4d92a37992f0a695d, type: 3}
+      propertyPath: OnEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8692757767915913508, guid: 29c5197381c0c4c4d92a37992f0a695d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 89.98021
@@ -11117,17 +11176,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 29c5197381c0c4c4d92a37992f0a695d, type: 3}
---- !u!114 &1073433705257723979 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8376577259636681720, guid: 29c5197381c0c4c4d92a37992f0a695d, type: 3}
-  m_PrefabInstance: {fileID: 8852404400595076019}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 756ed27320834df8b7fec93efcd79946, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!95 &1573003095280068434 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 8002442565654750433, guid: 29c5197381c0c4c4d92a37992f0a695d, type: 3}

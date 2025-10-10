@@ -51,7 +51,7 @@ public sealed class TimeSystem : Singleton<TimeSystem>
         {
             // if (_serverUnixTime == 0)
             {
-                var time = DateTime.UtcNow.AddHours(-10);
+                var time = DateTime.UtcNow.AddHours(-10);  
                 return time;
             }
             // else

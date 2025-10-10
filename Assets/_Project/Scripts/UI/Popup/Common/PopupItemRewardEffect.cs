@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Cysharp.Text;
 using UnityEngine;
@@ -35,6 +34,7 @@ public class PopupItemRewardEffect : UILayer
     [SerializeField] private float radius;
     [SerializeField] private float radiusHole;
     [SerializeField] private CellItemViewCommon itemViewOrigin;
+    [SerializeField] private NonDrawingGraphic blocker;
 
     private List<CellItemViewCommon> itemViews = new ();
     private bool isRunning = false;
@@ -82,16 +82,17 @@ public class PopupItemRewardEffect : UILayer
                     }
                     coinMover.startPoint = data.srcPos;
                     coinMover.endPoint = coinPanel.Icon.transform.position;
-                    coinLauncher.movers.Add(coinMover);
+                    coinLauncher.AddMover(coinMover);
                 }
                 coinText.SetTextFormat("+{0}", reward.Amount);
                 coinText.transform.position = data.srcPos;
                 coinText.transform.SetAsLastSibling();
                 coinText.gameObject.SetActive(true);
-                coinLauncher.Launch().Forget();
-                
+                coinLauncher.Initialize();
+                coinLauncher.LaunchAsync().Forget();
                 continue;
             }
+
             var itemViewGo = Instantiate(itemViewOrigin.gameObject, CachedRectTr);
             var itemView = itemViewGo.GetComponent<CellItemViewCommon>();
             itemViewGo.SetActive(true);
@@ -126,46 +127,10 @@ public class PopupItemRewardEffect : UILayer
                 mover.endPoint = hasPlayButton ? playButton.position : mover.startPoint;
             }
             
-            bezierLauncher.movers.Add(mover);
+            bezierLauncher.AddMover(mover);
         }
 
-        bezierLauncher.Launch().Forget();
+        bezierLauncher.LaunchAsync().Forget();
         isRunning = true;
-    }
-
-    public void Update()
-    {
-        if (!isRunning)
-            return;
-        
-        var allDone = true;
-        for (var i = 0; i < coinLauncher.movers.Count; i++)
-        {
-            allDone &= coinLauncher.movers[i] == null;
-            if (!isCoinChecked && coinLauncher.movers[i] != null && !coinLauncher.movers[i].IsMoving)
-            {
-                isCoinChecked = true;
-                var coinAmount = 0;
-                foreach (var (reward, _, _) in effectData.dataList)
-                {
-                    if (reward.Reward.RewardType == RewardType.Asset && (AssetType)reward.Reward.RewardId == AssetType.Coin)
-                    {
-                        coinAmount += (int)reward.Amount;
-                    }
-                }
-                UserDataManager.Instance.GetAssetData().DecreaseExtra(AssetType.Coin, coinAmount);
-            }
-        }
-        
-        for (var i = 0; i < bezierLauncher.movers.Count; i++)
-        {
-            allDone &= bezierLauncher.movers[i] == null;
-        }
-        
-        if (allDone)
-        {
-            isRunning = false;
-            CloseThisUILayer();
-        }
     }
 }

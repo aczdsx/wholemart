@@ -55,20 +55,17 @@ namespace WholeMart.UI
         [SerializeField] private TMP_Text levelText;
         [SerializeField] private Collider propSrcCollider;
         [SerializeField] private Collider propDestCollider;
-        [SerializeField] private AnimationEventHandler animationEventHandler;
 
         private bool _isClearAnimationRunning = false;
         private DisposableBag _disposableBag;
 
         private void Awake()
         {
-            animationEventHandler.OnEvent += OnAnimationTriggerFired;
             _disposableBag.Clear();
         }
 
         private void OnDestroy()
         {
-            animationEventHandler.OnEvent -= OnAnimationTriggerFired;
             _disposableBag.Dispose();
         }
 

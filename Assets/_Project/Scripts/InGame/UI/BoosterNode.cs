@@ -17,7 +17,6 @@ namespace WholeMart.InGame.UI
     public class BoosterNode : MonoBehaviour, ITouchListener
     {
         [SerializeField] private Animator animator;
-        [SerializeField] private AnimationEventHandler animationEventHandler;
         [SerializeField] private Transform launchEffectTransform;
         [SerializeField] private AssetType assetType;
         [SerializeField] private AssetReferenceT<GameObject>[] effectPrefabs;
@@ -42,14 +41,12 @@ namespace WholeMart.InGame.UI
         private void Awake()
         {
             TouchManager.AddTouchable(this);
-            animationEventHandler.OnEvent += AnimationCallback;
             UserAssetDataContainer.OnAssetDataChanged += OnItemChanged;
         }
 
         private void OnDestroy()
         {
             TouchManager.RemoveTouchable(this);
-            animationEventHandler.OnEvent -= AnimationCallback;
             UserAssetDataContainer.OnAssetDataChanged -= OnItemChanged;
             UnloadPreloadEffect();
         }
@@ -257,7 +254,7 @@ namespace WholeMart.InGame.UI
             }
         }
 
-        private void AnimationCallback(string eventName)
+        public void AnimationCallback(string eventName)
         {
             if (eventName == "OnFire")
             {

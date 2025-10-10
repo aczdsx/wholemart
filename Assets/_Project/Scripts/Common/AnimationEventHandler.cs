@@ -1,21 +1,9 @@
-using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class AnimationEventHandler : MonoBehaviour
 {
-    #region field - serialized
-
-    #endregion
-
-
-    #region field - normal
-
-    public event Action<string> OnEvent;
-
-    #endregion
-
-
-    #region public
+    [SerializeField] private UnityEvent<string> OnEvent;
 
     public void PlaySFX(string sfx)
     {
@@ -26,18 +14,4 @@ public class AnimationEventHandler : MonoBehaviour
     {
         OnEvent?.Invoke(key);
     }
-
-    #endregion
-
-    #region protected
-
-    #endregion
-
-    #region private
-
-    #endregion
-
-    #region lifecycle
-
-    #endregion
 }

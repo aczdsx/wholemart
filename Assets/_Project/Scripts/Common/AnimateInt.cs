@@ -14,7 +14,7 @@ public class AnimateInt
 
         if (curr < target)
         {
-            var increase = (int)((target - start) * (double)(dt / duration));
+            var increase = (int)((target - start) * (dt / duration));
             if (increase == 0)
                 increase = 1;
             curr += increase;

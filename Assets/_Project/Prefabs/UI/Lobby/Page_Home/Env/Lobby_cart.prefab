@@ -25349,6 +25349,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 756ed27320834df8b7fec93efcd79946, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7968179985147170920}
+        m_TargetAssemblyTypeName: WholeMart.UI.Cart, Assembly-CSharp
+        m_MethodName: OnAnimationTriggerFired
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &5453247755360181154
 GameObject:
   m_ObjectHideFlags: 0
@@ -31035,4 +31050,3 @@ MonoBehaviour:
   levelText: {fileID: 9090734045025850456}
   propSrcCollider: {fileID: 3293089530264568952}
   propDestCollider: {fileID: 5267384688800630353}
-  animationEventHandler: {fileID: 623433202939935400}

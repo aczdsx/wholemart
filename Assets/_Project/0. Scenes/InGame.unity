@@ -370,7 +370,6 @@ GameObject:
   - component: {fileID: 442403134}
   - component: {fileID: 442403133}
   - component: {fileID: 442403132}
-  - component: {fileID: 442403135}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -439,28 +438,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &442403135
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 442403131}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb3dbe12fd8741fa985c2809921dd72e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetCamera: {fileID: 330585545}
-  lastScreenPos: {x: 0, y: 0}
-  lastFingerIndex: 0
-  currentSelected: {fileID: 0}
-  isPointerOverUI: 0
-  topUiObject: {fileID: 0}
-  uiStackText: 
-  likelyHandlersText: 
-  world3DText: 
-  world2DText: 
 --- !u!1 &708242827
 GameObject:
   m_ObjectHideFlags: 0

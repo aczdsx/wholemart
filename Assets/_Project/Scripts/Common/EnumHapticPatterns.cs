@@ -1,7 +1,4 @@
-#define USE_HAPTIC
-#if USE_HAPTIC
 using Lofelt.NiceVibrations;
-#endif
 
 namespace WholeMart.Common
 {
@@ -21,16 +18,12 @@ namespace WholeMart.Common
     {
         public static void PlayHaptic(HapticConstant haptic)
         {
-#if USE_HAPTIC
             HapticPatterns.PlayConstant(haptic.Amplitude, haptic.Frequency, haptic.Duration);
-#endif
         }
 
         public static void PlayHaptic(HapticEmphasis haptic)
         {
-#if USE_HAPTIC
             HapticPatterns.PlayEmphasis(haptic.Amplitude, haptic.Frequency);
-#endif
         }
 
         private static HapticConstant soft = new HapticConstant

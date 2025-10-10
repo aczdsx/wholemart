@@ -18,7 +18,6 @@ public class PopupLevelClear : UILayer
     [SerializeField] private TMP_Text remainTimeText;
     [SerializeField] private Animator starAnimator;
     [SerializeField] private GameObject buttons;
-    [SerializeField] private AnimationEventHandler[] animationEventHandlers;
 
     private InGameContext _context;
 
@@ -87,7 +86,7 @@ public class PopupLevelClear : UILayer
         buttons.SetActive(true);
     }
 
-    private void OnFrameAnimationEvent(string eventName)
+    public void OnFrameAnimationEvent(string eventName)
     {
         if (eventName == "AnimationEnd")
         {
@@ -97,24 +96,6 @@ public class PopupLevelClear : UILayer
         if (eventName == "HardHaptic")
         {
             HapticPatternsHelper.PlayHardHaptic();
-        }
-    }
-
-    protected override void Awake()
-    {
-        base.Awake();
-        for (var i = 0; i < animationEventHandlers.Length; i++)
-        {
-            animationEventHandlers[i].OnEvent += OnFrameAnimationEvent;
-        }
-    }
-
-    protected override void OnDestroy()
-    {
-        base.OnDestroy();
-        for (var i = 0; i < animationEventHandlers.Length; i++)
-        {
-            animationEventHandlers[i].OnEvent -= OnFrameAnimationEvent;
         }
     }
 

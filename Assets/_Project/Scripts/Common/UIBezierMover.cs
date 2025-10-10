@@ -1,5 +1,8 @@
+using System;
+using System.Collections;
 using RabbitDog;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class UIBezierMover : CachedMonoBehaviour
 {
@@ -29,79 +32,72 @@ public class UIBezierMover : CachedMonoBehaviour
     public float duration = 1f;
     public AnimationCurve curve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
-    
-    private RectTransform rectTransform;
-    private bool isMoving;
     private float elapsedTime;
     private Vector2 controlPoint;
     private GameObject pooledEffect;
-    
-    public bool IsMoving => isMoving;
 
-    void Awake()
+    private Action<int> OnComplete;
+
+    private int index;
+
+    public void Initialize(int index, Action<int> onComplete = null)
     {
-        rectTransform = GetComponent<RectTransform>();
-
+        OnComplete = onComplete;
+        this.index = index;
         // Preload arrival effect
-        if (arrivalEffectPrefab != null && rectTransform.parent != null)
+        if (arrivalEffectPrefab != null && CachedRectTr.parent != null)
         {
-            pooledEffect = Instantiate(arrivalEffectPrefab, rectTransform.parent);
+            pooledEffect = Instantiate(arrivalEffectPrefab, CachedRectTr.parent);
             pooledEffect.SetActive(false);
         }
-
-        // Warm-up methods to reduce first-frame spikes
-        _ = Vector2.Lerp(Vector2.zero, Vector2.one, 0.5f);
-        _ = CalculateBezierPoint(0.5f, Vector2.zero, Vector2.one * 0.5f, Vector2.one);
-        _ = curve.Evaluate(0.5f) * Vector2.one;
-    }
-    
-    void Update()
-    {
-        if (isMoving)
-            MoveAlongBezier();
     }
 
-    /// <summary>
-    /// Starts the bezier movement and scale tween on this UI element.
-    /// </summary>
-    public void StartMovement()
+    public async Awaitable StartMovement()
     {
         elapsedTime = 0f;
-        rectTransform.position = startPoint;
-        rectTransform.localScale = startScale;
+        CachedRectTr.position = startPoint;
+        CachedRectTr.localScale = startScale;
 
         Vector2 midPoint = Vector2.Lerp(startPoint, endPoint, controlPointOffsetRatio);
         float offsetX = GenerateOffset(controlPointOffsetMin.x, controlPointOffsetMax.x, controlPointDeadZone.x);
         float offsetY = GenerateOffset(controlPointOffsetMin.y, controlPointOffsetMax.y, controlPointDeadZone.y);
         controlPoint = midPoint + new Vector2(offsetX, offsetY);
-        isMoving = true;
-        SoundManager.PlaySFX("sfx_stage_clear_gold_start");
-    }
-
-    void MoveAlongBezier()
-    {
-        elapsedTime += Time.deltaTime;
-        float t = Mathf.Clamp01(elapsedTime / duration);
-        float ct = curve.Evaluate(t);
-
-        // Update position and scale
-        rectTransform.position = CalculateBezierPoint(ct, startPoint, controlPoint, endPoint);
-        rectTransform.localScale = Vector3.Lerp(startScale, endScale, t);
-
-        if (t >= 1f)
+        while (true)
         {
-            // Activate pooled effect at end point
-            if (pooledEffect != null)
+            elapsedTime += Time.deltaTime;
+            var t = Mathf.Clamp01(elapsedTime / duration);
+            var ct = curve.Evaluate(t);
+
+            CachedRectTr.position = CalculateBezierPoint(ct, startPoint, controlPoint, endPoint);
+            CachedRectTr.localScale = Vector3.Lerp(startScale, endScale, t);
+            if (t < 1f)
             {
-                RectTransform effRt = pooledEffect.GetComponent<RectTransform>();
-                if (effRt != null)
-                    effRt.position = endPoint;
-                pooledEffect.SetActive(true);
+                await Awaitable.NextFrameAsync();
+                if (destroyCancellationToken.IsCancellationRequested)
+                    break;
             }
-            isMoving = false;
-            gameObject.SetActive(false);
-            SoundManager.PlaySFX("sfx_stage_clear_gold_end");
-            Destroy(gameObject, 1.5f);
+            else
+            {
+                break;
+            }
+        }
+
+        if (pooledEffect != null)
+        {
+            RectTransform effRt = pooledEffect.GetComponent<RectTransform>();
+            if (effRt != null)
+                effRt.position = endPoint;
+            pooledEffect.SetActive(true);
+        }
+
+        gameObject.SetActive(false);
+        Destroy(gameObject);
+        OnComplete?.Invoke(index);
+        await Awaitable.WaitForSecondsAsync(1.5f);
+        if (pooledEffect != null)
+        {
+            Destroy(pooledEffect);
+            pooledEffect = null;
         }
     }
 

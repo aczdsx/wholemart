@@ -1,6 +1,3 @@
-using System;
-using System.Linq;
-using UnityEngine;
 using WholeMart;
 using WholeMart.InGame;
 

@@ -33,7 +33,6 @@ namespace WholeMart.Common
         private DateTime GetServerTimeInternal()
         {
             var sec = Time.realtimeSinceStartup - receivedTime;
-            // Debug.Log($"ServerTime.GetServerTimeInternal : {serverDate} + ({Time.realtimeSinceStartup} - {receivedTime})");
             return serverDate.AddSeconds(sec);
         }
 
@@ -43,22 +42,12 @@ namespace WholeMart.Common
             return IsValidServerTime;
         }
 
-        public bool IsDifferentDay(DateTime oldDateTime)
-        {
-            DateTime nowDate = GetServerTime();
-            if (oldDateTime >= nowDate || oldDateTime.Year == nowDate.Year && oldDateTime.Month == nowDate.Month && oldDateTime.Day == nowDate.Day)
-                return false;
-            return true;
-        }
-
         public void HandleServerTime(int serverTime)
         {
             if (serverTime == 0)
                 serverTime = DateTime.UtcNow.ToIntTimestamp();
             receivedTime = Time.realtimeSinceStartup;
             serverDate = serverTime.ToDateTime();
-
-            //Debug.Log($"ServerTime.HandleServerTime : {serverDate} + {receivedTime}");
         }
     }
 }
