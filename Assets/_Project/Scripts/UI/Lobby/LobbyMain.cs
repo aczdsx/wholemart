@@ -283,6 +283,7 @@ namespace WholeMart.UI
             flowRunner.AddFlow(new EnterFlow_DailyBonus(this));
             flowRunner.StartRunFlow(() =>
             {
+                ClearLobbyEnterData();
                 GetPage<LobbyPage_Home>().ActivatePlayPointer();
                 flowRunner = null;
             });
