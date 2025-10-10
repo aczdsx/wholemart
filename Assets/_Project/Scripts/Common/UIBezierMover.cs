@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using RabbitDog;
+using RabbitDog.Utility;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -26,7 +27,7 @@ public class UIBezierMover : CachedMonoBehaviour
 
     [Header("Arrival Effect Prefab (UI)")]
     [Tooltip("UI prefab (with RectTransform) that will be instantiated/preloaded under the same parent Canvas at the end point.")]
-    public GameObject arrivalEffectPrefab;
+    public InstantParticle instantParticle;
 
     [Header("Animation Settings")]
     public float duration = 1f;
@@ -34,22 +35,16 @@ public class UIBezierMover : CachedMonoBehaviour
 
     private float elapsedTime;
     private Vector2 controlPoint;
-    private GameObject pooledEffect;
 
     private Action<int> OnComplete;
 
     private int index;
 
-    public void Initialize(int index, Action<int> onComplete = null)
+    public void Initialize(int index, Transform dest = null, Action<int> onComplete = null)
     {
         OnComplete = onComplete;
         this.index = index;
-        // Preload arrival effect
-        if (arrivalEffectPrefab != null && CachedRectTr.parent != null)
-        {
-            pooledEffect = Instantiate(arrivalEffectPrefab, CachedRectTr.parent);
-            pooledEffect.SetActive(false);
-        }
+        instantParticle.Ready(dest).Forget();
     }
 
     public async Awaitable StartMovement()
@@ -82,23 +77,11 @@ public class UIBezierMover : CachedMonoBehaviour
             }
         }
 
-        if (pooledEffect != null)
-        {
-            RectTransform effRt = pooledEffect.GetComponent<RectTransform>();
-            if (effRt != null)
-                effRt.position = endPoint;
-            pooledEffect.SetActive(true);
-        }
-
+        instantParticle.Play(endPoint);
+        
         gameObject.SetActive(false);
         Destroy(gameObject);
         OnComplete?.Invoke(index);
-        await Awaitable.WaitForSecondsAsync(1.5f);
-        if (pooledEffect != null)
-        {
-            Destroy(pooledEffect);
-            pooledEffect = null;
-        }
     }
 
     float GenerateOffset(float min, float max, float deadZone)

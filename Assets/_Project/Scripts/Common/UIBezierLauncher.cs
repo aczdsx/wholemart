@@ -45,7 +45,7 @@ public class UIBezierLauncher : MonoBehaviour
             movers.Add(mover);
     }
 
-    public void Initialize()
+    public void Initialize(Transform dest = null)
     {
         if (isInitialized)
         {
@@ -56,7 +56,7 @@ public class UIBezierLauncher : MonoBehaviour
 
         for (var i = 0; i < movers.Count; i++)
         {
-            movers[i].Initialize(i, CachedOnCompleted);
+            movers[i].Initialize(i, dest, CachedOnCompleted);
         }
     }
 
@@ -91,8 +91,6 @@ public class UIBezierLauncher : MonoBehaviour
         {
             movers[i].StartMovement().Forget();
             OnLaunched?.Invoke(i, movers.Count);
-            SoundManager.PlaySFX("sfx_stage_clear_gold_end");
-            SoundManager.PlaySFX("sfx_stage_clear_gold_start");
             await Awaitable.WaitForSecondsAsync(interval, destroyCancellationToken);
             if (destroyCancellationToken.IsCancellationRequested)
                 break;

@@ -34,13 +34,34 @@ public class PopupItemRewardEffect : UILayer
     [SerializeField] private float radius;
     [SerializeField] private float radiusHole;
     [SerializeField] private CellItemViewCommon itemViewOrigin;
-    [SerializeField] private NonDrawingGraphic blocker;
 
     private List<CellItemViewCommon> itemViews = new ();
     private bool isRunning = false;
     public PopupItemRewardEffectParam effectData;
     private bool isCoinChecked = false;
-    
+
+    protected override void Awake()
+    {
+        base.Awake();
+        coinLauncher.OnLaunched += OnLaunched;
+        coinLauncher.OnArrived += OnCoinArrived;
+        coinLauncher.OnArrived += OnArrived;
+        coinLauncher.OnDestroyed += OnCoinLauncherDestroyed;
+        bezierLauncher.OnLaunched += OnLaunched;
+        bezierLauncher.OnArrived += OnArrived;
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        coinLauncher.OnLaunched -= OnLaunched;
+        coinLauncher.OnArrived -= OnCoinArrived;
+        coinLauncher.OnArrived -= OnArrived;
+        coinLauncher.OnDestroyed -= OnCoinLauncherDestroyed;
+        bezierLauncher.OnLaunched -= OnLaunched;
+        bezierLauncher.OnArrived -= OnArrived;
+    }
+
     protected override void OnPreEnter(object param)
     {
         base.OnPreEnter(param);
@@ -81,14 +102,14 @@ public class PopupItemRewardEffect : UILayer
                         data.srcPos = coinMoverOrigin.CachedTr.position;
                     }
                     coinMover.startPoint = data.srcPos;
-                    coinMover.endPoint = coinPanel.Icon.transform.position;
+                    coinMover.endPoint = coinPanel.Icon.position;
                     coinLauncher.AddMover(coinMover);
                 }
                 coinText.SetTextFormat("+{0}", reward.Amount);
                 coinText.transform.position = data.srcPos;
                 coinText.transform.SetAsLastSibling();
                 coinText.gameObject.SetActive(true);
-                coinLauncher.Initialize();
+                coinLauncher.Initialize(coinPanel.Icon);
                 coinLauncher.LaunchAsync().Forget();
                 continue;
             }
@@ -130,7 +151,50 @@ public class PopupItemRewardEffect : UILayer
             bezierLauncher.AddMover(mover);
         }
 
+        bezierLauncher.Initialize();
         bezierLauncher.LaunchAsync().Forget();
         isRunning = true;
+    }
+    
+    private void OnLaunched(int index, int totalCount)
+    {
+        SoundManager.PlaySFX("sfx_stage_clear_gold_start");
+    }
+    
+    private void OnArrived(int index, int totalCount)
+    {
+        SoundManager.PlaySFX("sfx_stage_clear_gold_end");
+    }
+    
+    private void OnCoinArrived(int index, int totalCount)
+    {
+        if (isCoinChecked)
+            return;
+        isCoinChecked = true;
+        var coinAmount = 0;
+        foreach (var (reward, _, _) in effectData.dataList)
+        {
+            if (reward.Reward.RewardType == RewardType.Asset && (AssetType)reward.Reward.RewardId == AssetType.Coin)
+            {
+                coinAmount += (int)reward.Amount;
+            }
+        }
+        UserDataManager.Instance.GetAssetData().DecreaseExtra(AssetType.Coin, coinAmount);
+    }
+    
+    private void OnCoinLauncherDestroyed()
+    {
+        if (isCoinChecked)
+            return;
+
+        var coinAmount = 0;
+        foreach (var (reward, _, _) in effectData.dataList)
+        {
+            if (reward.Reward.RewardType == RewardType.Asset && (AssetType)reward.Reward.RewardId == AssetType.Coin)
+            {
+                coinAmount += (int)reward.Amount;
+            }
+        }
+        UserDataManager.Instance.GetAssetData().DecreaseExtra(AssetType.Coin, coinAmount);
     }
 }
